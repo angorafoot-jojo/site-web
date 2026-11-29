@@ -25,7 +25,11 @@ azuracast_4_blocs_debug.json
 .DS_Store
 
 # Claude Code
-.claude/
+# Les skills et launch.json sont versionnés : une skill non commitée ne survit pas
+# à un clone neuf et n'existe que sur une machine (dette cachée, CLAUDE.md §14).
+# Seul settings.local.json reste local : c'est une allowlist de permissions
+# propre à la machine, sans valeur pour les autres contributeurs.
+.claude/settings.local.json
 
 # IDE
 .idea/
