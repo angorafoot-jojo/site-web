@@ -11,24 +11,34 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 
 ---
 
-## 0. État au 26/11/2026 — à relire avant toute intervention
+## 0. État au 29/11/2026 — à relire avant toute intervention
 
 > 🟢 **Le déclencheur externe est rétabli depuis le 24/11/2026**, après 40 nuits de panne.
 > Les 2 jobs cron-job.org historiques ont refusé de se réactiver : ils ont été **remplacés
 > par des jobs neufs** (les anciens restent désactivés, leur historique garde la trace de la
-> panne). Deux nuits consécutives vérifiées, en `workflow_dispatch` et en succès :
+> panne). **Cinq nuits consécutives vérifiées le 29/11**, les 10 runs en `workflow_dispatch`
+> et en succès (reproduire : `gh run list --workflow radio-rotation.yml --json createdAt,event,conclusion`) :
 >
 > | Nuit | Rotation (prévue 23h30 UTC) | Reset (prévu 00h00 UTC) |
 > |---|---|---|
 > | 24→25/11 | 23:30:54 (+54 s) — *no-op, le contenu avait déjà été préparé à 23h00 à la main* | 00:01:10 (+70 s) |
 > | 25→26/11 | 23:31:03 (+63 s) — **première rotation entièrement déclenchée par le cron** | 00:01:13 (+73 s) |
+> | 26→27/11 | 23:31:00 (+60 s) | 00:01:11 (+71 s) |
+> | 27→28/11 | 23:31:02 (+62 s) | 00:01:16 (+76 s) |
+> | 28→29/11 | 23:30:59 (+59 s) | 00:01:13 (+73 s) |
 >
-> **Rapport du 25/11, écrit par la machine** : `PONCTUALITÉ : ✅` · **0 coupure, 0 trou,
-> 0 double message** · `RESET MINUIT : restart confirmé vers 00:02:11 · file saine ✅` ·
-> `INCIDENTS CORRÉLÉS : aucune anomalie de diffusion à corréler ✅`. C'est la première
-> journée sans anomalie d'antenne depuis le 15/10.
+> **Rapports du 25 au 27/11, écrits par la machine** : `PONCTUALITÉ : ✅` les trois jours ·
+> **0 double message** les trois jours · `RESET MINUIT : restart confirmé · file saine ✅`.
+> ⚠️ Correction d'une phrase fausse écrite ici le 26/11 (« première journée sans anomalie
+> d'antenne depuis le 15/10 ») : le 25/11 **avait** 1 anomalie au `Bilan`. Les trois journées
+> en comptent 1, 1 et 2 — toutes à la frontière de journée, toutes de la famille des deux
+> défauts structurels listés plus bas. Le verdict `0 coupure/trou` de la ligne « État » et le
+> `Bilan : N anomalie(s)` **ne comptent pas la même chose** : ne pas lire l'un pour l'autre.
+> ⚠️ Le rapport écrit « rotation à 23h36 (+7 min) » là où le run part à 23:31:02 : il mesure
+> **l'écriture du plan**, pas le départ du job. Les deux chiffres sont justes, ils ne mesurent
+> pas la même chose — ne pas conclure à un retard de déclencheur sans regarder `gh run list`.
 > ⚠️ Le reset tombe à **+70 s** : `000_TRANSITION` ne couvre que 2 min, la marge réelle est
-> d'une minute. À surveiller, pas à corriger aujourd'hui.
+> d'une minute. Voir « ce qui reste » ci-dessous : c'est la cause du trou de 00:01.
 >
 > 🟢 **Le verdict quotidien ne rougit plus pour un non-événement** (corrigé le 26/11/2026).
 > Le 25/11, 47 événements serveur à 23:32:59 — la rotation du soir reconstruisant les
@@ -39,12 +49,22 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > en fin de journée. Rejoué sur les données réelles du 25/11 : **47 incidents → 0**, verdict
 > « ⚠️ RAS — seules les suites connues ». La rafale reste affichée, elle ne pilote plus le
 > verdict (piège du verdict toujours rouge, audit §3.6).
+> **Confirmé en production** sur les deux premiers rapports écrits par le code corrigé :
+> 306 événements absorbés le 26/11 et 313 le 27/11, `serveur : 0 incident` les deux jours, et
+> la fenêtre est nommée au rapport — « *et la rotation du soir, qui prépare le lendemain* ».
 >
-> 🟢 **Les 5 jobs sont en place.** La garde de frontière a reçu ses 3 déclencheurs : elle part
-> à 06:01:1x, 12:01:1x et 18:01:1x UTC en `workflow_dispatch` depuis le 25/11 (vérifié le
-> 26/11). Elle intervient enfin **dans** la fenêtre utile du doublon, au lieu d'arriver 1 à
-> 5 h après. Reste à mesurer ce qu'elle retire réellement : 0 doublon retiré depuis le 26/08,
-> mais elle n'avait jusqu'ici jamais eu l'occasion d'arriver à l'heure.
+> 🟢 **Les 5 jobs sont en place, et la garde de frontière est enfin mesurée** (29/11/2026).
+> Elle part à 06:01:1x, 12:01:1x et 18:01:1x UTC en `workflow_dispatch` depuis le 25/11 :
+> **9 runs ponctuels, tous en succès, 0 doublon retiré.** Ce zéro n'est plus un échec — les
+> rapports des 25, 26 et 27/11 affichent **0 double message** : il n'y avait rien à retirer.
+> Le doublon est **surtout** une conséquence de la rotation en retard : 0,13 par jour avant la
+> panne, **1,62 pendant**, 0,00 depuis le 25/11 (tableau plus bas). « Surtout » et non
+> « uniquement » : 5 journées de septembre en ont eu alors que le déclencheur fonctionnait,
+> donc la garde n'est pas inutile. Elle reste en place comme filet.
+> ⚠️ **Piège de lecture** : le workflow ne commite son log que *s'il a retiré un doublon*
+> (`if: steps.guard.outputs.dedup == 'true'`). L'absence de `logs/boundary_watch_*.log` depuis
+> le 26/08 signifie « rien retiré », **pas** « pas exécuté ». Seul
+> `gh run list --workflow radio-boundary-guard.yml` dit si elle tourne.
 >
 > 🟢 **Issue #18 fermée** le 26/11/2026 à 15h59 UTC, avec le relevé des deux nuits en
 > `workflow_dispatch`. Elle avait 11 occurrences, la dernière le 24/11 à 07h55 — soit la nuit
@@ -56,6 +76,49 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > arrive toujours en retard (05h18 et 06h18 le 26/11) et il est neutralisé comme prévu —
 > rotation en no-op, reset bloqué par sa garde (un seul restart dans
 > `logs/midnight_watch_2026-11-26.log`).
+>
+> 🟢 **La radio est revenue à son niveau d'avant la panne** (mesuré le 29/11/2026 sur les
+> rapports quotidiens — reproduire : `awk 'FNR==4' Radio/logs/diffusion_*.log`, qui sort la
+> ligne « État » de chaque journée ; `sed -n '4p'` ne marcherait pas, sed enchaîne les
+> fichiers en un seul flux) :
+>
+> Fenêtres complètes, pas des échantillons — tous les rapports disponibles (le plus ancien
+> est celui du 30/08/2026) :
+>
+> | Période | Jours | Coupures/trous par jour | Doublons par jour |
+> |---|---|---|---|
+> | Avant la panne (30/08→16/10) | 46 | 0,61 | 0,13 |
+> | Pendant la panne (17/10→24/11) | 39 | 1,79 | 1,62 |
+> | Depuis la remise en service (25→27/11) | 3 | **0,33** | **0,00** |
+>
+> ⚠️ **Seulement 3 jours dans la dernière ligne.** Elle montre un retour au niveau d'avant,
+> elle ne le démontre pas encore : il faut 2 à 3 semaines pour que ces moyennes soient
+> comparables à celles des deux premières lignes.
+>
+> ⚠️ **« Avant la panne » n'était pas tout vert non plus.** Octobre affichait `État : ❌` un
+> jour sur deux, et il y a eu des doublons avant la panne aussi : 5 journées en septembre
+> (03, 04, 05, 09 et 26/09, 6 doublons en tout), puis plus aucun du 27/09 au 16/10. Ne pas
+> prendre le ❌ du 27/11 pour une régression — c'est la même famille de défauts structurels
+> qu'en octobre, détaillée juste en dessous.
+>
+> 🟡 **Ce qui reste — deux anomalies structurelles, antérieures à la panne :**
+>
+> 1. **Trou du redémarrage de minuit, ~2 min vers 00:01:4x — 21 journées sur 90 (23 %).**
+>    Le reset atterrit à +70 s et `000_TRANSITION` ne couvre que 120 s : quand le trou
+>    dépasse, il déborde de la couverture. Mesuré **+133 s le 13/10 et +133 s le 27/11** —
+>    strictement identique avant et après la panne. La plus **grave** des deux.
+>    👉 Piste : allonger `000_TRANSITION` à 180 s, puis vérifier sur 2 semaines que la ligne
+>    `TROU` de 00:01 ne revient pas (23 % de base : 3 jours ne prouveraient rien).
+> 2. **Dernière louange de la nuit tronquée, ou suivie d'un trou — 51 journées sur 90 (57 %).**
+>    `BLOC_E_LOUANGE_NUIT` vers 23h5x : +17 s le 25/11, −96 s le 26/11, −270 s le 27/11,
+>    −126 s le 09/10, −258 s le 14/10. La plus **fréquente** des deux, mais le titre suivant
+>    enchaîne : effet mineur. À ne traiter qu'après le trou de minuit.
+>
+> Reproduire ces deux fréquences :
+> ```bash
+> for f in Radio/logs/diffusion_*.log; do grep -qE "^00:0[0-4]:.*(TROU APRÈS|COUPÉ)" "$f" && echo "$f"; done | wc -l
+> for f in Radio/logs/diffusion_*.log; do grep -qE "^23:.*BLOC_E_LOUANGE_NUIT.*(TROU APRÈS|COUPÉ)" "$f" && echo "$f"; done | wc -l
+> ```
 >
 > 📊 **Chiffres, méthode et commandes de reproduction : `AUDIT_2026-11-17.md`**
 > (90 jours de rapports analysés). Ne pas se fier à la mémoire : relancer les commandes du §7
