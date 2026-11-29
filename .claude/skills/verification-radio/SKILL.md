@@ -111,10 +111,15 @@ Rendre ces deux nombres **sur le dénominateur du bloc C**, jamais seuls.
 Dénominateur à préférer pour (1) : **20 / 51 jours hors panne (39 %)**. Les 21/90 sont
 dilués par les 40 nuits où le reset tombait à 03 h-05 h et ne pouvait pas créer de trou à
 minuit.
-⚠️ **`000_TRANSITION` n'apparaît dans AUCUN des 90 rapports** (`grep -l " 000_TRANSITION "
-Radio/logs/diffusion_*.log` → 0) : c'est `015_REMPLISSAGE` qui diffuse le premier titre.
+⚠️ **`000_TRANSITION` n'apparaît dans AUCUN des 90 rapports — et pourtant elle joue.**
+Le vidage du 29/11/2026 donne `played_at` = 00:01:45 UTC cette nuit-là, dans sa fenêtre.
+C'est la journalisation qui l'ignore (`is_jingle: true`, hypothèse non confirmée). Piège :
+**une absence au journal ne prouve pas qu'une playlist est muette** — erreur commise puis
+corrigée le 29/11. Sa preuve de diffusion est `played_at`, via
+`gh workflow run radio-test-playlists.yml` (lecture seule).
 Le « correctif à 180 s » qui circulait est faux — mesuré sur la fin réelle des 21 trous, un
-créneau à 00:03 n'en couvre que 19 %, autant que les 120 s actuelles. Cible : **300 s**.
+créneau à 00:03 n'en couvre que 19 %, autant que les 120 s actuelles. Cible : **300 s**,
+et **aucun média à ajouter** (3 titres, `total_length` = 324 s, relevé le 29/11).
 Procédure chiffrée : `Radio/PROCEDURE_TROU_DE_MINUIT.md` (29/11/2026). Vérifier sur
 **14 jours** : à 39 % de base, 3 jours propres ont 1 chance sur 5 d'arriver pour rien.
 (2) ne se traite qu'après (1) : le titre suivant enchaîne, l'effet est mineur.

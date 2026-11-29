@@ -9,9 +9,15 @@ du §5 avant d'agir : les rapports s'accumulent et les fréquences bougent.
 ## 1. Ce que la mesure a changé dans le diagnostic
 
 Cette procédure devait appliquer une recommandation simple : *« allonger `000_TRANSITION` de
-120 s à 180 s »*. En mesurant avant d'écrire, **trois des quatre affirmations qui la
-fondaient se sont révélées fausses**. Elles sont corrigées ici, et c'est l'essentiel de ce
-document.
+120 s à 180 s »*. En mesurant avant d'écrire, **quatre des affirmations qui la fondaient se
+sont révélées fausses** — puis une cinquième, qui était l'une de mes propres corrections.
+Elles sont toutes corrigées ici, chacune avec sa date, et c'est l'essentiel de ce document.
+
+> **Le fil, pour qui le reprend :** la piste de départ (180 s) était trop courte (§1.1), la
+> fréquence était diluée (§1.2), la « marge d'une minute » n'existait pas (§1.4), la playlist
+> semblait ne jamais jouer (§1.3) — et cette dernière alarme était fausse à son tour : le
+> relevé du §3.1 prouve qu'elle joue, c'est le journal qui l'ignore. **Conclusion : le
+> changement à 300 s est la bonne action, et il ne demande aucun ajout de média.**
 
 ### 1.1 — 180 s ne corrigerait presque rien
 
@@ -37,10 +43,16 @@ plus que les 120 s actuelles. **La valeur à viser est 300 s (00:00–00:05)**, 
 de trou à minuit. **Sur les 51 journées où la chaîne fonctionnait normalement, le trou touche
 20 journées — 39 %.** C'est le chiffre qui décrit le comportement normal du système.
 
-### 1.3 — `000_TRANSITION` n'a jamais joué
+### 1.3 — `000_TRANSITION` joue bel et bien — c'est le journal qui l'ignore
 
-Le plus important. La playlist dont la raison d'être est de couvrir ce silence
-**n'apparaît dans aucun des 90 rapports de diffusion** :
+> **Corrigé le 29/11/2026 à 03h05 UTC, après exécution de l'étape 0 (§3).** Ce paragraphe
+> affirmait d'abord que la playlist « ne joue jamais ». C'était faux, et c'est la cinquième
+> affirmation fausse de cette piste. Le vidage de la configuration donne
+> `"played_at": 1795910505`, soit **2026-11-29 00:01:45 UTC** : elle a joué la nuit même où
+> ce document a été écrit, à l'intérieur de sa fenêtre. Le texte d'origine est conservé
+> ci-dessous parce que l'observation, elle, reste vraie et reste un piège de lecture.
+
+La playlist **n'apparaît dans aucun des 90 rapports de diffusion** :
 
 ```bash
 grep -l " 000_TRANSITION " Radio/logs/diffusion_*.log | wc -l   # → 0
@@ -56,13 +68,23 @@ Ce que les rapports montrent à la place, à l'heure où elle devrait jouer :
 2026-10-14  00:01:33  ?                      AzuraCast is Live!          ✅
 ```
 
-Le premier titre de la journée est diffusé par `015_REMPLISSAGE` — le filet de secours — ou
-par une source non identifiée, **jamais par `000_TRANSITION`**. Le restart de l'AutoDJ est
-confirmé vers 00:02:04–00:02:11, soit **après** la fin du créneau de 00:02, pendant que
+Le premier titre **journalisé** de la journée est attribué à `015_REMPLISSAGE` — le filet de
+secours — ou à une source non identifiée, jamais à `000_TRANSITION`. Le restart de l'AutoDJ
+est confirmé vers 00:02:04–00:02:11, soit **après** la fin du créneau de 00:02, pendant que
 `BLOC_A` est à l'antenne et sans couverture.
 
-Conséquence directe : **redimensionner le créneau d'une playlist qui ne joue pas ne changera
-rien.** C'est pourquoi l'étape 0 ci-dessous n'est pas optionnelle.
+**L'explication est la journalisation, pas le silence.** La configuration porte
+`"is_jingle": true`, le seul champ du vidage qui puisse expliquer qu'une playlist diffusée
+n'entre pas dans l'historique des titres. ⚠️ **Hypothèse non confirmée** : une recherche
+documentaire le 29/11/2026 n'a rien donné de concluant sur la sémantique exacte de ce champ
+dans AzuraCast. L'infobulle de l'option dans l'interface tranchera en dix secondes ; d'ici
+là, ne pas écrire que c'est établi.
+
+Conséquence pour la suite : **le redimensionnement du créneau garde tout son sens** — la
+playlist joue, elle a du contenu, son créneau est simplement trop court par rapport au moment
+où le restart atterrit. Mais il faut cesser de chercher la ligne `000_TRANSITION` dans les
+rapports comme preuve de bon fonctionnement : elle n'y figurera pas davantage après le
+changement. Voir le critère d'arrêt au §5, corrigé en conséquence.
 
 ### 1.4 — Ce qui reste vrai
 
@@ -83,7 +105,12 @@ donc pas le démarrage de la journée — c'est le restart qui survient *après*
 
 ---
 
-## 3. Étape 0 — établir pourquoi `000_TRANSITION` ne joue pas (obligatoire)
+## 3. Étape 0 — relever la configuration réelle
+
+> ✅ **Exécutée le 29/11/2026 à 03h05 UTC** — run
+> [46218769823](https://github.com/angorafoot-jojo/site-web/actions/runs/46218769823), succès
+> en 2 s. Résultat au §3.1. À rejouer avant toute intervention, la configuration pouvant
+> avoir changé depuis.
 
 Le dépôt contient déjà un workflow de diagnostic en lecture seule qui vide la configuration
 complète de cette playlist. Il ne modifie rien.
@@ -111,21 +138,56 @@ Dans le vidage, relever **cinq champs** et les noter avant de continuer :
 | Durée totale des médias | ≥ la durée du créneau | Inférieure → elle s'épuise avant la fin et le filet prend le relais. **Cas B** |
 | `order` / `avoid_duplicates` | — | Un ordre séquentiel sur un seul média qui ne se rejoue pas donne le **cas B** |
 
-### Les trois cas
+### 3.1 — Ce que le relevé du 29/11/2026 a donné
 
-- **Cas A — elle ne peut pas jouer** (désactivée, vide, ou sans créneau).
-  → Corriger *cela* d'abord. Le créneau est un second problème. Réparer le cas A et
-  réobserver **une semaine** avant de toucher à la durée : il est possible que le trou
-  disparaisse sans aucun changement de créneau.
+```json
+{
+  "name": "000_TRANSITION",  "id": 34,     "type": "default",
+  "is_enabled": true,        "is_jingle": true,
+  "order": "shuffle",        "avoid_duplicates": true,   "weight": 3,
+  "num_songs": 3,            "total_length": 324,
+  "played_at": 1795910505,   "queue_reset_at": 1795910130,
+  "schedule_items": [
+    { "id": 93, "start_time": 0, "end_time": 2, "days": [], "loop_once": false }
+  ]
+}
+```
 
-- **Cas B — elle a du contenu mais s'épuise, ou son créneau est fini quand l'AutoDJ revient.**
-  → C'est le cas que l'étape 4 traite. Passer au §4.
+| Champ | Valeur | Ce qu'il établit |
+|---|---|---|
+| `is_enabled` | `true` | Activée. **Pas** le cas A |
+| `schedule_items` | 1 créneau, `0` → `2` (HHMM) | Planifiée, 00:00–00:02 = **120 s**. Chiffre confirmé |
+| `num_songs` / `total_length` | 3 titres, **324 s** | ⭐ **324 s > 300 s : il n'y a aucun média à ajouter.** La seule inconnue du §4.1 est levée |
+| `played_at` | `1795910505` = **2026-11-29 00:01:45 UTC** | ⭐ **Elle joue.** Preuve horodatée, la nuit même |
+| `queue_reset_at` | 2026-11-28 23:55:30 UTC | Sa file est réamorcée avant minuit, comme attendu |
+| `is_jingle` | `true` | Hypothèse — et seule candidate — pour son absence de l'historique. **Non confirmée**, voir §1.3 |
+| `order` / `avoid_duplicates` | `shuffle` / `true` | Elle ne rejouera pas le même titre dans la fenêtre : avec 3 titres pour 324 s, un créneau de 300 s est servi sans répétition |
 
-- **Cas C — tout paraît sain dans la configuration.**
-  → Alors elle joue peut-être sans être journalisée, et **toute cette piste est à revoir** :
-  le silence de 00:02 vient d'ailleurs (Liquidsoap, pas la playlist). Ne rien changer,
-  ouvrir une issue avec le vidage en pièce jointe, et chercher côté `capture_liquidsoap_log`.
-  Ne pas « essayer 300 s pour voir » : on perdrait la seule mesure de référence.
+**Verdict : cas B.** La playlist joue, elle est activée, elle a plus de contenu qu'il n'en
+faut. Son créneau de 120 s se referme juste avant que le restart n'atterrisse (+124 à +131 s).
+Passer au §4 — et sans ajouter de média.
+
+Elle a joué à 00:01:45, soit **15 s avant la fermeture de son créneau**. C'est la marge
+réelle, et elle explique à elle seule pourquoi le trou suit immédiatement.
+
+### Les trois cas (pour une ré-exécution ultérieure)
+
+- **Cas A — elle ne peut pas jouer** (`is_enabled: false`, `num_songs: 0`, ou
+  `schedule_items` vide). → Corriger *cela* d'abord, réobserver **une semaine**, puis
+  seulement envisager le créneau.
+
+- **Cas B — activée, du contenu, mais le créneau se referme avant ou pendant le restart.**
+  → C'est le cas constaté le 29/11. Passer au §4.
+
+- **Cas C — activée, du contenu, créneau couvrant le restart, et le trou persiste quand
+  même.** → La cause n'est plus la couverture. Ne rien élargir une seconde fois : ouvrir une
+  issue avec le vidage et chercher côté délai de reprise de Liquidsoap
+  (`capture_liquidsoap_log`). Ne pas « essayer plus large pour voir » : on perdrait la mesure
+  de référence.
+
+⚠️ **`played_at` est la preuve de diffusion, pas le journal.** Une playlist peut jouer sans
+figurer dans `diffusion_<date>.log`. Ne jamais conclure d'une absence dans le journal qu'une
+playlist est muette — c'est l'erreur commise ici le 29/11, corrigée le même jour.
 
 ---
 
@@ -135,9 +197,9 @@ Dans le vidage, relever **cinq champs** et les noter avant de continuer :
 
 1. **Playlists** → `000_TRANSITION` → onglet **Scheduling**.
 2. L'entrée existante indique `00:00` → `00:02`. Porter l'heure de fin à **`00:05`**.
-3. Onglet **Basic Info** : vérifier que la durée totale des médias atteint 300 s. Si le
-   « jingle long » fait ~2 min et ne se rejoue pas, **ajouter des médias** jusqu'à dépasser
-   300 s — sinon on retombe dans le cas B avec un créneau plus large et toujours un trou.
+3. **Rien à ajouter côté contenu.** Relevé le 29/11/2026 : 3 titres, `total_length` = **324 s**,
+   soit 24 s de plus que le créneau visé, en `shuffle` avec `avoid_duplicates`. Vérifier
+   quand même que ces deux valeurs n'ont pas changé depuis (§3), puis passer.
 4. Playlist `BLOC_A_SERIE_DU_JOUR` → **Scheduling** : porter l'heure de début de `00:02` à
    **`00:05`**. Sans cela les deux playlists se chevauchent de 00:02 à 00:05 et c'est
    AzuraCast qui tranche — exactement l'ambiguïté qu'on cherche à supprimer.
@@ -189,9 +251,13 @@ grep -A2 "^INCIDENTS CORRÉLÉS" Radio/logs/diffusion_$(date -u -v-1d +%F).log
 # La ligne TROU de 00:0x a-t-elle disparu ?
 awk '/^HEURE/{f=1;next} f && /^00:0[0-5]:/' Radio/logs/diffusion_$(date -u -v-1d +%F).log
 
-# 000_TRANSITION joue-t-elle enfin ? (c'est LA question du cas A)
-grep -c " 000_TRANSITION " Radio/logs/diffusion_$(date -u -v-1d +%F).log
+# Elle a bien joué cette nuit ? (played_at, PAS le journal — voir §3.1)
+gh workflow run radio-test-playlists.yml   # puis lire played_at dans le vidage
 ```
+
+⚠️ **Ne pas chercher `000_TRANSITION` dans le journal** : elle n'y figure pas et n'y figurera
+pas après le changement (`is_jingle: true`, §1.3). Sa preuve de diffusion est le champ
+`played_at` du vidage, pas une ligne de rapport.
 
 À la fin des 14 jours, recalculer la fréquence et la comparer à la référence :
 
@@ -204,19 +270,22 @@ for f in Radio/logs/diffusion_*.log; do grep -qE "^00:0[0-5]:.*(TROU APRÈS|COUP
 | Mesure | Avant le changement | Objectif |
 |---|---|---|
 | Trou 00:00–00:04, jours sains | **20 / 51 — 39 %** | 0 / 14 |
-| `000_TRANSITION` jouée | **0 / 90** | 14 / 14 |
-| Premier titre de la journée | ≤ 111 s, 51/51 | inchangé — ne pas dégrader |
+| `played_at` dans la fenêtre de minuit | ✅ 00:01:45 le 29/11 | inchangé — elle doit continuer à jouer |
+| Premier titre journalisé de la journée | ≤ 111 s, 51/51 | inchangé — ne pas dégrader |
+| `total_length` ≥ créneau | 324 s ≥ 300 s | inchangé — surveiller si on retire un média |
 
-⚠️ **Le critère d'arrêt est double.** « Plus de ligne `TROU` » ne suffit pas : si
-`000_TRANSITION` n'apparaît toujours pas dans les rapports, le trou a disparu pour une autre
-raison et le problème reviendra. Les deux lignes doivent basculer ensemble.
+⚠️ **Le critère d'arrêt est double, mais pas celui annoncé d'abord.** Ce tableau exigeait
+initialement que `000_TRANSITION` apparaisse 14 fois sur 14 dans les rapports : **critère
+impossible**, elle n'y figure pas par construction (§1.3). Le vrai double critère est : la
+ligne `TROU` de 00:0x disparaît **et** `played_at` reste dans la fenêtre de minuit à chaque
+relevé. Si le trou disparaît alors que `played_at` a cessé de tomber à minuit, c'est que
+quelque chose d'autre a changé et le problème reviendra.
 
 ### Si le trou persiste après 14 jours
 
-Ne pas élargir le créneau une seconde fois. Revenir à l'étape 0 : le vidage de la playlist
-dira si elle joue désormais. Si elle joue et que le trou persiste, la cause n'est pas la
-couverture mais le restart lui-même, et la piste devient le délai de reprise de Liquidsoap
-— hors du périmètre de cette procédure.
+Ne pas élargir le créneau une seconde fois : on passe au **cas C** du §3.1. La cause n'est
+plus la couverture mais le restart lui-même, et la piste devient le délai de reprise de
+Liquidsoap — hors du périmètre de cette procédure.
 
 ---
 

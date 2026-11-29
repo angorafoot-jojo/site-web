@@ -112,15 +112,18 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 >    de trou à minuit. Le restart est confirmé vers 00:02:0x, soit **après** la fin du créneau
 >    de `000_TRANSITION` (00:02), pendant que `BLOC_A` est à l'antenne. Mesuré **+133 s le
 >    13/10 et +133 s le 27/11** — identique avant et après la panne. La plus **grave** des deux.
->    ⚠️ **`000_TRANSITION` n'apparaît dans aucun des 90 rapports** — `grep -l " 000_TRANSITION "
->    Radio/logs/diffusion_*.log` rend 0. Le premier titre de la journée est diffusé par
->    `015_REMPLISSAGE`, le filet de secours. La playlist censée couvrir ce silence ne joue
->    donc pas, et élargir son créneau ne changerait rien tant que ce n'est pas réglé.
->    👉 **Procédure complète et chiffrée : [`PROCEDURE_TROU_DE_MINUIT.md`](PROCEDURE_TROU_DE_MINUIT.md)**
->    (29/11/2026). Elle corrige la piste « 180 s » notée ici le même jour : mesuré sur la fin
->    réelle des 21 trous, un créneau à 00:03 n'en couvre que **19 %**, autant que les 120 s
->    actuelles — les trous finissent entre 00:03:12 et 00:04:46. La cible est **300 s
->    (00:00-00:05)**, qui couvre 21/21. Vérifier sur **14 jours** : à 39 % de base, 3 jours
+>    ⚠️ **`000_TRANSITION` n'apparaît dans aucun des 90 rapports, et pourtant elle joue.**
+>    Le vidage de sa configuration (29/11, étape 0 de la procédure) donne `played_at` =
+>    **2026-11-29 00:01:45 UTC**, dans sa propre fenêtre. C'est la **journalisation** qui
+>    l'ignore — `is_jingle: true`, seule explication candidate, non confirmée à ce jour. Une
+>    première lecture de ce même §0 avait conclu « la playlist ne joue pas » : c'était faux.
+>    **Ne jamais conclure d'une absence au journal qu'une playlist est muette.**
+>    👉 **Procédure complète, étape 0 déjà exécutée : [`PROCEDURE_TROU_DE_MINUIT.md`](PROCEDURE_TROU_DE_MINUIT.md)**
+>    §3.1 (29/11/2026). Diagnostic : **cas B** — activée, 3 titres pour **324 s** de contenu,
+>    et un créneau de 120 s qui se referme **15 s après** qu'elle a joué, juste avant que le
+>    restart n'atterrisse. Action : porter le créneau à **300 s (00:00-00:05)**, qui couvre
+>    21/21 des trous relevés, contre 19 % pour le « 180 s » noté ici le même jour. **Aucun
+>    média à ajouter** : 324 s > 300 s. Vérifier sur **14 jours** — à 39 % de base, 3 jours
 >    propres ont une chance sur cinq d'arriver sans qu'on ait rien corrigé.
 > 2. **Dernière louange de la nuit tronquée, ou suivie d'un trou — 51 journées sur 90 (57 %).**
 >    `BLOC_E_LOUANGE_NUIT` vers 23h5x : +17 s le 25/11, −96 s le 26/11, −270 s le 27/11,
