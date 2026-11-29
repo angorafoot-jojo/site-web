@@ -80,23 +80,46 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > rotation en no-op, reset bloqué par sa garde (un seul restart dans
 > `logs/midnight_watch_2026-11-26.log`).
 >
+> 🟢 **Le rapport n'accuse plus cron-job.org pour un job lent** (corrigé le 29/11/2026).
+> Dès qu'un retard dépassait 15 min, le bloc `PONCTUALITÉ` écrivait « le déclencheur externe
+> (cron-job.org) n'a pas répondu et le cron GitHub de secours a rattrapé en retard ». Le
+> 28/11 il l'a écrit pour une rotation partie à **23:30:59 en `workflow_dispatch`** et en
+> succès, qui avait seulement duré **966 s au lieu des ~330 s** des nuits voisines ; le
+> secours n'est parti que le lendemain à 05:14:30. Les deux moitiés de la phrase étaient
+> fausses, et le ❌ ne portait sur aucun événement d'antenne (0 coupure, 0 doublon,
+> 0 incident serveur, reset confirmé à 00:02:12).
+> ⚠️ **La cause de fond** : ce rapport ne voit **jamais** l'heure de départ d'un job. Il lit
+> la fin de la rotation (`generated_at` du plan) et l'heure du restart. Il ne peut donc pas
+> distinguer un départ tardif d'une exécution lente — c'est le piège n° 1, qui était écrit en
+> dur dans le générateur. Il énonce maintenant ce qu'il mesure, puis ne déduit que ce que les
+> données portent : un plan écrit **avant minuit** vient forcément du déclencheur externe, le
+> secours n'ayant jamais atterri avant 03h sur ce dépôt. Pour le reste il renvoie à
+> `gh run list`. Un retard dont le plan était prêt avant minuit passe de ❌ à ⚠️, **en restant
+> affiché**. Rejoué sur les 155 plans archivés : **39 des 40 retards gardent leur ❌**, seul
+> le 28/11 bascule.
+>
 > 🟢 **La radio est revenue à son niveau d'avant la panne** (mesuré le 29/11/2026 sur les
 > rapports quotidiens — reproduire : `awk 'FNR==4' Radio/logs/diffusion_*.log`, qui sort la
 > ligne « État » de chaque journée ; `sed -n '4p'` ne marcherait pas, sed enchaîne les
 > fichiers en un seul flux) :
 >
-> Fenêtres complètes, pas des échantillons — tous les rapports disponibles (le plus ancien
-> est celui du 30/08/2026) :
+> Fenêtres complètes, pas des échantillons — les 90 rapports disponibles, du 31/08 au
+> 28/11/2026 (remesuré le 29/11 au soir ; les trois lignes font bien 47+39+4 = 90) :
 >
 > | Période | Jours | Coupures/trous par jour | Doublons par jour |
 > |---|---|---|---|
-> | Avant la panne (30/08→16/10) | 46 | 0,61 | 0,13 |
+> | Avant la panne (31/08→16/10) | 47 | 0,64 | 0,13 |
 > | Pendant la panne (17/10→24/11) | 39 | 1,79 | 1,62 |
-> | Depuis la remise en service (25→27/11) | 3 | **0,33** | **0,00** |
+> | Depuis la remise en service (25→28/11) | 4 | **0,25** | **0,00** |
 >
-> ⚠️ **Seulement 3 jours dans la dernière ligne.** Elle montre un retour au niveau d'avant,
+> ⚠️ **Seulement 4 jours dans la dernière ligne.** Elle montre un retour au niveau d'avant,
 > elle ne le démontre pas encore : il faut 2 à 3 semaines pour que ces moyennes soient
 > comparables à celles des deux premières lignes.
+>
+> ⚠️ La version de ce tableau écrite le 29/11 dans la journée annonçait « 46 jours · 0,61 »
+> pour une fenêtre déclarée ouverte au 30/08 — or 30/08→16/10 en compte 48. Le total ne
+> tombait pas sur 90 : la ligne décrivait en réalité 01/09→16/10. Toujours vérifier que les
+> jours des lignes somment au nombre de rapports.
 >
 > ⚠️ **« Avant la panne » n'était pas tout vert non plus.** Octobre affichait `État : ❌` un
 > jour sur deux, et il y a eu des doublons avant la panne aussi : 5 journées en septembre
@@ -106,8 +129,8 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 >
 > 🟡 **Ce qui reste — deux anomalies structurelles, antérieures à la panne :**
 >
-> 1. **Trou du redémarrage de minuit, ~2 min vers 00:01:4x — 21 journées sur 90, et
->    20 sur 51 hors panne (39 %).** C'est ce second chiffre qui décrit le système normal :
+> 1. **Trou du redémarrage de minuit, ~2 min vers 00:01:4x — 22 journées sur 90, et
+>    21 sur 51 hors panne (41 %).** C'est ce second chiffre qui décrit le système normal :
 >    pendant les 40 nuits de panne le reset tombait à 03 h-05 h, il ne pouvait donc pas créer
 >    de trou à minuit. Le restart est confirmé vers 00:02:0x, soit **après** la fin du créneau
 >    de `000_TRANSITION` (00:02), pendant que `BLOC_A` est à l'antenne. Mesuré **+133 s le
@@ -123,15 +146,24 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 >    et un créneau de 120 s qui se referme **15 s après** qu'elle a joué, juste avant que le
 >    restart n'atterrisse. Action : porter le créneau à **300 s (00:00-00:05)**, qui couvre
 >    21/21 des trous relevés, contre 19 % pour le « 180 s » noté ici le même jour. **Aucun
->    média à ajouter** : 324 s > 300 s. Vérifier sur **14 jours** — à 39 % de base, 3 jours
+>    média à ajouter** : 324 s > 300 s. Vérifier sur **14 jours** — à 41 % de base, 3 jours
 >    propres ont une chance sur cinq d'arriver sans qu'on ait rien corrigé.
-> 2. **Dernière louange de la nuit tronquée, ou suivie d'un trou — 51 journées sur 90 (57 %).**
->    `BLOC_E_LOUANGE_NUIT` vers 23h5x : +17 s le 25/11, −96 s le 26/11, −270 s le 27/11,
->    −126 s le 09/10, −258 s le 14/10. La plus **fréquente** des deux, mais le titre suivant
->    enchaîne : effet mineur. À ne traiter qu'après le trou de minuit.
+> 2. **Dernière louange de la nuit tronquée, ou suivie d'un trou — 52 journées sur 90 (58 %).**
+>    `BLOC_E_LOUANGE_NUIT` vers 23h5x, écarts de **−462 s (05/09) à +226 s (19/11)** : −96 s
+>    le 26/11, −270 s le 27/11, +70 s le 28/11, −126 s le 09/10, −258 s le 14/10. La plus
+>    **fréquente** des deux, mais le titre suivant enchaîne : effet mineur. À ne traiter
+>    qu'après le trou de minuit. ⚠️ La fourchette « +17 s à −270 s » écrite ici le 29/11 était
+>    fausse des deux côtés : elle ne portait que sur les derniers jours, pas sur les 90.
 >
-> Reproduire ces deux fréquences :
+> ⚠️ **Ces fractions se périment seules.** Les rapports sont élagués à 90 jours, donc la
+> fenêtre glisse d'un jour par nuit. Le 29/11, entre deux mesures de la **même journée**, le
+> 30/08 est sorti et le 28/11 est entré : le trou de minuit est passé de 20/51 à 21/51 et la
+> louange de nuit de 51/90 à 52/90, sans qu'aucune panne survienne. Relire la fenêtre avant
+> de citer l'un de ces chiffres.
+>
+> Reproduire ces deux fréquences, et la fenêtre qui les porte :
 > ```bash
+> ls Radio/logs/diffusion_*.log | sed -n '1p;$p'
 > for f in Radio/logs/diffusion_*.log; do grep -qE "^00:0[0-4]:.*(TROU APRÈS|COUPÉ)" "$f" && echo "$f"; done | wc -l
 > for f in Radio/logs/diffusion_*.log; do grep -qE "^23:.*BLOC_E_LOUANGE_NUIT.*(TROU APRÈS|COUPÉ)" "$f" && echo "$f"; done | wc -l
 > ```
