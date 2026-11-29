@@ -37,8 +37,11 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > ⚠️ Le rapport écrit « rotation à 23h36 (+7 min) » là où le run part à 23:31:02 : il mesure
 > **l'écriture du plan**, pas le départ du job. Les deux chiffres sont justes, ils ne mesurent
 > pas la même chose — ne pas conclure à un retard de déclencheur sans regarder `gh run list`.
-> ⚠️ Le reset tombe à **+70 s** : `000_TRANSITION` ne couvre que 2 min, la marge réelle est
-> d'une minute. Voir « ce qui reste » ci-dessous : c'est la cause du trou de 00:01.
+> ⚠️ **Il n'y a pas de marge : le restart tombe juste après la couverture.** Le job part à
+> +70 s, mais le restart de l'AutoDJ n'est confirmé que vers **00:02:04–00:02:11**, soit
+> +124 à +131 s — alors que `000_TRANSITION` s'arrête à +120 s. La phrase « la marge réelle
+> est d'une minute », écrite ici le 26/11, était fausse : la coupure survient **hors** du
+> créneau, pendant que `BLOC_A` est à l'antenne. Voir « ce qui reste » ci-dessous.
 >
 > 🟢 **Le verdict quotidien ne rougit plus pour un non-événement** (corrigé le 26/11/2026).
 > Le 25/11, 47 événements serveur à 23:32:59 — la rotation du soir reconstruisant les
@@ -103,12 +106,22 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 >
 > 🟡 **Ce qui reste — deux anomalies structurelles, antérieures à la panne :**
 >
-> 1. **Trou du redémarrage de minuit, ~2 min vers 00:01:4x — 21 journées sur 90 (23 %).**
->    Le reset atterrit à +70 s et `000_TRANSITION` ne couvre que 120 s : quand le trou
->    dépasse, il déborde de la couverture. Mesuré **+133 s le 13/10 et +133 s le 27/11** —
->    strictement identique avant et après la panne. La plus **grave** des deux.
->    👉 Piste : allonger `000_TRANSITION` à 180 s, puis vérifier sur 2 semaines que la ligne
->    `TROU` de 00:01 ne revient pas (23 % de base : 3 jours ne prouveraient rien).
+> 1. **Trou du redémarrage de minuit, ~2 min vers 00:01:4x — 21 journées sur 90, et
+>    20 sur 51 hors panne (39 %).** C'est ce second chiffre qui décrit le système normal :
+>    pendant les 40 nuits de panne le reset tombait à 03 h-05 h, il ne pouvait donc pas créer
+>    de trou à minuit. Le restart est confirmé vers 00:02:0x, soit **après** la fin du créneau
+>    de `000_TRANSITION` (00:02), pendant que `BLOC_A` est à l'antenne. Mesuré **+133 s le
+>    13/10 et +133 s le 27/11** — identique avant et après la panne. La plus **grave** des deux.
+>    ⚠️ **`000_TRANSITION` n'apparaît dans aucun des 90 rapports** — `grep -l " 000_TRANSITION "
+>    Radio/logs/diffusion_*.log` rend 0. Le premier titre de la journée est diffusé par
+>    `015_REMPLISSAGE`, le filet de secours. La playlist censée couvrir ce silence ne joue
+>    donc pas, et élargir son créneau ne changerait rien tant que ce n'est pas réglé.
+>    👉 **Procédure complète et chiffrée : [`PROCEDURE_TROU_DE_MINUIT.md`](PROCEDURE_TROU_DE_MINUIT.md)**
+>    (29/11/2026). Elle corrige la piste « 180 s » notée ici le même jour : mesuré sur la fin
+>    réelle des 21 trous, un créneau à 00:03 n'en couvre que **19 %**, autant que les 120 s
+>    actuelles — les trous finissent entre 00:03:12 et 00:04:46. La cible est **300 s
+>    (00:00-00:05)**, qui couvre 21/21. Vérifier sur **14 jours** : à 39 % de base, 3 jours
+>    propres ont une chance sur cinq d'arriver sans qu'on ait rien corrigé.
 > 2. **Dernière louange de la nuit tronquée, ou suivie d'un trou — 51 journées sur 90 (57 %).**
 >    `BLOC_E_LOUANGE_NUIT` vers 23h5x : +17 s le 25/11, −96 s le 26/11, −270 s le 27/11,
 >    −126 s le 09/10, −258 s le 14/10. La plus **fréquente** des deux, mais le titre suivant
