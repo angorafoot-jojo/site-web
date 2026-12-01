@@ -33,3 +33,6 @@ azuracast_4_blocs_debug.json
 
 # IDE
 .idea/
+
+# Site préparé par la CI pour GitHub Pages (liste blanche, voir ci.yml)
+_site/
