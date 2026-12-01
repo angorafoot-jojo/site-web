@@ -6,7 +6,8 @@
  * Contrôles effectués :
  *   1. Syntaxe JSON valide pour chaque fichier assets/data/
  *   2. Champs requis présents et non vides pour chaque schéma
- *   3. IDs uniques au sein de chaque fichier
+ *   3. IDs, slugs et pointeurs média uniques au sein de chaque fichier
+ *      (un slug dupliqué fait disparaître une page en silence)
  *   4. Fichiers EPUB locaux présents sur disque
  *   5. HEAD request sur les URLs PDF/MP3 externes (sauf --quick)
  *   6. Icônes SVG — tout href="#icon-xxx" dans les HTML a un <symbol> dans nav.js
@@ -236,6 +237,49 @@ async function validateFile(filename) {
   } else {
     logOk(`IDs uniques`);
   }
+
+  /* 3b-bis. Slugs uniques ───────────────────────────────────────
+     Le slug est le nom du fichier de page généré par generate-pages.mjs
+     (et, pour les audios/podcasts, le nom du fichier sur le CDN).
+     Deux éléments qui le partagent s'écrasent donc EN SILENCE : le second
+     écrit par-dessus la page du premier, et un contenu disparaît du site
+     sans qu'aucune erreur n'apparaisse — ni ici, ni à la génération.
+     Constaté le 29/11/2026 : 6 doublons dans videos.json et 1 collision
+     entre deux messages distincts dans audios.json, dont l'un n'avait
+     aucune page. Ne pas affaiblir ce contrôle en warning. */
+  const slugs    = data.map(item => String(item.slug ?? item.id));
+  const dupSlugs = [...new Set(slugs.filter((s, i) => slugs.indexOf(s) !== i))];
+  if (dupSlugs.length > 0) {
+    dupSlugs.forEach(slug => {
+      const ids = data.filter(it => String(it.slug ?? it.id) === slug).map(it => it.id);
+      logErr(`slug dupliqué "${slug}" — ids ${ids.join(', ')} : une seule page sera générée`);
+    });
+  } else {
+    logOk(`Slugs uniques`);
+  }
+
+  /* 3b-ter. Pointeurs média uniques ─────────────────────────────
+     Deux contenus qui pointent le même EPUB / MP3 / vidéo YouTube sont
+     presque toujours une ligne dupliquée dont on a oublié de changer la
+     source : le visiteur reçoit alors le mauvais média sous le bon titre.
+     C'est ce qui s'est produit pour « Entrer dans son repos — Introduction
+     générale Partie 2 », qui servait le MP3 d'un tout autre message.
+     Aucun média n'est légitimement partagé dans ce projet (vérifié le
+     29/11/2026 sur les 9 fichiers de assets/data/). */
+  (schema.mediaFields || []).forEach(({ field }) => {
+    const seen = new Map();
+    data.forEach(item => {
+      const val = item[field];
+      if (!val) return;
+      if (!seen.has(val)) seen.set(val, []);
+      seen.get(val).push(item.id);
+    });
+    [...seen.entries()]
+      .filter(([, ids]) => ids.length > 1)
+      .forEach(([val, ids]) => {
+        logErr(`${field} partagé par les ids ${ids.join(', ')} : "${val}"`);
+      });
+  });
 
   /* 3c. Champs requis ────────────────────────────────────────── */
   let fieldErrors = 0;
