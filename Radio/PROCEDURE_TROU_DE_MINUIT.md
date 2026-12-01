@@ -229,6 +229,22 @@ playlist est muette — c'est l'erreur commise ici le 29/11, corrigée le même 
 
 ## 4. Étape 1 à 3 — le changement (cas B uniquement)
 
+> ✅ **Appliqué le 01/12/2026 vers 03h39 UTC.** Les deux playlists ont été modifiées dans
+> l'interface AzuraCast (v0.17.2), puis **relues depuis le serveur** — pas seulement
+> vérifiées à l'écran :
+>
+> ```js
+> (await (await fetch('/api/station/1/playlists')).json())
+>   .filter(p => ['000_TRANSITION','BLOC_A_SERIE_DU_JOUR'].includes(p.name))
+>   .map(p => [p.name, p.schedule_items.map(s => s.start_time + '->' + s.end_time)]);
+> // => 000_TRANSITION 0->5  ·  BLOC_A_SERIE_DU_JOUR 5->559
+> ```
+>
+> `start_time` / `end_time` sont des entiers **HHMM**, pas des minutes : `5` = 00h05 et
+> `559` = 05h59. Le reste de la fiche est inchangé (3 titres, 324 s, Mode Jingle, aucun
+> jour coché, pas de bouclage). La vérification sur 14 jours commence au rapport du
+> **01/12/2026**, lisible le 02/12 — voir §5.
+
 ### 4.1 — Le changement côté AzuraCast
 
 1. **Playlists** → `000_TRANSITION` → onglet **Scheduling**.
@@ -259,6 +275,11 @@ que AzuraCast, jamais après.
 | `Radio/validate_paths.py` — `EXPECTED_SLOTS` | `"000_TRANSITION": (0, 2)` → `(0, 5)` **et** `"BLOC_A_SERIE_DU_JOUR": (2, 559)` → `(5, 559)` |
 | `Radio/README.md` §1, tableau des playlists | `00h00 – 00h02` → `00h00 – 00h05` et `BLOC_A` `00h02 – 05h59` → `00h05 – 05h59` |
 | `Radio/playback_report.py` — commentaires l. 80-83 et l. 97 | Ils affirment que les 2 min couvrent la coupure. Corriger le texte ; `MIDNIGHT_RESET_WINDOW` vaut déjà `00:00–00:03` et n'a pas besoin de bouger pour autant que les rapports restent lisibles |
+
+✅ Les trois sont faits (01/12/2026), plus la docstring de
+`test_reset_tardif_rend_la_bascule_sur_silence_bien_reelle`, qui citait « les 2 min ».
+**182 tests verts.** Aucun test ne portait sur `EXPECTED_SLOTS` : la valeur n'est contrôlée
+qu'à l'exécution de `validate_paths.py` contre l'API, ce qui reste une lacune connue.
 
 Puis :
 

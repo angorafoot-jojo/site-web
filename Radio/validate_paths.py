@@ -36,9 +36,15 @@ def iter_config_paths(node: Any, key: str | None = None) -> Iterator[str]:
 # restart de minuit ; BLOC_A enchaîne à 00:02. Toute dérive (planification
 # vidée, playlist désactivée, option interrupt réactivée) fait échouer la
 # validation → Issue GitHub avant la prochaine rotation.
+# Créneaux attendus, en HHMM (le format de start_time/end_time de l'API).
+# 000_TRANSITION est passée de (0, 2) à (0, 5) le 01/12/2026, et BLOC_A de (2, 559)
+# à (5, 559) dans le même geste : le restart de l'AutoDJ est confirmé vers
+# 00:02:0x, soit APRÈS la fin de l'ancien créneau de 120 s. Voir
+# PROCEDURE_TROU_DE_MINUIT.md. La playlist a 324 s de contenu, donc 300 s de
+# créneau n'ont demandé aucun ajout de média.
 EXPECTED_SLOTS = {
-    "000_TRANSITION": (0, 2),
-    "BLOC_A_SERIE_DU_JOUR": (2, 559),
+    "000_TRANSITION": (0, 5),
+    "BLOC_A_SERIE_DU_JOUR": (5, 559),
     "BLOC_B_SERIE_DU_JOUR": (600, 1159),
     "BLOC_C_SERIE_DU_JOUR": (1200, 1759),
     # BLOC_D s'arrête à 23h29 : la rotation de 23h30 ne doit JAMAIS reconstruire
