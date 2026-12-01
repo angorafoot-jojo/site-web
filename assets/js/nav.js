@@ -211,7 +211,12 @@ window.EduRoyaume.config.version   = '1.0.0';
      ✓ script-src : 'unsafe-inline' supprimé — tous les blocs <script> inline externalisés.
      ⚠ style-src  : 'unsafe-inline' conservé — 28 attributs style= répartis sur 10+ pages.
        Certains sont dynamiques (background-image URL, progress width=0%).
-       Supprimer après migration vers classes CSS ou initialisation JS (CAT-05). */
+       Supprimer après migration vers classes CSS ou initialisation JS (CAT-05).
+     ⚠ connect-src : le motif est *.sentry.io, PAS *.ingest.sentry.io.
+       L'hôte réel du DSN est o<id>.ingest.us.sentry.io : le label « us » s'intercale,
+       donc *.ingest.sentry.io ne correspond pas et bloquait TOUS les envois Sentry.
+       Le SDK s'annonçait pourtant « initialisé » — panne silencieuse, corrigée le 28/11/2026.
+       Ne pas resserrer ce motif sans vérifier la console sur une page réelle. */
   var CSP_META = '<meta http-equiv="Content-Security-Policy" content="'
     + "default-src 'self';"
     + " script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com;"
@@ -220,7 +225,7 @@ window.EduRoyaume.config.version   = '1.0.0';
     + " img-src 'self' data: img.youtube.com;"
     + " frame-src www.youtube.com www.youtube-nocookie.com drive.google.com;"
     + " media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com;"
-    + " connect-src 'self' parole-prophetique-fm.levangileduroyaume.com api.rss2json.com *.ingest.sentry.io;"
+    + " connect-src 'self' parole-prophetique-fm.levangileduroyaume.com api.rss2json.com *.sentry.io;"
     + " object-src 'none';"
     + " base-uri 'self';"
     + " form-action 'none';"
