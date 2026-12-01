@@ -26,10 +26,21 @@ local est presque toujours en retard.
 | `Radio/logs/diffusion_<date>.log` | ce qui est passé **à l'antenne** la veille | l'heure de départ des jobs |
 
 ⚠️ **Piège n° 1 — ne jamais conclure sur l'un en lisant l'autre.** La ligne `PONCTUALITÉ`
-du rapport mesure *l'écriture du plan*, pas le départ du job : elle peut annoncer
+du rapport mesure *la fin de l'opération*, pas le départ du job : elle peut annoncer
 « rotation à 23h36 (+7 min) » alors que `gh run list` montre un départ à 23:31:02. Les deux
 chiffres sont justes, ils ne mesurent pas la même chose. **Un retard de déclencheur ne se
 constate que dans `gh run list`.**
+
+Ce piège était **écrit en dur dans le générateur de rapport** jusqu'au 29/11/2026 : tout
+retard de plus de 15 min produisait « le déclencheur externe (cron-job.org) n'a pas répondu
+et le cron GitHub de secours a rattrapé en retard ». Le 28/11 cette phrase est sortie pour
+une rotation partie à **23:30:59 en `workflow_dispatch`**, qui avait seulement duré 966 s au
+lieu de ~330 s ; le secours n'est parti que le lendemain à 05:14:30. Depuis le correctif, le
+rapport énonce ce qu'il mesure et ne déduit qu'une chose : **un plan écrit avant minuit vient
+du déclencheur externe** (le secours n'a jamais atterri avant 03h sur ce dépôt), et ce
+retard-là passe en ⚠️, pas en ❌. Un `PONCTUALITÉ : ⚠️` se lit donc « job lent », un
+`PONCTUALITÉ : ❌` « opération réellement décalée » — et dans les deux cas, seul
+`gh run list` nomme le déclencheur.
 
 ## Le relevé
 
@@ -108,9 +119,17 @@ for f in Radio/logs/diffusion_*.log; do grep -qE "^23:.*BLOC_E_LOUANGE_NUIT.*(TR
 ```
 
 Rendre ces deux nombres **sur le dénominateur du bloc C**, jamais seuls.
-Dénominateur à préférer pour (1) : **20 / 51 jours hors panne (39 %)**. Les 21/90 sont
+Dénominateur à préférer pour (1) : **21 / 51 jours hors panne (41 %)**. Les 22/90 sont
 dilués par les 40 nuits où le reset tombait à 03 h-05 h et ne pouvait pas créer de trou à
-minuit.
+minuit. (2) vaut **52 / 90 (58 %)**, écarts de −462 s (05/09) à +226 s (19/11) — mesures du
+29/11/2026 au soir.
+
+⚠️ **Ces fractions se périment seules, sans qu'il arrive quoi que ce soit.** Les rapports
+sont élagués à 90 jours : la fenêtre glisse d'un jour par nuit. Le 29/11, entre deux mesures
+de la **même journée**, le 30/08 est sorti et le 28/11 est entré — (1) est passé de 20/51 à
+21/51 et (2) de 51/90 à 52/90. Donc : relire la fenêtre (`ls … | sed -n '1p;$p'`) et la citer
+avec le chiffre, et **vérifier que les jours d'un tableau par périodes somment au nombre de
+rapports** — le tableau du README annonçait 46+39+3 pour 90 rapports, et personne ne l'a vu.
 ⚠️ **`000_TRANSITION` n'apparaît dans AUCUN des 90 rapports — et pourtant elle joue.**
 Le vidage du 29/11/2026 donne `played_at` = 00:01:45 UTC cette nuit-là, dans sa fenêtre.
 C'est la journalisation qui l'ignore (`is_jingle: true`, hypothèse non confirmée). Piège :
@@ -121,7 +140,7 @@ Le « correctif à 180 s » qui circulait est faux — mesuré sur la fin réell
 créneau à 00:03 n'en couvre que 19 %, autant que les 120 s actuelles. Cible : **300 s**,
 et **aucun média à ajouter** (3 titres, `total_length` = 324 s, relevé le 29/11).
 Procédure chiffrée : `Radio/PROCEDURE_TROU_DE_MINUIT.md` (29/11/2026). Vérifier sur
-**14 jours** : à 39 % de base, 3 jours propres ont 1 chance sur 5 d'arriver pour rien.
+**14 jours** : à 41 % de base, 3 jours propres ont 1 chance sur 5 d'arriver pour rien.
 (2) ne se traite qu'après (1) : le titre suivant enchaîne, l'effet est mineur.
 
 ### E. Alertes bâillonnées — à faire **en premier** si quelque chose semble muet
@@ -144,7 +163,7 @@ plus `declencheur`, `validation` et `urgent` (avec `radio`).
 grep -h "^JINGLES :" Radio/logs/diffusion_*.log
 ```
 
-Sur 90 jours la ligne va de **72 % à 131 %** (moyenne des journées 94,8 %, mesuré le
+Sur 90 jours la ligne va de **72 % à 131 %** (moyenne des journées 95,0 %, remesuré le
 29/11/2026). Le « 99,9 % » qui circule est une moyenne sur 30 jours, pas une cible.
 **Une seule journée n'est jamais un verdict** — 89 % ou 94 % est du bruit, pas une régression.
 

@@ -17,8 +17,9 @@ from playback_report import (norm_title, build_plan_section, build_health_sectio
                              is_expected_incident, in_window,
                              ROTATION_WINDOW, MIDNIGHT_RESET_WINDOW,
                              window_around, delay_minutes, is_on_time,
-                             watch_time, plan_time, evening_rotation_time,
+                             watch_time, plan_datetime, evening_rotation_time,
                              _cut_by_midnight_reset,
+                             rotation_without_onair_effect, punctuality_notes,
                              RESET_SCHEDULED, ROTATION_SCHEDULED,
                              PUNCTUALITY_TOLERANCE_MINUTES)
 
@@ -668,13 +669,16 @@ def test_window_around_encadre_lhorodatage_et_borne_la_journee():
     assert window_around(time(23, 58), 10, 5) == (time(23, 48), time(23, 59, 59))
 
 
-def test_watch_time_et_plan_time_lisent_les_heures_reelles():
+def test_watch_time_et_plan_datetime_lisent_les_heures_reelles():
     assert watch_time(summarize_watch(parse_watch_records(
         surveillance_a("03:47:12")))) == time(3, 47, 12)
     assert watch_time(None) is None
-    assert plan_time(plan_date_a("2026-06-25T02:56:04.123456+00:00")) == time(2, 56, 4)
-    assert plan_time(plan_2_blocs()) is None          # plan sans horodatage
-    assert plan_time({"generated_at": "pas une date"}) is None
+    # Microsecondes écartées, et la DATE conservée : c'est elle qui dit si la
+    # rotation a fini avant la journée qu'elle prépare.
+    assert plan_datetime(plan_date_a("2026-06-25T02:56:04.123456+00:00")) == \
+        datetime(2026, 6, 25, 2, 56, 4, tzinfo=timezone.utc)
+    assert plan_datetime(plan_2_blocs()) is None      # plan sans horodatage
+    assert plan_datetime({"generated_at": "pas une date"}) is None
 
 
 def test_rotation_en_retard_deplace_la_fenetre_des_echecs_reseau():
@@ -731,7 +735,11 @@ def test_monitor_passe_au_rouge_sur_un_retard_seul():
     assert "PONCTUALITÉ : ❌" in out
     assert "rotation à 02h56 pour 23h30 (+206 min)" in out
     assert "reset de minuit à 03h47 pour 00h00 (+227 min)" in out
+    # Le déclencheur est nommé comme SUSPECT, jamais comme constat : ce rapport
+    # ne voit pas l'heure de départ des jobs (cf. le faux positif du 28/11).
     assert "cron-job.org" in out
+    assert "a pu rester muet" in out
+    assert "n'a pas répondu" not in out
 
 
 def test_monitor_ponctualite_verte_quand_tout_est_a_lheure():
@@ -741,6 +749,70 @@ def test_monitor_ponctualite_verte_quand_tout_est_a_lheure():
     assert "PONCTUALITÉ : ✅" in out
     assert "rotation à 23h31 pour 23h30 (+1 min)" in out
     assert "❌" not in out
+
+
+# ── Ponctualité : la cause mesurée, jamais la cause affirmée ────────────────
+# Le 28/11/2026 ce rapport a écrit « le déclencheur externe (cron-job.org) n'a
+# pas répondu et le cron GitHub de secours a rattrapé en retard » pour une
+# rotation partie à 23:30:59 en `workflow_dispatch`, qui avait seulement duré
+# 966 s (16 min 06 s) au lieu des ~5 min 30 des nuits voisines. Le secours,
+# lui, n'est parti que le lendemain à 05:14:30. Les deux moitiés de la phrase
+# étaient fausses, et le verdict ❌ ne portait sur aucun événement d'antenne.
+# Reproduire : gh run list --workflow radio-rotation.yml --limit 10 \
+#                --json createdAt,event,conclusion
+
+def test_rotation_finie_avant_minuit_na_pas_deffet_a_lantenne():
+    # Cas réel du 28/11/2026 : plan écrit la veille à 23:47:09, journée prête.
+    veille = datetime(2026, 11, 27, 23, 47, 9, tzinfo=timezone.utc)
+    assert rotation_without_onair_effect(veille, date(2026, 11, 28)) is True
+    # Rotation tombée après minuit (les 32 nuits de panne) : effet bien réel.
+    apres = datetime(2026, 11, 28, 2, 56, 4, tzinfo=timezone.utc)
+    assert rotation_without_onair_effect(apres, date(2026, 11, 28)) is False
+    # Plan absent ou illisible : ne rien déduire du tout.
+    assert rotation_without_onair_effect(None, date(2026, 11, 28)) is False
+
+
+def test_notes_de_ponctualite_mesurent_avant_de_supposer():
+    veille = datetime(2026, 11, 27, 23, 47, 9, tzinfo=timezone.utc)
+    notes = "\n".join(punctuality_notes(
+        [("rotation", ROTATION_SCHEDULED, time(23, 47, 9), 17.0)],
+        veille, date(2026, 11, 28)))
+    # Ce qui est mesuré, dit avant toute déduction.
+    assert "l'heure imprimée est celle de la FIN de l'opération" in notes
+    assert "ne sait pas départager" in notes
+    # La déduction que les données portent, et pas une de plus.
+    assert "le déclencheur externe a donc bien tiré" in notes
+    assert "cron-job.org" not in notes
+    assert "n'a pas répondu" not in notes
+
+    # Rotation après minuit : le déclencheur devient un suspect nommé, avec la
+    # commande qui tranche — toujours pas un constat.
+    apres = datetime(2026, 11, 28, 2, 56, 4, tzinfo=timezone.utc)
+    tardive = "\n".join(punctuality_notes(
+        [("rotation", ROTATION_SCHEDULED, time(2, 56, 4), 206.0)],
+        apres, date(2026, 11, 28)))
+    assert "a pu rester muet" in tardive
+    assert "gh run list --workflow radio-rotation.yml" in tardive
+    assert "n'a pas répondu" not in tardive
+
+
+def test_monitor_ne_rougit_pas_pour_une_rotation_seulement_lente():
+    """Cas réel du 28/11/2026 : 0 coupure, 0 doublon, 0 incident serveur,
+    reset confirmé à 00:02:12 — et pourtant « État : ❌ » pour un job lent
+    dont le plan était prêt avant minuit. Rouge pour un non-événement."""
+    h = [entry("a", 8, 0, duration=60), entry("b", 8, 1, duration=60)]
+    logs = {"server": "", "midnight": surveillance_a("00:02:12"), "boundary": ""}
+    out = build_monitor_section(h, JOUR,
+                                plan_date_a("2026-06-24T23:47:09+00:00"), logs)
+    assert "État : ⚠️ RAS — un job lent, sans effet à l'antenne" in out
+    # Le retard reste VISIBLE : l'adoucir ne veut pas dire le cacher.
+    assert "ponctualité : rotation +17 min" in out
+    assert "PONCTUALITÉ : ⚠️" in out
+    assert "rotation à 23h47 pour 23h30 (+17 min)" in out
+    assert "le déclencheur externe a donc bien tiré" in out
+    # La régression que ces tests existent pour empêcher.
+    assert "❌" not in out
+    assert "cron-job.org" not in out
 
 
 def test_monitor_dit_quand_les_heures_sont_inconnues():
@@ -769,7 +841,7 @@ def test_evening_rotation_time_lit_le_plan_du_lendemain():
     # bien tombée pendant la journée du 25.
     assert evening_rotation_time(
         plan_date_a("2026-06-25T23:36:32+00:00"), JOUR) == time(23, 36, 32)
-    # Partie après minuit : elle appartient au 26, où plan_time la couvre déjà.
+    # Partie après minuit : elle appartient au 26, que son rapport couvre déjà.
     assert evening_rotation_time(
         plan_date_a("2026-06-26T00:12:00+00:00"), JOUR) is None
     assert evening_rotation_time(None, JOUR) is None

@@ -38,10 +38,11 @@ plus que les 120 s actuelles. **La valeur à viser est 300 s (00:00–00:05)**, 
 
 ### 1.2 — La fréquence était sous-estimée
 
-`CLAUDE.md` annonce 21 journées sur 90, soit 23 %. C'est exact, mais dilué : pendant les
+`CLAUDE.md` annonce 22 journées sur 90, soit 24 %. C'est exact, mais dilué : pendant les
 40 nuits de panne du déclencheur, le reset tombait à 03 h–05 h, donc il ne pouvait pas créer
 de trou à minuit. **Sur les 51 journées où la chaîne fonctionnait normalement, le trou touche
-20 journées — 39 %.** C'est le chiffre qui décrit le comportement normal du système.
+21 journées — 41 %** (remesuré le 29/11/2026 au soir : la fenêtre de 90 jours glisse,
+le 28/11 est entré et le 30/08 est sorti). C'est le chiffre qui décrit le comportement normal du système.
 
 ### 1.3 — `000_TRANSITION` joue bel et bien — c'est le journal qui l'ignore
 
@@ -209,7 +210,7 @@ playlist est muette — c'est l'erreur commise ici le 29/11, corrigée le même 
 ### 4.2 — Pourquoi 300 s et pas 240 s
 
 240 s couvre 80 % des trous observés, 300 s les couvre tous, et la marge coûte ~1 minute de
-jingle par jour sur une antenne qui en diffuse 34. Avec 39 % de fréquence de base, viser 80 %
+jingle par jour sur une antenne qui en diffuse 34. Avec 41 % de fréquence de base, viser 80 %
 laisserait un trou tous les 12 jours environ — assez rare pour qu'on croie le problème réglé,
 assez fréquent pour qu'il revienne. C'est le piège que ce projet connaît bien.
 
@@ -238,7 +239,7 @@ un commentaire expliquant pourquoi la valeur a changé — pas en les supprimant
 
 ## 5. Étape 4 — vérification sur 2 semaines
 
-Avec 39 % de fréquence de base, **trois jours sans trou ne prouvent rien** : il y a une
+Avec 41 % de fréquence de base, **trois jours sans trou ne prouvent rien** : il y a une
 chance sur cinq d'enchaîner trois jours propres sans avoir rien corrigé. Il faut 14 relevés.
 
 Chaque matin, après `git pull` :
@@ -269,7 +270,7 @@ for f in Radio/logs/diffusion_*.log; do grep -qE "^00:0[0-5]:.*(TROU APRÈS|COUP
 
 | Mesure | Avant le changement | Objectif |
 |---|---|---|
-| Trou 00:00–00:04, jours sains | **20 / 51 — 39 %** | 0 / 14 |
+| Trou 00:00–00:04, jours sains | **21 / 51 — 41 %** | 0 / 14 |
 | `played_at` dans la fenêtre de minuit | ✅ 00:01:45 le 29/11 | inchangé — elle doit continuer à jouer |
 | Premier titre journalisé de la journée | ≤ 111 s, 51/51 | inchangé — ne pas dégrader |
 | `total_length` ≥ créneau | 324 s ≥ 300 s | inchangé — surveiller si on retire un média |
@@ -291,7 +292,7 @@ Liquidsoap — hors du périmètre de cette procédure.
 
 ## 6. Pièges connus
 
-1. **Trois jours ne sont pas une tendance.** Avec 39 % de base, il faut 14 relevés. Ce projet
+1. **Trois jours ne sont pas une tendance.** Avec 41 % de base, il faut 14 relevés. Ce projet
    a déjà conclu trop vite quatre fois ; le §1 de ce document en est la liste.
 2. **Modifier AzuraCast sans le code fait crier `radio-validate-paths.yml`**, qui ouvre une
    issue GitHub. Et une issue d'alerte ouverte **bâillonne toutes les alertes du même sujet**
@@ -313,7 +314,7 @@ Liquidsoap — hors du périmètre de cette procédure.
 
 - **La cause du restart lui-même.** Le reset de minuit redémarre l'AutoDJ par conception ;
   cette procédure cherche à couvrir le silence, pas à le supprimer.
-- **La louange de nuit tronquée** (`BLOC_E_LOUANGE_NUIT`, 23h5x, 51 journées sur 90). Plus
+- **La louange de nuit tronquée** (`BLOC_E_LOUANGE_NUIT`, 23h5x, 52 journées sur 90). Plus
   fréquente mais mineure — le titre suivant enchaîne. À traiter après, séparément.
 - **Les jingles réellement sautés côté serveur.** La capture Liquidsoap ne tourne que ~19,5 %
   des heures prévues : tout comptage serveur est un **minorant**.

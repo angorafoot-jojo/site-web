@@ -68,7 +68,7 @@ if [ "$SKIP_GH" -eq 0 ]; then
   run "gh issue list --state open --label radio --json number,title,labels,createdAt --jq '.[] | [.number, .createdAt, .title] | @tsv'"
 fi
 
-section "F. JINGLES — PAS un indicateur de santé (72 % à 131 % sur 90 j, moyenne 94,8 %
+section "F. JINGLES — PAS un indicateur de santé (72 % à 131 % sur 90 j, moyenne 95,0 %
    mesurée le 29/11/2026). Une seule journée n'est jamais un verdict."
 run "grep -h '^JINGLES :' Radio/logs/diffusion_*.log | tail -10"
 

@@ -945,21 +945,11 @@ def plan_datetime(plan: dict | None) -> datetime | None:
         return None
 
 
-def plan_time(plan: dict | None) -> time | None:
-    """Heure réelle de la rotation, lue dans le `generated_at` du plan du jour.
-
-    C'est la rotation qui écrit ce champ en fin d'exécution : c'est la seule
-    trace de son heure réelle côté rapport (le reste vit dans l'historique
-    GitHub Actions, hors de portée d'ici)."""
-    moment = plan_datetime(plan)
-    return moment.time() if moment else None
-
-
 def evening_rotation_time(next_plan: dict | None, day: date) -> time | None:
     """Heure de la rotation de FIN de journée — celle qui prépare le lendemain.
 
     Deux rotations touchent une même journée : celle de la veille au soir, qui
-    a préparé cette journée (`plan_time`), et celle du soir même, qui prépare
+    a préparé cette journée (`plan_datetime`), et celle du soir même, qui prépare
     la suivante. La seconde produit la même rafale d'échecs réseau — AutoDJ
     préchargeant dans des playlists en cours de réécriture — mais elle n'était
     couverte par aucune fenêtre.
@@ -972,10 +962,90 @@ def evening_rotation_time(next_plan: dict | None, day: date) -> time | None:
 
     Renvoie None si la rotation du lendemain n'a pas eu lieu ce jour-là (plan
     absent, ou rotation tombée après minuit : elle appartient alors au jour
-    suivant, où `plan_time` la couvre déjà).
+    suivant, où le rapport de ce jour-là la couvre déjà).
     """
     moment = plan_datetime(next_plan)
     return moment.time() if moment and moment.date() == day else None
+
+
+# Commande qui porte la seule information que ce rapport n'a pas : l'heure de
+# DÉPART des jobs, et le déclencheur qui les a lancés.
+PUNCTUALITY_PROBE = ("gh run list --workflow radio-{job}.yml --limit 10 "
+                     "--json createdAt,event,conclusion")
+
+
+def rotation_without_onair_effect(rotation_dt: datetime | None,
+                                  day: date) -> bool:
+    """Vrai si la rotation a fini en retard mais AVANT la journée qu'elle prépare.
+
+    Le plan du jour était alors prêt avant que la journée commence : rien n'est
+    passé à l'antenne autrement. C'est un job lent, pas un incident — et un
+    verdict rouge pour un non-événement est précisément ce qui fait que plus
+    personne ne lit les verdicts (AUDIT_2026-11-17.md §3.6, même défaut que la
+    rafale de la rotation du soir, corrigée le 26/11/2026).
+
+    Le relevé du 29/11/2026 ne montre aucun atterrissage du secours GitHub
+    avant 03h UTC (rotation : 03h52, 04h52, 05h14, 05h18 ; reset : 04h56,
+    05h48, 06h07). Un plan écrit avant minuit vient donc du déclencheur
+    externe. C'est la seule déduction que ce rapport puisse faire sur les
+    déclencheurs ; tout le reste vit dans l'historique GitHub Actions.
+    """
+    return rotation_dt is not None and rotation_dt.date() < day
+
+
+def punctuality_notes(late: list, rotation_dt: datetime | None,
+                      day: date) -> list[str]:
+    """Explique un retard par ce qui est MESURÉ, sans affirmer de cause.
+
+    Jusqu'au 29/11/2026, ce bloc écrivait « le déclencheur externe
+    (cron-job.org) n'a pas répondu et le cron GitHub de secours a rattrapé en
+    retard » dès qu'un retard dépassait la tolérance. Le 28/11 il l'a écrit
+    pour une rotation partie à 23:30:59 en `workflow_dispatch`, qui avait
+    seulement duré 966 s au lieu des ~330 s des nuits voisines : les deux
+    moitiés de la phrase étaient
+    fausses, et le secours n'est parti que le lendemain à 05:14:30.
+
+    Le rapport ne voit JAMAIS l'heure de départ d'un job — seulement la fin de
+    la rotation (`generated_at` du plan) et l'heure du restart de minuit. Il ne
+    peut donc pas distinguer un départ tardif d'une exécution lente, et ne doit
+    pas prétendre le faire : c'est le piège n° 1 de la skill verification-radio,
+    resté écrit en dur dans le générateur de rapport.
+    """
+    labels = {lab for lab, _, _, _ in late}
+    notes = ["   ↳ mesuré : l'heure imprimée est celle de la FIN de l'opération "
+             "(`generated_at` du plan pour la rotation, 1er contrôle de "
+             "surveillance pour le reset), pas celle du départ du job. Ce "
+             "chiffre mélange un départ tardif et une exécution lente, que ce "
+             "rapport ne sait pas départager."]
+
+    if "rotation" in labels:
+        if rotation_without_onair_effect(rotation_dt, day):
+            notes.append(
+                f"   ↳ rotation : plan écrit le {rotation_dt:%d/%m} avant "
+                "minuit, or le secours GitHub n'a jamais atterri avant 03h sur "
+                "ce dépôt — le déclencheur externe a donc bien tiré, et le "
+                "retard est la durée du job. Sans effet à l'antenne : le plan "
+                "était prêt avant la journée qu'il prépare.")
+        else:
+            notes.append(
+                "   ↳ rotation : plan écrit après minuit — le déclencheur "
+                "externe (cron-job.org) a pu rester muet et le secours GitHub "
+                "rattraper, mais ce rapport ne le voit pas. À confirmer : "
+                + PUNCTUALITY_PROBE.format(job="rotation")
+                + " · remise en service : REMISE_EN_SERVICE_DECLENCHEUR.md")
+            notes.append(
+                "   ↳ à l'antenne : la journée a commencé sur le plan de la "
+                "veille, le bloc en cours démarrant sur du contenu reconstruit.")
+
+    if "reset de minuit" in labels:
+        notes.append(
+            "   ↳ reset de minuit : le restart a eu lieu à l'heure imprimée, "
+            "donc le job a tourné à ce moment-là — le redémarrage tombe en "
+            "pleine programmation au lieu du creux de minuit, et la coupure "
+            "n'est plus couverte par 000_TRANSITION. Quel déclencheur l'a "
+            "lancé : " + PUNCTUALITY_PROBE.format(job="midnight-reset"))
+
+    return notes
 
 
 def nearest_incident(dt: datetime, groups: list[dict],
@@ -1022,7 +1092,10 @@ def build_monitor_section(history: list[dict], day: date, plan: dict | None,
     # Heures RÉELLES des deux opérations planifiées : tout le classement
     # « attendu / incident » en dépend (voir is_expected_incident).
     reset_at = watch_time(midnight)
-    rotation_at = plan_time(plan)
+    # La DATE du plan, pas seulement son heure : elle dit si la rotation a fini
+    # avant la journée qu'elle prépare (voir rotation_without_onair_effect).
+    rotation_dt = plan_datetime(plan)
+    rotation_at = rotation_dt.time() if rotation_dt else None
     # Rotation de fin de journée : elle prépare le lendemain, donc son heure se
     # lit dans le plan du lendemain (voir evening_rotation_time).
     evening_rotation_at = evening_rotation_time(next_plan, day)
@@ -1058,10 +1131,23 @@ def build_monitor_section(history: list[dict], day: date, plan: dict | None,
                    if n_expected_plays and len(plays) > n_expected_plays else 0)
 
     n_diffusion = len(real_anomalies) + len(doubles) + extra_plays
-    if n_diffusion or n_server or late:
+
+    # Un retard de rotation dont le plan a tout de même été écrit avant minuit
+    # est un job lent, pas un incident : à signaler, pas à teindre en rouge.
+    slow_only = [t for t in late if t[0] == "rotation"
+                 and rotation_without_onair_effect(rotation_dt, day)]
+    late_onair = [t for t in late if t not in slow_only]
+
+    if n_diffusion or n_server or late_onair:
         verdict = "❌ incident(s) détecté(s)"
-    elif n_expected or reset_cuts:
-        verdict = "⚠️ RAS — seules les suites connues du reset/rotation"
+    elif n_expected or reset_cuts or slow_only:
+        if not slow_only:
+            verdict = "⚠️ RAS — seules les suites connues du reset/rotation"
+        elif n_expected or reset_cuts:
+            verdict = ("⚠️ RAS — les suites connues du reset/rotation et un "
+                       "job lent, sans effet à l'antenne")
+        else:
+            verdict = "⚠️ RAS — un job lent, sans effet à l'antenne"
     else:
         verdict = "✅ RAS"
 
@@ -1088,12 +1174,9 @@ def build_monitor_section(history: list[dict], day: date, plan: dict | None,
             f"{lab} à {act:%Hh%M} pour {sch:%Hh%M} ({delay_minutes(act, sch):+.0f} min)"
             for lab, sch, act in known)
         if late:
-            lines.append(f"PONCTUALITÉ : ❌ {detail}")
-            lines.append("   ↳ le déclencheur externe (cron-job.org) n'a pas répondu et le "
-                         "cron GitHub de secours a rattrapé en retard. Conséquences à "
-                         "l'antenne : la coupure du redémarrage n'est plus couverte par "
-                         "000_TRANSITION, et le bloc en cours démarre sur du contenu "
-                         "reconstruit. Remise en service : AUDIT_2026-11-17.md §5.")
+            marque = "❌" if late_onair else "⚠️"
+            lines.append(f"PONCTUALITÉ : {marque} {detail}")
+            lines.extend(punctuality_notes(late, rotation_dt, day))
         else:
             lines.append(f"PONCTUALITÉ : ✅ {detail}")
     if n_expected or reset_cuts:
