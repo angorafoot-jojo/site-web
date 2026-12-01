@@ -32,10 +32,15 @@ FILES = [
     ("1sJY2VIJYt8R9TLzmLDyYI5PSM-IOSvOO", "audios_005_comment-gerer-son-mariage-partie-3.mp3"),
     # [Espérance]
     ("1YH_bfN1877Uvzh3E7DftU5dpV0KGI-u6", "audios_006_en-attendant-sa-bienheureuse-esperance-partie-1.mp3"),
-    ("19PrBexsSiufxaQmxO5LvwpxJ_EvzQUQq", "audios_007_en-attendant-sa-bienheureuse-esperance-partie-2.mp3"),
+    # Corrigé le 30/11/2026 : l'ancien id (19PrBex…) est le fichier du REPOS, pas celui de l'espérance.
+    # Ici : « En attendant la bienheureuse espérance - Part 2.mp3 », 36:52, Drive Audios (12/02/2022).
+    ("1hmnleOnxdUcH-XVCnfa6PRcEM_P_KjD6", "audios_007_en-attendant-sa-bienheureuse-esperance-partie-2.mp3"),
     # [Repos]
     ("1JmTB3whK01xLMNs-AgIDjf9O3RQ4av5R", "audios_008_entrer-dans-son-repos-necessite.mp3"),
     ("17VtoswuFWWR_jWmLhNBFAR3Y2OlZ6YIg", "audios_009_entrer-dans-son-repos-intro-partie-1.mp3"),
+    # Ajouté le 30/11/2026 : « Entrer dans Son repos introduction générale Part 2.mp3 », 48:19.
+    # Numéro 036 et non 010 : le slug du site EST le nom du fichier CDN, on ne renumérote pas.
+    ("19PrBexsSiufxaQmxO5LvwpxJ_EvzQUQq", "audios_036_entrer-dans-son-repos-intro-partie-2.mp3"),
     # [Le repos de YAHWEH]
     ("1-9f05t25l-4yi-yx-Ckd4NxpZ8fYW7A0", "audios_010_le-repos-de-yahweh-partie-1.mp3"),
     ("1BFDn6NdP9VulasTmiA8y0UEEOUeYV4CC", "audios_011_le-repos-de-yahweh-partie-2.mp3"),
