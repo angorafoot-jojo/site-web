@@ -696,7 +696,8 @@ def test_rotation_en_retard_deplace_la_fenetre_des_echecs_reseau():
 
 
 def test_reset_tardif_rend_la_bascule_sur_silence_bien_reelle():
-    """Un restart à 03h47 n'est plus couvert par les 2 min de 000_TRANSITION :
+    """Un restart à 03h47 n'est couvert par aucune transition : le créneau de
+    000_TRANSITION part de 00h00 (2 min jusqu'au 01/12/2026, 5 min depuis) et
     la bascule sur le jingle d'erreur passe à l'antenne. 90 cas sur 32 nuits."""
     tardif = time(3, 47)   # 1er contrôle de surveillance, ~40 s après le restart
     assert is_expected_incident("deadair", time(3, 46), reset_at=tardif) is False

@@ -74,12 +74,47 @@ secours — ou à une source non identifiée, jamais à `000_TRANSITION`. Le res
 est confirmé vers 00:02:04–00:02:11, soit **après** la fin du créneau de 00:02, pendant que
 `BLOC_A` est à l'antenne et sans couverture.
 
-**L'explication est la journalisation, pas le silence.** La configuration porte
-`"is_jingle": true`, le seul champ du vidage qui puisse expliquer qu'une playlist diffusée
-n'entre pas dans l'historique des titres. ⚠️ **Hypothèse non confirmée** : une recherche
-documentaire le 29/11/2026 n'a rien donné de concluant sur la sémantique exacte de ce champ
-dans AzuraCast. L'infobulle de l'option dans l'interface tranchera en dix secondes ; d'ici
-là, ne pas écrire que c'est établi.
+**L'explication est la journalisation, pas le silence** — mais pas celle qu'on croyait.
+La configuration porte `"is_jingle": true`, et ce champ a longtemps été tenu ici pour « la
+seule candidate » à l'absence de la playlist dans l'historique.
+
+✅ **Hypothèse réfutée le 01/12/2026, par lecture du code source d'AzuraCast.** Le champ a
+bien deux effets, mais aucun ne retire la playlist de l'historique que lit notre rapport :
+
+| Effet de `is_jingle` | Fichier source | Portée réelle |
+|---|---|---|
+| Liquidsoap rejoue les métadonnées du titre **précédent** pendant le jingle | `util/docker/stations/liquidsoap/azuracast.liq`, `azuracast.handle_jingle_mode` | Le lecteur de l'auditeur continue d'afficher le titre d'avant. N'efface rien côté base |
+| La ligne d'historique est marquée `is_visible = false` | `backend/src/Entity/SongHistory.php`, `updateVisibility()` | La masque sur les listes **publiques** (`nowplaying`, rapport « best and worst ») |
+
+Or l'endpoint que lit `playback_report.py` est `/api/station/{id}/history`, et sa requête
+**ne filtre pas sur `is_visible`** (`backend/src/Controller/Api/Stations/HistoryAction.php`) :
+
+```php
+->where('sh.station = :station')
+->andWhere('sh.timestamp_start >= :start AND sh.timestamp_start <= :end')
+->andWhere('sh.listeners_start IS NOT NULL')
+```
+
+Une playlist marquée jingle **devrait donc apparaître** dans nos rapports. `is_jingle`
+n'explique pas son absence.
+
+⚠️ **Nouveau candidat, lui aussi non confirmé** : la troisième ligne de cette requête,
+`listeners_start IS NOT NULL`. Une diffusion dont AzuraCast n'a jamais relevé l'audience —
+ce qui est précisément le cas pendant le redémarrage de l'AutoDJ — sort de l'endpoint sans
+laisser de trace. Ce n'est pas établi : il faudrait interroger l'API sur une nuit connue
+(29/11, `played_at` = 00:01:45) et regarder le champ. Jusque-là, ne pas l'écrire comme acquis.
+
+Reproduire la réfutation (aucune authentification requise) :
+
+```bash
+gh search code "is_jingle" --repo AzuraCast/AzuraCast --limit 30 --json path,textMatches
+curl -sS -H 'Accept: application/vnd.github.raw' https://api.github.com/repos/AzuraCast/AzuraCast/contents/backend/src/Controller/Api/Stations/HistoryAction.php
+```
+
+⚠️ L'infobulle de l'option, elle, n'aurait pas tranché : elle dit « Enable this setting to
+prevent metadata from being sent to the AutoDJ » (`frontend/components/Stations/Playlists/Form/BasicInfo.vue`),
+une formule plus vague que le code et qu'on aurait pu lire à tort comme « n'entre pas dans
+l'historique ». **Lire ce que le code fait, pas ce que l'interface en dit.**
 
 Conséquence pour la suite : **le redimensionnement du créneau garde tout son sens** — la
 playlist joue, elle a du contenu, son créneau est simplement trop court par rapport au moment
@@ -161,7 +196,7 @@ Dans le vidage, relever **cinq champs** et les noter avant de continuer :
 | `num_songs` / `total_length` | 3 titres, **324 s** | ⭐ **324 s > 300 s : il n'y a aucun média à ajouter.** La seule inconnue du §4.1 est levée |
 | `played_at` | `1795910505` = **2026-11-29 00:01:45 UTC** | ⭐ **Elle joue.** Preuve horodatée, la nuit même |
 | `queue_reset_at` | 2026-11-28 23:55:30 UTC | Sa file est réamorcée avant minuit, comme attendu |
-| `is_jingle` | `true` | Hypothèse — et seule candidate — pour son absence de l'historique. **Non confirmée**, voir §1.3 |
+| `is_jingle` | `true` | Rejoue les métadonnées du titre précédent et masque la ligne des listes publiques — mais **n'explique pas** son absence de nos rapports : l'endpoint lu ne filtre pas sur `is_visible`. Réfuté le 01/12/2026, voir §1.3 |
 | `order` / `avoid_duplicates` | `shuffle` / `true` | Elle ne rejouera pas le même titre dans la fenêtre : avec 3 titres pour 324 s, un créneau de 300 s est servi sans répétition |
 
 **Verdict : cas B.** La playlist joue, elle est activée, elle a plus de contenu qu'il n'en
@@ -194,6 +229,22 @@ playlist est muette — c'est l'erreur commise ici le 29/11, corrigée le même 
 
 ## 4. Étape 1 à 3 — le changement (cas B uniquement)
 
+> ✅ **Appliqué le 01/12/2026 vers 03h39 UTC.** Les deux playlists ont été modifiées dans
+> l'interface AzuraCast (v0.17.2), puis **relues depuis le serveur** — pas seulement
+> vérifiées à l'écran :
+>
+> ```js
+> (await (await fetch('/api/station/1/playlists')).json())
+>   .filter(p => ['000_TRANSITION','BLOC_A_SERIE_DU_JOUR'].includes(p.name))
+>   .map(p => [p.name, p.schedule_items.map(s => s.start_time + '->' + s.end_time)]);
+> // => 000_TRANSITION 0->5  ·  BLOC_A_SERIE_DU_JOUR 5->559
+> ```
+>
+> `start_time` / `end_time` sont des entiers **HHMM**, pas des minutes : `5` = 00h05 et
+> `559` = 05h59. Le reste de la fiche est inchangé (3 titres, 324 s, Mode Jingle, aucun
+> jour coché, pas de bouclage). La vérification sur 14 jours commence au rapport du
+> **01/12/2026**, lisible le 02/12 — voir §5.
+
 ### 4.1 — Le changement côté AzuraCast
 
 1. **Playlists** → `000_TRANSITION` → onglet **Scheduling**.
@@ -224,6 +275,11 @@ que AzuraCast, jamais après.
 | `Radio/validate_paths.py` — `EXPECTED_SLOTS` | `"000_TRANSITION": (0, 2)` → `(0, 5)` **et** `"BLOC_A_SERIE_DU_JOUR": (2, 559)` → `(5, 559)` |
 | `Radio/README.md` §1, tableau des playlists | `00h00 – 00h02` → `00h00 – 00h05` et `BLOC_A` `00h02 – 05h59` → `00h05 – 05h59` |
 | `Radio/playback_report.py` — commentaires l. 80-83 et l. 97 | Ils affirment que les 2 min couvrent la coupure. Corriger le texte ; `MIDNIGHT_RESET_WINDOW` vaut déjà `00:00–00:03` et n'a pas besoin de bouger pour autant que les rapports restent lisibles |
+
+✅ Les trois sont faits (01/12/2026), plus la docstring de
+`test_reset_tardif_rend_la_bascule_sur_silence_bien_reelle`, qui citait « les 2 min ».
+**182 tests verts.** Aucun test ne portait sur `EXPECTED_SLOTS` : la valeur n'est contrôlée
+qu'à l'exécution de `validate_paths.py` contre l'API, ce qui reste une lacune connue.
 
 Puis :
 
@@ -256,9 +312,11 @@ awk '/^HEURE/{f=1;next} f && /^00:0[0-5]:/' Radio/logs/diffusion_$(date -u -v-1d
 gh workflow run radio-test-playlists.yml   # puis lire played_at dans le vidage
 ```
 
-⚠️ **Ne pas chercher `000_TRANSITION` dans le journal** : elle n'y figure pas et n'y figurera
-pas après le changement (`is_jingle: true`, §1.3). Sa preuve de diffusion est le champ
-`played_at` du vidage, pas une ligne de rapport.
+⚠️ **Ne pas chercher `000_TRANSITION` dans le journal** : elle n'y figure pas et, selon toute
+vraisemblance, n'y figurera pas davantage après le changement — la cause exacte restant
+ouverte depuis la réfutation d'`is_jingle` (§1.3). Sa preuve de diffusion est le champ
+`played_at` du vidage, pas une ligne de rapport. Le critère d'arrêt porte donc sur la
+**disparition du trou**, jamais sur l'apparition d'une ligne.
 
 À la fin des 14 jours, recalculer la fréquence et la comparer à la référence :
 

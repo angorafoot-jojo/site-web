@@ -77,9 +77,14 @@ ROTATION_WINDOW = (time(23, 30), time(23, 40))
 
 # 00h00-00h03 : le reset redémarre l'AutoDJ. Liquidsoap perd l'API le temps
 # du redémarrage (CurlException / API djoff), bascule brièvement sur le
-# jingle d'erreur (moins d'une seconde, couvert par les 2 min de
-# 000_TRANSITION) et tombe parfois en PANIC avant de se relever seul en ~15 s.
-# La couverture d'antenne est restée assurée 31 jours sur 31 en août.
+# jingle d'erreur (moins d'une seconde) et tombe parfois en PANIC avant de se
+# relever seul en ~15 s.
+# ⚠️ Ces commentaires ont longtemps dit que les 2 min de 000_TRANSITION
+# couvraient la coupure. C'était faux : le restart n'est confirmé que vers
+# 00:02:04-00:02:11, soit APRÈS la fin d'un créneau qui s'arrêtait à 00:02.
+# Le créneau est passé à 00h00-00h05 le 01/12/2026 ; la couverture est donc
+# PLAUSIBLE, pas démontrée, tant que 14 jours ne l'ont pas confirmée.
+# Voir PROCEDURE_TROU_DE_MINUIT.md.
 MIDNIGHT_RESET_WINDOW = (time(0, 0), time(0, 3))
 
 # ── Ponctualité : la mesure qui manquait ────────────────────────────────────
@@ -93,8 +98,9 @@ MIDNIGHT_RESET_WINDOW = (time(0, 0), time(0, 3))
 #   1. Les rafales de la rotation, tombant désormais vers 02h-03h, sortaient de
 #      ROTATION_WINDOW et étaient comptées comme incidents réels : ~140 faux
 #      incidents serveur par jour, qui ont noyé le signal.
-#   2. La coupure du redémarrage n'est inaudible QUE parce que les 2 min de
-#      000_TRANSITION la couvrent à 00h00. Déplacée à 03h47, elle passe à
+#   2. La coupure du redémarrage n'est inaudible que si 000_TRANSITION la
+#      couvre à 00h00 (créneau porté à 5 min le 01/12/2026). Déplacée à 03h47,
+#      aucun créneau ne la couvre et elle passe à
 #      l'antenne : 90 bascules sur le jingle d'erreur entre 02h et 05h sur ces
 #      32 nuits, comptées à tort comme « attendues ».
 #

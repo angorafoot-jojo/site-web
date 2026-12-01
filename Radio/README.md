@@ -37,11 +37,27 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > ⚠️ Le rapport écrit « rotation à 23h36 (+7 min) » là où le run part à 23:31:02 : il mesure
 > **l'écriture du plan**, pas le départ du job. Les deux chiffres sont justes, ils ne mesurent
 > pas la même chose — ne pas conclure à un retard de déclencheur sans regarder `gh run list`.
-> ⚠️ **Il n'y a pas de marge : le restart tombe juste après la couverture.** Le job part à
-> +70 s, mais le restart de l'AutoDJ n'est confirmé que vers **00:02:04–00:02:11**, soit
-> +124 à +131 s — alors que `000_TRANSITION` s'arrête à +120 s. La phrase « la marge réelle
-> est d'une minute », écrite ici le 26/11, était fausse : la coupure survient **hors** du
-> créneau, pendant que `BLOC_A` est à l'antenne. Voir « ce qui reste » ci-dessous.
+> 🟢 **Créneau élargi le 01/12/2026 — à vérifier sur 14 jours.** Le constat qui l'a motivé :
+> le job de reset part à +70 s, mais le restart de l'AutoDJ n'est confirmé que vers
+> **00:02:04–00:02:11**, soit +124 à +131 s — alors que `000_TRANSITION` s'arrêtait à
+> +120 s. La coupure survenait donc **hors** du créneau, pendant que `BLOC_A` était à
+> l'antenne. (La phrase « la marge réelle est d'une minute », écrite ici le 26/11, était
+> fausse : il n'y avait pas de marge du tout.) Appliqué dans AzuraCast le 01/12/2026 :
+> `000_TRANSITION` passe à **00h00–00h05** et `BLOC_A` démarre à **00h05**. Vérifié côté
+> serveur, pas seulement à l'écran :
+>
+> ```js
+> // dans la console d'AzuraCast, ou via l'API avec une clé « View Station Reports »
+> (await (await fetch('/api/station/1/playlists')).json())
+>   .filter(p => ['000_TRANSITION','BLOC_A_SERIE_DU_JOUR'].includes(p.name))
+>   .map(p => [p.name, p.schedule_items.map(s => s.start_time + '->' + s.end_time)]);
+> // => 000_TRANSITION 0->5  ·  BLOC_A_SERIE_DU_JOUR 5->559   (HHMM, pas des minutes)
+> ```
+>
+> ⚠️ **Ne pas conclure avant 14 jours.** À 41 % de fréquence de base, trois nuits propres
+> ont environ une chance sur cinq de survenir sans que rien n'ait été corrigé. Le critère
+> est la disparition du trou, **jamais** l'apparition d'une ligne `000_TRANSITION` au
+> rapport : elle n'y figure pas, et la cause de cette absence reste ouverte (§ dette).
 >
 > 🟢 **Le verdict quotidien ne rougit plus pour un non-événement** (corrigé le 26/11/2026).
 > Le 25/11, 47 événements serveur à 23:32:59 — la rotation du soir reconstruisant les
@@ -180,8 +196,8 @@ La journée est découpée en 4 blocs de ~6 h. Chaque bloc rejoue **le même mes
 
 | Playlist | Plage horaire (UTC) | ID API | Reconstruite chaque jour ? |
 |----------|---------------------|--------|----------------------------|
-| `000_TRANSITION` | 00h00 – 00h02 (jingle long ~2 min, comble le silence du restart) | 34 | non |
-| `BLOC_A_SERIE_DU_JOUR` | 00h02 – 05h59 | 30 | oui |
+| `000_TRANSITION` | 00h00 – **00h05** (jingle long, comble le silence du restart — élargi de 00h02 le 01/12/2026) | 34 | non |
+| `BLOC_A_SERIE_DU_JOUR` | **00h05** – 05h59 (début reculé de 00h02 le 01/12/2026) | 30 | oui |
 | `BLOC_B_SERIE_DU_JOUR` | 06h00 – 11h59 | 31 | oui |
 | `BLOC_C_SERIE_DU_JOUR` | 12h00 – 17h59 | 32 | oui |
 | `BLOC_D_SERIE_DU_JOUR` | 18h00 – **23h29** (construit à 5h30 via `BLOCK_SLOT_SECONDS`) | 33 | oui |
