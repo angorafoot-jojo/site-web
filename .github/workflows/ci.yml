@@ -131,13 +131,87 @@ jobs:
       - name: Générer le flux RSS podcasts
         run: node scripts/generate-rss.mjs
 
+      # ── Préparation de ce qui est réellement publié ───────────
+      #
+      # Avant le 30/11/2026, l'upload pointait `path: '.'` : tout le dépôt
+      # était servi publiquement, dont les 375 journaux de `Radio/logs/`,
+      # `Radio/README.md` (qui décrit la surface du PAT du déclencheur),
+      # `CLAUDE.md`, `tasks.json` et les scripts de build. Aucun secret en
+      # clair, mais la carte complète de l'automatisation à côté du site,
+      # et 26 Mo déployés à chaque push sans aucun usage pour le visiteur.
+      #
+      # C'est une LISTE BLANCHE, volontairement : avec une liste d'exclusions,
+      # tout nouveau document interne (audit, note d'architecture) serait publié
+      # par oubli. Ici, il faudrait l'ajouter explicitement pour qu'il sorte.
+      # En contrepartie, une nouvelle page à la racine doit être ajoutée ici —
+      # c'est ce que l'étape de vérification suivante attrape, via le sitemap.
+      - name: Préparer le site à publier
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+
+          for item in \
+            index.html 404.html articles.html audios.html confidentialite.html \
+            livres.html louange.html nospartenaires.html nouveau.html \
+            podcasts.html qui-sommes-nous.html radio.html videos.html \
+            CNAME robots.txt sitemap.xml podcast.xml _headers \
+            assets articles audios livres podcasts videos
+          do
+            cp -R "$item" _site/
+          done
+
+          find _site -name '.DS_Store' -delete
+
+      # ── Garde-fou : ni fuite, ni page manquante ───────────────
+      #
+      # Les deux risques de la liste blanche sont opposés, donc tous deux testés :
+      # qu'un fichier interne ait suivi, et qu'une page annoncée au public manque.
+      # Le sitemap est le juge du second, puisqu'il est généré depuis les données
+      # et liste exactement ce que le site promet à Google.
+      - name: Vérifier le contenu publié
+        run: |
+          set -euo pipefail
+
+          fuites=$(find _site \( -name '*.md' -o -name '*.py' -o -name 'tasks.json' \
+                                 -o -name '.gitignore' \) -print)
+          if [ -n "$fuites" ]; then
+            echo "::error::Des fichiers internes allaient être publiés :"
+            echo "$fuites"
+            exit 1
+          fi
+
+          for interdit in Radio scripts .github .claude; do
+            if [ -e "_site/$interdit" ]; then
+              echo "::error::_site/$interdit ne doit pas être publié"
+              exit 1
+            fi
+          done
+
+          manquantes=0
+          while read -r url; do
+            chemin="${url#https://levangileduroyaume.com/}"
+            [ -z "$chemin" ] && continue          # l'URL racine, servie par index.html
+            if [ ! -f "_site/$chemin" ]; then
+              echo "::error::$chemin est dans sitemap.xml mais absent de _site/"
+              manquantes=$((manquantes + 1))
+            fi
+          done < <(grep -o '<loc>[^<]*</loc>' _site/sitemap.xml | sed 's|</*loc>||g')
+
+          if [ "$manquantes" -ne 0 ]; then
+            echo "::error::$manquantes page(s) annoncée(s) au sitemap sont absentes du site"
+            exit 1
+          fi
+
+          echo "✅ $(find _site -type f | wc -l | tr -d ' ') fichiers, $(du -sh _site | cut -f1), 0 fuite, 0 page manquante"
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Uploader le site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'          # racine du repo + pages générées
+          path: '_site'      # liste blanche préparée ci-dessus, pas la racine du dépôt
 
       - name: Déployer sur GitHub Pages
         id: deployment
