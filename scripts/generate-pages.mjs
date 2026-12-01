@@ -140,7 +140,7 @@ function generateBook(item) {
   ).join('');
 
   const actions = [
-    item.epub ? `<a class="detail-btn detail-btn--primary" href="livres.html#livre-${esc(item.id)}">
+    item.epub ? `<a class="detail-btn detail-btn--primary" href="livres.html#lire-${esc(item.id)}">
         <svg width="18" height="18" aria-hidden="true"><use href="#icon-livre"/></svg>
         Lire en ligne
       </a>` : '',
@@ -259,7 +259,7 @@ function generateArticle(item) {
   ].filter(Boolean).join('');
 
   const actions = [
-    item.epub ? `<a class="detail-btn detail-btn--primary" href="articles.html#article-${esc(item.id)}">
+    item.epub ? `<a class="detail-btn detail-btn--primary" href="articles.html#lire-${esc(item.id)}">
         <svg width="18" height="18" aria-hidden="true"><use href="#icon-livre"/></svg>
         Lire en ligne
       </a>` : '',

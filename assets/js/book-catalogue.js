@@ -221,9 +221,16 @@
     });
 
     /* Lien profond #lire-<id> : ouvre le lecteur directement à l'arrivée
-       (utilisé par nouveau.html — vaut pour articles.html et livres.html). */
+       (utilisé par nouveau.html et par les pages de détail générées —
+       vaut pour articles.html et livres.html).
+
+       #livre-<id> et #article-<id> sont acceptés en plus : c'est ce que les
+       pages de détail ont émis jusqu'au 29/11/2026, où le lecteur ne s'ouvrait
+       donc jamais depuis « Lire en ligne ». Le générateur produit maintenant
+       #lire-, mais ces deux formes restent reconnues pour les liens déjà
+       partagés ou indexés. Ne pas les retirer sans vérifier l'index Google. */
     function openFromHash() {
-      var m = (window.location.hash || '').match(/^#lire-(\d+)$/);
+      var m = (window.location.hash || '').match(/^#(?:lire|livre|article)-(\d+)$/);
       if (!m) return;
       var id = parseInt(m[1], 10);
       var item = null;
