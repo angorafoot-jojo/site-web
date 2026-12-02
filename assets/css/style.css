@@ -872,15 +872,102 @@ h1, h2, h3, h4 {
 .icon-bg-6 { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); color: #6A1B9A; }
 .resource-icon svg { width: 26px; height: 26px; }
 
-/* Couleurs de couverture d'articles (partagées avec articles.html, livres.html) */
-.gc-1 { background: linear-gradient(145deg, #07122a 0%, #1a3f8e 100%); }
-.gc-2 { background: linear-gradient(145deg, #150a30 0%, #4a1a96 100%); }
-.gc-3 { background: linear-gradient(145deg, #0a2010 0%, #1a6040 100%); }
-.gc-4 { background: linear-gradient(145deg, #261408 0%, #7a4010 100%); }
-.gc-5 { background: linear-gradient(145deg, #250808 0%, #7a1818 100%); }
-.gc-6 { background: linear-gradient(145deg, #082020 0%, #186060 100%); }
-.gc-7 { background: linear-gradient(145deg, #08082a 0%, #18186e 100%); }
-.gc-8 { background: linear-gradient(145deg, #260a18 0%, #7a1848 100%); }
+/* ═══════════════════════════════════════════════════════════
+   COUVERTURES DE BIBLIOTHÈQUE — livres.html, articles.html
+   Deux textures partagées (39 Ko au total) + superposition CSS
+   = 6 variantes. Définition UNIQUE : les copies identiques qui
+   se trouvaient dans livres.css et articles.css ont été
+   supprimées le 02/12/2026 (CLAUDE.md §12).
+   `color` vaut 1..8 dans books.json / articles.json ;
+   gc-7 et gc-8 reprennent Nuit et Royal.
+═══════════════════════════════════════════════════════════ */
+.gc-1, .gc-2, .gc-3, .gc-4, .gc-5, .gc-6, .gc-7, .gc-8 {
+  background-color: var(--brand-blue-dk);   /* repli si la texture ne charge pas */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* ── Variantes sombres — encre ivoire (défaut du composant) ── */
+.gc-1, .gc-7 {                                   /* Nuit */
+  background-image: url('../images/covers/cover-dark.webp');
+}
+.gc-2, .gc-8 {                                   /* Royal */
+  background-image:
+    linear-gradient(175deg, rgba(42,104,205,.62), rgba(18,56,132,.22)),
+    url('../images/covers/cover-dark.webp');
+  background-blend-mode: screen, normal;
+}
+.gc-3 {                                          /* Braise */
+  background-image:
+    linear-gradient(175deg, rgba(176,122,40,.46), rgba(76,44,12,.34)),
+    url('../images/covers/cover-dark.webp');
+  background-blend-mode: screen, normal;
+}
+
+/* ── Variantes claires — encre bleu nuit ── */
+.gc-4, .gc-5, .gc-6 { background-color: var(--ivory); }
+.gc-4 {                                          /* Ivoire */
+  background-image: url('../images/covers/cover-light.webp');
+}
+.gc-5 {                                          /* Parchemin */
+  background-image:
+    linear-gradient(175deg, rgba(237,232,216,.96), rgba(196,137,46,.34)),
+    url('../images/covers/cover-light.webp');
+  background-blend-mode: multiply, normal;
+}
+.gc-6 {                                          /* Azur */
+  background-image:
+    linear-gradient(175deg, rgba(226,236,250,.96), rgba(30,79,163,.3)),
+    url('../images/covers/cover-light.webp');
+  background-blend-mode: multiply, normal;
+}
+
+/* Badges : fond propre quasi opaque, donc lisibles quelle que soit
+   la couverture. Les sélecteurs sont en 0-2-0 pour l'emporter sur les
+   règles de composant des CSS de page (0-1-0), qui se chargent après ;
+   livres.css et articles.css n'ont donc pas à être touchés. */
+.book-cover .book-cover-badge {
+  background: rgba(11,23,51,.88);
+  border: 1px solid rgba(255,255,255,.22);
+}
+/* Deux badges (EN + EPUB) se superposaient exactement : même top/right.
+   Le second passe à gauche. Le sélecteur de frère adjacent ne s'applique
+   que s'il y a bien deux badges, donc un livre sans EN ne bouge pas. */
+.book-cover .book-cover-badge + .book-cover-badge {
+  right: auto;
+  left: .75rem;
+}
+.book-cover .badge-pdf  { color: #8FE09A; }
+.book-cover .badge-soon { color: #C9C4BA; }
+.book-cover .badge-en   { color: #8FC4F5; }
+
+/* Déclinaison claire — même spécificité que les règles ci-dessus,
+   placée après pour l'emporter par l'ordre de la source. */
+.gc-4 .book-cover-title,
+.gc-5 .book-cover-title,
+.gc-6 .book-cover-title {
+  color: var(--brand-blue-dk);
+  text-shadow: 0 1px 2px rgba(253,252,250,.75);
+}
+.gc-4 .book-cover-deco,
+.gc-5 .book-cover-deco,
+.gc-6 .book-cover-deco {
+  opacity: .045;   /* du bleu nuit sur de l'ivoire lit bien plus fort que
+                      du blanc sur du bleu nuit : moitié moins d'opacité */
+  background-image:
+    linear-gradient(rgba(15,45,107,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,45,107,1) 1px, transparent 1px);
+}
+.gc-4 .book-cover-badge,
+.gc-5 .book-cover-badge,
+.gc-6 .book-cover-badge {
+  background: rgba(253,252,250,.90);
+  border: 1px solid rgba(15,45,107,.22);
+}
+.gc-4 .badge-pdf,  .gc-5 .badge-pdf,  .gc-6 .badge-pdf  { color: #14521A; }
+.gc-4 .badge-soon, .gc-5 .badge-soon, .gc-6 .badge-soon { color: #43434C; }
+.gc-4 .badge-en,   .gc-5 .badge-en,   .gc-6 .badge-en   { color: #0F2D6B; }
 
 /* ═══════════════════════════════════════════════════════════
    RADIO LIVE BANNER
