@@ -1,0 +1,51 @@
+2026/12/18 00:00:31 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/4-_resurrection_ses_cheveux_étaient_blancs.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:00:32 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" (RID 1137).
+2026/12/18 00:01:27 [lang:2] Could not perform http request: CurlException(Aborted_by_callback, 42, CURLE_ABORTED_BY_CALLBACK).
+2026/12/18 00:01:27 [lang.deprecated:2] WARNING: "error.kind" is deprecated and will be removed in future version.
+2026/12/18 00:01:27 [lang.deprecated:2] WARNING: "error.message" is deprecated and will be removed in future version.
+2026/12/18 00:01:27 [lang:3] API djoff - Error: http - CurlException(Aborted_by_callback, 42, CURLE_ABORTED_BY_CALLBACK)
+2026/12/18 00:01:27 [threads:2] Queue generic queue #1 crashed with exception Sys_error("Condition.wait: Operation not permitted")
+2026/12/18 00:01:27 [threads:2] Raised by primitive operation at Duppy.queue.run in file "src/duppy.ml", line 341, characters 6-32
+2026/12/18 00:01:27 [threads:2] Called from Duppy.queue in file "src/duppy.ml", line 357, characters 8-12
+2026/12/18 00:01:27 [threads:2] Re-raised at Duppy.queue in file "src/duppy.ml", line 361, characters 8-17
+2026/12/18 00:01:27 [threads:2] Called from Tutils.create.(fun).process in file "tools/tutils.ml", line 164, characters 12-15
+2026/12/18 00:01:27 [threads:2] 
+2026/12/18 00:01:27 [threads:1] PANIC: Liquidsoap has crashed, exiting.,
+2026/12/18 00:01:27 [threads:1] Please report at: savonet-users@lists.sf.net
+2026/12/18 00:01:33 [lang.deprecated:2] WARNING: "map_metadata" is deprecated and will be removed in future version. Please use "metadata.map" instead.
+2026/12/18 00:01:33 [lang.deprecated:2] WARNING: "map_metadata" is deprecated and will be removed in future version. Please use "metadata.map" instead.
+2026/12/18 00:01:33 [error_jingle:3] "/usr/local/share/icecast/web/error.mp3" is static, resolving once for all...
+2026/12/18 00:01:33 [error_jingle:3] Prepared "/usr/local/share/icecast/web/error.mp3" (RID 7).
+2026/12/18 00:01:33 [safe_fallback:3] Switch to error_jingle.
+2026/12/18 00:01:34 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_message_05_vous_etes_a_lecoute_de_levangile_du_royaume.mp3" (RID 9).
+2026/12/18 00:01:34 [safe_fallback:3] Switch to amplify_0 with transition.
+2026/12/18 00:01:34 [live_fallback:3] Switch to cross_0.
+2026/12/18 00:01:34 [interrupting_fallback:3] Switch to requests_fallback.
+2026/12/18 00:01:34 [requests_fallback:3] Switch to autodj_fallback.
+2026/12/18 00:01:34 [autodj_fallback:3] Switch to dynamic_startup.
+2026/12/18 00:01:34 [dynamic_startup:3] Switch to cue_next_song.
+2026/12/18 00:01:44 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_message_05_vous_etes_a_lecoute_de_levangile_du_royaume.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:01:45 [playlist_000_transition:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" (RID 13).
+2026/12/18 00:01:45 [autodj_fallback:3] Switch to schedule_switch with forgetful transition.
+2026/12/18 00:01:45 [schedule_switch:3] Switch to metadata.map_0.
+2026/12/18 00:03:16 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:03:17 [playlist_000_transition:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_1.mp3" (RID 16).
+2026/12/18 00:03:17 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_1.mp3" (RID 17).
+2026/12/18 00:03:17 [autodj_fallback:3] Switch to dynamic_startup with forgetful transition.
+2026/12/18 00:03:17 [dynamic_startup:3] Switch to cue_next_song.
+2026/12/18 00:04:52 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_1.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:04:53 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" (RID 18).
+2026/12/18 00:06:21 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:06:21 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Parole qui éclaire/pqe_j6.mp3" (RID 19).
+2026/12/18 00:26:31 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Parole qui éclaire/pqe_j6.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:26:32 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_07_place_a_la_lecture_de_la_bible.mp3" (RID 20).
+2026/12/18 00:26:45 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_07_place_a_la_lecture_de_la_bible.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:26:45 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_001.mp3" (RID 21).
+2026/12/18 00:30:58 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_001.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:30:58 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_002.mp3" (RID 22).
+2026/12/18 00:35:23 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_002.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:35:23 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_003.mp3" (RID 23).
+2026/12/18 00:38:46 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_003.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:38:47 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_004.mp3" (RID 24).
+2026/12/18 00:42:23 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/philippiens_004.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/18 00:42:23 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/marc_012.mp3" (RID 25).
