@@ -61,6 +61,15 @@ jobs:
       - name: Validation des liens internes
         run: node scripts/validate-links.mjs
 
+      # ── Étape 3 : La CSP des pages correspond-elle à sa source ? ──
+      # La politique est écrite une seule fois (scripts/csp.mjs) puis
+      # recopiée dans les 13 pages et _headers. Cette étape refuse une
+      # copie qui aurait dérivé — c'est exactement ce qui avait rendu
+      # Sentry muet pendant des mois (motif faux dans 2 fichiers).
+      # Une page ajoutée à la racine est prise en compte automatiquement.
+      - name: Cohérence de la CSP
+        run: node scripts/sync-csp.mjs --check
+
   # ────────────────────────────────────────────────────────────
   # JOB 2 : Tests de l'automatisation radio (Python)
   #

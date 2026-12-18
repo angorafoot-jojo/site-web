@@ -28,6 +28,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { META as CSP_META } from './csp.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT      = join(__dirname, '..');
@@ -82,6 +83,7 @@ function buildPage({ slug, dir, title, description, canonical, ogImage, schemaJs
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  ${CSP_META}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- base href résout tous les assets (CSS/JS/images) depuis la racine -->
   <base href="/">
