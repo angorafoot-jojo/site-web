@@ -1,0 +1,358 @@
+====================================================================================================
+MONITEUR RADIO — 2026-12-18 (synthèse des 3 rapports + plan, heures UTC)
+====================================================================================================
+État : ❌ incident(s) détecté(s)  ·  diffusion : 2 coupure(s)/trou(s), 0 double(s) message  ·  serveur : 0 incident(s)
+PONCTUALITÉ : ✅ rotation à 23h37 pour 23h30 (+8 min) · reset de minuit à 00h02 pour 00h00 (+2 min)
+ATTENDU (sans effet à l'antenne, hors verdict) : 211 événement(s) serveur pendant la rotation (23h27-23h39), le reset de minuit (00h00-00h04) et la rotation du soir, qui prépare le lendemain (23h28-23h40)
+SERVEUR : aucun incident hors fenêtres planifiées (ni crash, ni échec réseau, ni silence) ✅
+   ↳ attendu, hors verdict : 00:01 🌐 échec réseau AzuraCast/Liquidsoap (×2) · 00:01 💥 crash Liquidsoap (redémarrage automatique) (×2) · 00:01 🔇 bascule sur jingle d'erreur (silence potentiel) (×3) · 23:33 🌐 échec réseau AzuraCast/Liquidsoap (×204)
+RESET MINUIT : restart confirmé vers 00:02:09 · 3 contrôle(s) · file saine ✅
+INCIDENTS CORRÉLÉS (anomalie de diffusion ↔ cause serveur probable) :
+   06:00:04  TROU 11s « jingle avant message 03 vous ecoutez parole prophetique fm »
+          ↳ aucune cause serveur à proximité (voir CONTRÔLES APPROFONDIS et RÉEL vs PRÉVU ci-dessous)
+   22:08:29  TROU 11s « 2 Timothée 4 »
+          ↳ aucune cause serveur à proximité (voir CONTRÔLES APPROFONDIS et RÉEL vs PRÉVU ci-dessous)
+(Détail titre par titre, contrôles approfondis et RÉEL vs PRÉVU ci-dessous.)
+Rapport de diffusion — 2026-12-18 (heures UTC)
+298 titres joués | tolérance ±10s
+====================================================================================================
+HEURE    PLAYLIST                     FICHIER          RÉEL    ÉCART  STATUT  TITRE
+----------------------------------------------------------------------------------------------------
+00:01:39 BLOC_A_SERIE_DU_JOUR              0m11s      0m11s      +0s  ✅  jingle avant message 05 vous etes a lecoute de levangile du royaume
+00:01:50 ?                                 4m37s      4m37s      +0s  ✅  ?
+00:06:27 BLOC_A_SERIE_DU_JOUR             20m13s     20m10s      -3s  ✅  pqe j6
+00:26:37 BLOC_A_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant bible 07 place a la lecture de la bible
+00:26:50 BLOC_A_SERIE_DU_JOUR              4m15s      4m13s      -2s  ✅  Philippiens 1
+00:31:03 BLOC_A_SERIE_DU_JOUR              4m28s      4m26s      -2s  ✅  Philippiens 2
+00:35:29 BLOC_A_SERIE_DU_JOUR              3m26s      3m23s      -3s  ✅  Philippiens 3
+00:38:52 BLOC_A_SERIE_DU_JOUR              3m39s      3m36s      -3s  ✅  Philippiens 4
+00:42:28 BLOC_A_SERIE_DU_JOUR              7m12s      7m10s      -2s  ✅  Marc 12
+00:49:38 BLOC_A_SERIE_DU_JOUR              5m09s      5m07s      -2s  ✅  Marc 13
+00:54:45 BLOC_A_SERIE_DU_JOUR             10m25s     10m25s      +0s  ✅  Marc 14
+01:05:10 BLOC_A_SERIE_DU_JOUR              5m51s      5m46s      -5s  ✅  Marc 15
+01:10:56 BLOC_A_SERIE_DU_JOUR              2m50s      2m47s      -3s  ✅  Marc 16
+01:13:43 BLOC_A_SERIE_DU_JOUR              4m20s      4m17s      -3s  ✅  2 Corinthiens 1
+01:18:00 BLOC_A_SERIE_DU_JOUR              2m49s      2m47s      -2s  ✅  2 Corinthiens 2
+01:20:47 BLOC_A_SERIE_DU_JOUR              3m02s      3m00s      -2s  ✅  2 Corinthiens 3
+01:23:47 BLOC_A_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant louange 06 que la louange seleve
+01:23:58 BLOC_A_SERIE_DU_JOUR              5m57s      5m54s      -3s  ✅  You are God - Winnipeg Fellowship
+01:29:52 BLOC_A_SERIE_DU_JOUR              5m08s      5m06s      -2s  ✅  He Has Given Me - PHF
+01:34:58 BLOC_A_SERIE_DU_JOUR              7m04s      7m01s      -3s  ✅  We Bless You Wonderful God  - Winnipeg Fellowship
+01:41:59 BLOC_A_SERIE_DU_JOUR              4m11s      4m09s      -2s  ✅  Cantique   Oh Éternel Dieu, Tu es le Dieu Incomparable
+01:46:08 BLOC_A_SERIE_DU_JOUR              7m09s      7m06s      -3s  ✅  My God Is Good - Winnipeg Fellowship
+01:53:14 BLOC_A_SERIE_DU_JOUR              4m53s      4m51s      -2s  ✅  Cantique Jahweh, Tu es élevé au dessus de tout (1)
+01:58:05 BLOC_A_SERIE_DU_JOUR             11m54s     11m51s      -3s  ✅  Great & Marvelluos - Toronto HF
+02:09:56 BLOC_A_SERIE_DU_JOUR              8m24s      8m21s      -3s  ✅  Bless Ye the Lord - PHF
+02:18:17 BLOC_A_SERIE_DU_JOUR              8m41s      8m38s      -3s  ✅  Unto Him (Vincent Opara)
+02:26:55 BLOC_A_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant bible 06 ouvrons les saintes ecritures
+02:27:06 BLOC_A_SERIE_DU_JOUR              2m05s      2m03s      -2s  ✅  3 Jean 1
+02:29:09 BLOC_A_SERIE_DU_JOUR              3m26s      3m23s      -3s  ✅  Abdias 1
+02:32:32 BLOC_A_SERIE_DU_JOUR              4m59s      4m56s      -3s  ✅  Lévitique 27
+02:37:28 BLOC_A_SERIE_DU_JOUR              7m07s      7m04s      -3s  ✅  Luc 6
+02:44:32 BLOC_A_SERIE_DU_JOUR              7m35s      7m33s      -2s  ✅  Luc 7
+02:52:05 BLOC_A_SERIE_DU_JOUR              8m38s      8m35s      -3s  ✅  Luc 8
+03:00:40 BLOC_A_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant louange 07 voici un temps de louange
+03:00:53 BLOC_A_SERIE_DU_JOUR              2m20s      2m18s      -2s  ✅  cantique  heureux l homme qui ne marche pas selon
+03:03:11 BLOC_A_SERIE_DU_JOUR              7m51s      7m48s      -3s  ✅  There is no name  - Winnipeg Fellowship
+03:10:59 BLOC_A_SERIE_DU_JOUR              8m10s      8m09s      -1s  ✅  Agunechemba - SWBN TV
+03:19:08 BLOC_A_SERIE_DU_JOUR              6m56s      6m52s      -4s  ✅  As We Worship In Ypur Presence
+03:26:00 BLOC_A_SERIE_DU_JOUR              5m04s      5m02s      -2s  ✅  Guide Me - El ELyon - Abuja HF
+03:31:02 BLOC_A_SERIE_DU_JOUR              7m18s      7m15s      -3s  ✅  Holy is the Lord (Emmanuel Umoh)
+03:38:17 BLOC_A_SERIE_DU_JOUR              4m21s      4m18s      -3s  ✅  Sing Hallelujah - Abuja HF
+03:42:35 BLOC_A_SERIE_DU_JOUR              4m33s      4m32s      -1s  ✅  God is Building - Will You Be - Ketu HF
+03:47:07 BLOC_A_SERIE_DU_JOUR              6m28s      6m24s      -4s  ✅  Le Bien-Etre Universel
+03:53:31 BLOC_A_SERIE_DU_JOUR              4m05s      4m13s      +8s  ✅  Song Of Victory - Emmanuel Igunbor
+03:57:44 BLOC_A_SERIE_DU_JOUR              2m34s      2m32s      -2s  ✅  Proverbes 31
+04:00:16 BLOC_A_SERIE_DU_JOUR              3m57s      3m54s      -3s  ✅  Apocalypse 1
+04:04:10 BLOC_A_SERIE_DU_JOUR              5m23s      5m20s      -3s  ✅  Apocalypse 2
+04:09:30 BLOC_A_SERIE_DU_JOUR              4m16s      4m14s      -2s  ✅  Apocalypse 3
+04:13:44 BLOC_A_SERIE_DU_JOUR              2m32s      2m29s      -3s  ✅  Apocalypse 4
+04:16:13 BLOC_A_SERIE_DU_JOUR              2m51s      2m48s      -3s  ✅  Apocalypse 5
+04:19:01 BLOC_A_SERIE_DU_JOUR              3m33s      3m31s      -2s  ✅  Apocalypse 6
+04:22:32 BLOC_A_SERIE_DU_JOUR              3m14s      3m12s      -2s  ✅  Apocalypse 7
+04:25:44 BLOC_A_SERIE_DU_JOUR              2m36s      2m33s      -3s  ✅  Apocalypse 8
+04:28:17 BLOC_A_SERIE_DU_JOUR              3m50s      3m47s      -3s  ✅  Apocalypse 9
+04:32:04 BLOC_A_SERIE_DU_JOUR              2m14s      2m12s      -2s  ✅  Apocalypse 10
+04:34:16 BLOC_A_SERIE_DU_JOUR              3m52s      3m49s      -3s  ✅  Apocalypse 11
+04:38:05 BLOC_A_SERIE_DU_JOUR              3m22s      3m20s      -2s  ✅  Apocalypse 12
+04:41:25 BLOC_A_SERIE_DU_JOUR              0m11s      0m11s      +0s  ✅  jingle avant louange 05 elevons nos coeurs vers dieu
+04:41:36 BLOC_A_SERIE_DU_JOUR              5m15s      5m13s      -2s  ✅  Yahweh Be Praised - Abuja HF
+04:46:49 BLOC_A_SERIE_DU_JOUR              5m18s      5m15s      -3s  ✅  Now is Come Salvation - Toronto HF
+04:52:04 BLOC_A_SERIE_DU_JOUR              6m02s      6m00s      -2s  ✅  Crown Him Lord of Lords - Nonso Njoku
+04:58:04 BLOC_A_SERIE_DU_JOUR              5m19s      5m17s      -2s  ✅  Gabrielle LIDJI - Mélodie Céleste  by LFXA(Light FX Animation)_2
+05:03:21 BLOC_A_SERIE_DU_JOUR              8m31s      8m28s      -3s  ✅  Holy Holy - Abuja HF
+05:11:49 BLOC_A_SERIE_DU_JOUR              5m48s      5m46s      -2s  ✅  Forever You Reign - Abuja HF
+05:17:35 BLOC_A_SERIE_DU_JOUR              2m57s      2m55s      -2s  ✅  You Are the Captain of the Host - Toronto HF
+05:20:30 BLOC_A_SERIE_DU_JOUR              5m10s      5m07s      -3s  ✅  Igwe
+05:25:37 BLOC_A_SERIE_DU_JOUR              6m57s      6m55s      -2s  ✅  The Lord on High is Mightier - Toronto HF
+05:32:32 BLOC_A_SERIE_DU_JOUR              6m30s      6m38s      +8s  ✅  Praise the Lord of Host - Toronto HF
+05:39:10 BLOC_A_SERIE_DU_JOUR              2m06s      2m03s      -3s  ✅  Cantique des Cantiques 6
+05:41:13 BLOC_A_SERIE_DU_JOUR              1m57s      1m54s      -3s  ✅  Cantique des Cantiques 7
+05:43:07 BLOC_A_SERIE_DU_JOUR              2m29s      2m26s      -3s  ✅  Cantique des Cantiques 8
+05:45:33 BLOC_A_SERIE_DU_JOUR              3m26s      3m24s      -2s  ✅  Éphésiens 1
+05:48:57 BLOC_A_SERIE_DU_JOUR              3m16s      3m14s      -2s  ✅  Éphésiens 2
+05:52:11 BLOC_A_SERIE_DU_JOUR              2m56s      2m53s      -3s  ✅  Éphésiens 3
+05:55:04 BLOC_A_SERIE_DU_JOUR              4m53s      4m51s      -2s  ✅  Éphésiens 4
+05:59:55 015_REMPLISSAGE                   0m09s      0m09s      +0s  ✅  jingle avant bible 08 prenons un moment pour ecouter la parole
+06:00:04 015_REMPLISSAGE                   0m09s      0m20s     +11s  ⚠️ TROU APRÈS  jingle avant message 03 vous ecoutez parole prophetique fm
+06:00:24 BLOC_B_SERIE_DU_JOUR             20m13s     20m11s      -2s  ✅  pqe j6
+06:20:35 BLOC_B_SERIE_DU_JOUR              0m10s      0m10s      +0s  ✅  jingle avant bible 06 ouvrons les saintes ecritures
+06:20:45 BLOC_B_SERIE_DU_JOUR              3m20s      3m18s      -2s  ✅  Josué 1
+06:24:03 BLOC_B_SERIE_DU_JOUR              4m14s      4m12s      -2s  ✅  Josué 2
+06:28:15 BLOC_B_SERIE_DU_JOUR              3m11s      3m08s      -3s  ✅  Josué 3
+06:31:23 BLOC_B_SERIE_DU_JOUR              3m45s      3m42s      -3s  ✅  Josué 4
+06:35:05 BLOC_B_SERIE_DU_JOUR              2m57s      2m55s      -2s  ✅  Josué 5
+06:38:00 BLOC_B_SERIE_DU_JOUR              5m15s      5m12s      -3s  ✅  Josué 6
+06:43:12 BLOC_B_SERIE_DU_JOUR              5m22s      5m19s      -3s  ✅  Josué 7
+06:48:31 BLOC_B_SERIE_DU_JOUR              6m27s      6m24s      -3s  ✅  Josué 8
+06:54:55 BLOC_B_SERIE_DU_JOUR              4m38s      4m36s      -2s  ✅  Josué 9
+06:59:31 BLOC_B_SERIE_DU_JOUR              8m04s      8m01s      -3s  ✅  Josué 10
+07:07:32 BLOC_B_SERIE_DU_JOUR              4m09s      4m07s      -2s  ✅  Josué 11
+07:11:39 BLOC_B_SERIE_DU_JOUR              3m18s      3m15s      -3s  ✅  Josué 12
+07:14:54 BLOC_B_SERIE_DU_JOUR              5m11s      5m09s      -2s  ✅  Josué 13
+07:20:03 BLOC_B_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant louange 06 que la louange seleve
+07:20:14 BLOC_B_SERIE_DU_JOUR              9m23s      9m20s      -3s  ✅  10 minutes
+07:29:34 BLOC_B_SERIE_DU_JOUR              6m10s      6m08s      -2s  ✅  That I May Know Him - Toronto HF
+07:35:42 BLOC_B_SERIE_DU_JOUR             10m13s     10m10s      -3s  ✅  As We Worship - Toronto & Winnipeg HF
+07:45:52 BLOC_B_SERIE_DU_JOUR             10m25s     10m23s      -2s  ✅  Holy Are You - PHF
+07:56:15 BLOC_B_SERIE_DU_JOUR              6m54s      6m51s      -3s  ✅  There is no Lie (Imah Adegoke & Mary Umoh)
+08:03:06 BLOC_B_SERIE_DU_JOUR              4m11s      4m08s      -3s  ✅  jai donné ma vie à jésus (1)
+08:07:14 BLOC_B_SERIE_DU_JOUR              5m04s      5m02s      -2s  ✅  I Enter The Holy of Holies - Port Harcourt HF
+08:12:16 BLOC_B_SERIE_DU_JOUR              5m52s      5m49s      -3s  ✅  Where Two or Three are Gathered - Calabar HF
+08:18:05 BLOC_B_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant bible 07 place a la lecture de la bible
+08:18:18 BLOC_B_SERIE_DU_JOUR              2m54s      2m52s      -2s  ✅  Malachie 1
+08:21:10 BLOC_B_SERIE_DU_JOUR              3m17s      3m13s      -4s  ✅  Malachie 2
+08:24:23 BLOC_B_SERIE_DU_JOUR              3m22s      3m19s      -3s  ✅  Malachie 3
+08:27:42 BLOC_B_SERIE_DU_JOUR              1m05s      1m03s      -2s  ✅  Malachie 4
+08:28:45 BLOC_B_SERIE_DU_JOUR              5m11s      5m08s      -3s  ✅  Jérémie 5
+08:33:53 BLOC_B_SERIE_DU_JOUR              5m03s      5m01s      -2s  ✅  Jérémie 6
+08:38:54 BLOC_B_SERIE_DU_JOUR              5m42s      5m39s      -3s  ✅  Jérémie 7
+08:44:33 BLOC_B_SERIE_DU_JOUR              3m58s      3m56s      -2s  ✅  Jérémie 8
+08:48:29 BLOC_B_SERIE_DU_JOUR              0m11s      0m11s      +0s  ✅  jingle avant louange 05 elevons nos coeurs vers dieu
+08:48:40 BLOC_B_SERIE_DU_JOUR              3m10s      3m07s      -3s  ✅  la Parole
+08:51:47 BLOC_B_SERIE_DU_JOUR              4m04s      4m01s      -3s  ✅  Ascribe Greatness - PHF
+08:55:48 BLOC_B_SERIE_DU_JOUR              4m44s      4m42s      -2s  ✅  Je veux vivre ton royaume
+09:00:30 BLOC_B_SERIE_DU_JOUR              4m14s      4m12s      -2s  ✅  Mon modèle, c est Jésus
+09:04:42 BLOC_B_SERIE_DU_JOUR              9m14s      9m12s      -2s  ✅  A jamais, tu seras l Agneau de Dieu
+09:13:54 BLOC_B_SERIE_DU_JOUR             10m47s     10m44s      -3s  ✅  Abba, Singing a, I Will Sing - Ketu HF
+09:24:38 BLOC_B_SERIE_DU_JOUR              8m25s      8m22s      -3s  ✅  The Mountains, Come and, Oh City - Ketu HF
+09:33:00 BLOC_B_SERIE_DU_JOUR              7m25s      7m23s      -2s  ✅  Victorious Is the Lamb - Winnipeg Fellowship
+09:40:23 BLOC_B_SERIE_DU_JOUR              6m06s      6m04s      -2s  ✅  cantique  ta bonte
+09:46:27 BLOC_B_SERIE_DU_JOUR              0m09s      0m09s      +0s  ✅  jingle avant bible 08 prenons un moment pour ecouter la parole
+09:46:36 BLOC_B_SERIE_DU_JOUR              5m36s      5m35s      -1s  ✅  Exode 3
+09:52:11 BLOC_B_SERIE_DU_JOUR              6m31s      6m28s      -3s  ✅  Exode 4
+09:58:39 BLOC_B_SERIE_DU_JOUR              4m25s      4m22s      -3s  ✅  Exode 5
+10:03:01 BLOC_B_SERIE_DU_JOUR              6m05s      6m03s      -2s  ✅  Exode 6
+10:09:04 BLOC_B_SERIE_DU_JOUR              5m21s      5m19s      -2s  ✅  Exode 7
+10:14:23 BLOC_B_SERIE_DU_JOUR              6m57s      6m54s      -3s  ✅  Exode 8
+10:21:17 BLOC_B_SERIE_DU_JOUR              7m21s      7m19s      -2s  ✅  Exode 9
+10:28:36 BLOC_B_SERIE_DU_JOUR              6m39s      6m36s      -3s  ✅  Exode 10
+10:35:12 BLOC_B_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant louange 07 voici un temps de louange
+10:35:25 BLOC_B_SERIE_DU_JOUR              9m38s      9m36s      -2s  ✅  Holy are You oh Lord (Olaedo Uzoma & Vincent Opara)
+10:45:01 BLOC_B_SERIE_DU_JOUR              7m09s      7m06s      -3s  ✅  There is A Mighty River Flowing - Ketu HF
+10:52:07 BLOC_B_SERIE_DU_JOUR              7m36s      7m34s      -2s  ✅  There Is No Lie - SWBN TV
+10:59:41 BLOC_B_SERIE_DU_JOUR              7m46s      7m43s      -3s  ✅  Arise Out of Zion  - Winnipeg Fellowship
+11:07:24 BLOC_B_SERIE_DU_JOUR              9m31s      9m28s      -3s  ✅  15 at 01.33.50 (1)(1)
+11:16:52 BLOC_B_SERIE_DU_JOUR              7m20s      7m19s      -1s  ✅  The Glory -  PHF
+11:24:11 BLOC_B_SERIE_DU_JOUR              6m02s      6m00s      -2s  ✅  Satisfy My Soul - Calabar HF
+11:30:11 BLOC_B_SERIE_DU_JOUR              5m28s      5m24s      -4s  ✅  même humilié
+11:35:35 BLOC_B_SERIE_DU_JOUR              0m09s      0m09s      +0s  ✅  jingle id station 01 la bonne nouvelle partout
+11:35:44 BLOC_B_SERIE_DU_JOUR              2m21s      2m19s      -2s  ✅  Ecclésiaste 1
+11:38:03 BLOC_B_SERIE_DU_JOUR              4m17s      4m15s      -2s  ✅  Ecclésiaste 2
+11:42:18 BLOC_B_SERIE_DU_JOUR              2m50s      2m48s      -2s  ✅  Ecclésiaste 3
+11:45:06 BLOC_B_SERIE_DU_JOUR              2m23s      2m20s      -3s  ✅  Ecclésiaste 4
+11:47:26 BLOC_B_SERIE_DU_JOUR              3m17s      3m15s      -2s  ✅  Ecclésiaste 5
+11:50:41 BLOC_B_SERIE_DU_JOUR              1m50s      1m47s      -3s  ✅  Ecclésiaste 6
+11:52:28 BLOC_B_SERIE_DU_JOUR              3m44s      3m42s      -2s  ✅  Ecclésiaste 7
+11:56:10 BLOC_B_SERIE_DU_JOUR              0m09s      0m09s      +0s  ✅  JINGLE
+11:56:19 BLOC_B_SERIE_DU_JOUR              7m21s      7m18s      -3s  ✅  For By My God - Toronto & Winnipeg HF
+12:03:37 BLOC_C_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant message 01 voici le message du jour
+12:03:48 BLOC_C_SERIE_DU_JOUR             20m13s     20m10s      -3s  ✅  pqe j6
+12:23:58 BLOC_C_SERIE_DU_JOUR              0m09s      0m10s      +1s  ✅  jingle avant bible 08 prenons un moment pour ecouter la parole
+12:24:08 BLOC_C_SERIE_DU_JOUR              2m04s      2m02s      -2s  ✅  1 Corinthiens 8
+12:26:10 BLOC_C_SERIE_DU_JOUR              4m09s      4m06s      -3s  ✅  1 Corinthiens 9
+12:30:16 BLOC_C_SERIE_DU_JOUR              4m48s      4m46s      -2s  ✅  1 Corinthiens 10
+12:35:02 BLOC_C_SERIE_DU_JOUR              5m08s      5m06s      -2s  ✅  1 Corinthiens 11
+12:40:08 BLOC_C_SERIE_DU_JOUR              4m41s      4m38s      -3s  ✅  1 Corinthiens 12
+12:44:46 BLOC_C_SERIE_DU_JOUR              2m38s      2m36s      -2s  ✅  1 Corinthiens 13
+12:47:22 BLOC_C_SERIE_DU_JOUR              6m31s      6m28s      -3s  ✅  1 Corinthiens 14
+12:53:50 BLOC_C_SERIE_DU_JOUR              8m34s      8m31s      -3s  ✅  1 Corinthiens 15
+13:02:21 BLOC_C_SERIE_DU_JOUR              3m07s      3m05s      -2s  ✅  1 Corinthiens 16
+13:05:26 BLOC_C_SERIE_DU_JOUR              4m02s      3m59s      -3s  ✅  Esther 1
+13:09:25 BLOC_C_SERIE_DU_JOUR              4m44s      4m42s      -2s  ✅  Esther 2
+13:14:07 BLOC_C_SERIE_DU_JOUR              3m17s      3m14s      -3s  ✅  Esther 3
+13:17:21 BLOC_C_SERIE_DU_JOUR              2m55s      2m53s      -2s  ✅  Esther 4
+13:20:14 BLOC_C_SERIE_DU_JOUR              0m10s      0m10s      +0s  ✅  jingle avant louange 06 que la louange seleve
+13:20:24 BLOC_C_SERIE_DU_JOUR              4m48s      4m47s      -1s  ✅  Yeshua I'm Waiting for You  - Ketu HF
+13:25:11 BLOC_C_SERIE_DU_JOUR              5m13s      5m10s      -3s  ✅  Il s'appelait Emmanuel - Marcel Boungou + Paroles
+13:30:21 BLOC_C_SERIE_DU_JOUR              6m12s      6m09s      -3s  ✅  The King is Here (Abasiama Timothy)
+13:36:30 BLOC_C_SERIE_DU_JOUR              6m19s      6m17s      -2s  ✅  Unto Him - CHF
+13:42:47 BLOC_C_SERIE_DU_JOUR              4m03s      4m00s      -3s  ✅  I Will Not Be Silent - Calabar HF
+13:46:47 BLOC_C_SERIE_DU_JOUR              7m09s      7m07s      -2s  ✅  You're the Lamb (Abasiama Timothy)
+13:53:54 BLOC_C_SERIE_DU_JOUR              7m37s      7m34s      -3s  ✅  Cantiques  Il a pris mes iniquités
+14:01:28 BLOC_C_SERIE_DU_JOUR              3m22s      3m19s      -3s  ✅  Ses cheveux étaient blancs..
+14:04:47 BLOC_C_SERIE_DU_JOUR              5m22s      5m22s      +0s  ✅  God's Got An Army - PHF
+14:10:09 BLOC_C_SERIE_DU_JOUR              8m30s      8m26s      -4s  ✅  We Worship Adonai - PHF
+14:18:35 BLOC_C_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant bible 06 ouvrons les saintes ecritures
+14:18:46 BLOC_C_SERIE_DU_JOUR              5m09s      5m06s      -3s  ✅  Lamentations 1
+14:23:52 BLOC_C_SERIE_DU_JOUR              5m15s      5m12s      -3s  ✅  Lamentations 2
+14:29:04 BLOC_C_SERIE_DU_JOUR              6m02s      6m00s      -2s  ✅  Lamentations 3
+14:35:04 BLOC_C_SERIE_DU_JOUR              3m56s      3m53s      -3s  ✅  Lamentations 4
+14:38:57 BLOC_C_SERIE_DU_JOUR              2m20s      2m18s      -2s  ✅  Lamentations 5
+14:41:15 BLOC_C_SERIE_DU_JOUR              2m21s      2m20s      -1s  ✅  Nahum 1
+14:43:35 BLOC_C_SERIE_DU_JOUR              2m04s      2m00s      -4s  ✅  Nahum 2
+14:45:35 BLOC_C_SERIE_DU_JOUR              3m02s      2m59s      -3s  ✅  Nahum 3
+14:48:34 BLOC_C_SERIE_DU_JOUR              0m11s      0m12s      +1s  ✅  jingle avant louange 05 elevons nos coeurs vers dieu
+14:48:46 BLOC_C_SERIE_DU_JOUR              7m29s      7m26s      -3s  ✅  Hallelujah - PHF
+14:56:12 BLOC_C_SERIE_DU_JOUR             10m24s     10m22s      -2s  ✅  Shine in Darkness O Lord  - Winnipeg Fellowship
+15:06:34 BLOC_C_SERIE_DU_JOUR              7m19s      7m16s      -3s  ✅  You Have sworn By Your Holiness - Chidera Bisong
+15:13:50 BLOC_C_SERIE_DU_JOUR             11m01s     10m58s      -3s  ✅  Great is, Ascribe - Ketu HF
+15:24:48 BLOC_C_SERIE_DU_JOUR              5m10s      5m08s      -2s  ✅  I Will Call Upon The Lord
+15:29:56 BLOC_C_SERIE_DU_JOUR              8m21s      8m19s      -2s  ✅  In the Day of Your Power  - Winnipeg Fellowship
+15:38:15 BLOC_C_SERIE_DU_JOUR              8m12s      8m09s      -3s  ✅  Jesus is Alpha - PHF
+15:46:24 BLOC_C_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant bible 07 place a la lecture de la bible
+15:46:37 BLOC_C_SERIE_DU_JOUR              3m55s      3m53s      -2s  ✅  2 Rois 1
+15:50:30 BLOC_C_SERIE_DU_JOUR              4m52s      4m49s      -3s  ✅  2 Rois 2
+15:55:19 BLOC_C_SERIE_DU_JOUR              4m43s      4m41s      -2s  ✅  2 Rois 3
+16:00:00 BLOC_C_SERIE_DU_JOUR              7m47s      7m44s      -3s  ✅  2 Rois 4
+16:07:44 BLOC_C_SERIE_DU_JOUR              6m03s      6m00s      -3s  ✅  2 Rois 5
+16:13:44 BLOC_C_SERIE_DU_JOUR              5m42s      5m40s      -2s  ✅  2 Rois 6
+16:19:24 BLOC_C_SERIE_DU_JOUR              4m28s      4m25s      -3s  ✅  2 Rois 7
+16:23:49 BLOC_C_SERIE_DU_JOUR              5m34s      5m32s      -2s  ✅  2 Rois 8
+16:29:21 BLOC_C_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant louange 07 voici un temps de louange
+16:29:34 BLOC_C_SERIE_DU_JOUR              9m24s      9m22s      -2s  ✅  I See Your Face - Toronto HF
+16:38:56 BLOC_C_SERIE_DU_JOUR              6m59s      6m56s      -3s  ✅  Hosanna - Toronto HF
+16:45:52 BLOC_C_SERIE_DU_JOUR              9m04s      9m01s      -3s  ✅  You're the Lamb - Calabar HF
+16:54:53 BLOC_C_SERIE_DU_JOUR              8m22s      8m20s      -2s  ✅  Yeshua Hamashiach - Calabar HF
+17:03:13 BLOC_C_SERIE_DU_JOUR              3m12s      3m10s      -2s  ✅  esprit de dieu
+17:06:23 BLOC_C_SERIE_DU_JOUR              7m17s      7m15s      -2s  ✅  cantique  tes promesses  pub direct dec 2021 import (2)
+17:13:38 BLOC_C_SERIE_DU_JOUR              4m40s      4m37s      -3s  ✅  All in All - CHF
+17:18:15 BLOC_C_SERIE_DU_JOUR              9m23s      9m20s      -3s  ✅  Thou art Worthy Lord - PHF
+17:27:35 BLOC_C_SERIE_DU_JOUR              0m12s      0m12s      +0s  ✅  jingle id station 03 notre mission annonce levangile
+17:27:47 BLOC_C_SERIE_DU_JOUR              2m21s      2m20s      -1s  ✅  Job 7
+17:30:07 BLOC_C_SERIE_DU_JOUR              2m06s      2m03s      -3s  ✅  Job 8
+17:32:10 BLOC_C_SERIE_DU_JOUR              3m12s      3m10s      -2s  ✅  Job 9
+17:35:20 BLOC_C_SERIE_DU_JOUR              2m20s      2m17s      -3s  ✅  Job 10
+17:37:37 BLOC_C_SERIE_DU_JOUR              1m57s      1m55s      -2s  ✅  Job 11
+17:39:32 BLOC_C_SERIE_DU_JOUR              2m35s      2m32s      -3s  ✅  Job 12
+17:42:04 BLOC_C_SERIE_DU_JOUR              2m37s      2m35s      -2s  ✅  Job 13
+17:44:39 BLOC_C_SERIE_DU_JOUR              2m25s      2m33s      +8s  ✅  Job 14
+17:47:12 BLOC_C_SERIE_DU_JOUR              5m02s      5m00s      -2s  ✅  A Song Of Love
+17:52:12 BLOC_C_SERIE_DU_JOUR              6m15s      6m12s      -3s  ✅  Oh Lord I Want to Know Your Glory - Port Harcourt HF
+17:58:24 BLOC_C_SERIE_DU_JOUR              5m45s      5m43s      -2s  ✅  Ella Samuels - Oh Lord Our Maker
+18:04:07 BLOC_D_SERIE_DU_JOUR              0m11s      0m11s      +0s  ✅  jingle avant message 05 vous etes a lecoute de levangile du royaume
+18:04:18 BLOC_D_SERIE_DU_JOUR             20m13s     20m11s      -2s  ✅  pqe j6
+18:24:29 BLOC_D_SERIE_DU_JOUR              0m13s      0m13s      +0s  ✅  jingle avant bible 07 place a la lecture de la bible
+18:24:42 BLOC_D_SERIE_DU_JOUR              1m40s      1m37s      -3s  ✅  1 Jean 1
+18:26:19 BLOC_D_SERIE_DU_JOUR              4m39s      4m37s      -2s  ✅  1 Jean 2
+18:30:56 BLOC_D_SERIE_DU_JOUR              3m34s      3m32s      -2s  ✅  1 Jean 3
+18:34:28 BLOC_D_SERIE_DU_JOUR              3m16s      3m13s      -3s  ✅  1 Jean 4
+18:37:41 BLOC_D_SERIE_DU_JOUR              3m11s      3m09s      -2s  ✅  1 Jean 5
+18:40:50 BLOC_D_SERIE_DU_JOUR              5m46s      5m44s      -2s  ✅  Juges 1
+18:46:34 BLOC_D_SERIE_DU_JOUR              4m00s      3m57s      -3s  ✅  Juges 2
+18:50:31 BLOC_D_SERIE_DU_JOUR              5m18s      5m16s      -2s  ✅  Juges 3
+18:55:47 BLOC_D_SERIE_DU_JOUR              4m32s      4m30s      -2s  ✅  Juges 4
+19:00:17 BLOC_D_SERIE_DU_JOUR              5m14s      5m12s      -2s  ✅  Juges 5
+19:05:29 BLOC_D_SERIE_DU_JOUR              7m41s      7m38s      -3s  ✅  Juges 6
+19:13:07 BLOC_D_SERIE_DU_JOUR              5m33s      5m31s      -2s  ✅  Juges 7
+19:18:38 BLOC_D_SERIE_DU_JOUR              0m11s      0m11s      +0s  ✅  jingle avant louange 05 elevons nos coeurs vers dieu
+19:18:49 BLOC_D_SERIE_DU_JOUR              9m43s      9m40s      -3s  ✅  Thy Throne Oh Lord - Ketu HF
+19:28:29 BLOC_D_SERIE_DU_JOUR              8m18s      8m16s      -2s  ✅  Yahweh Is Mighty - SWBN TV
+19:36:45 BLOC_D_SERIE_DU_JOUR              6m04s      6m02s      -2s  ✅  Sing Unto the Lord a new Song  - Winnipeg Fellowship
+19:42:47 BLOC_D_SERIE_DU_JOUR              6m57s      6m54s      -3s  ✅  qui est digne d ouvrir le livre
+19:49:41 BLOC_D_SERIE_DU_JOUR              2m16s      2m13s      -3s  ✅  cantique  nous sommes le sel de la terre
+19:51:54 BLOC_D_SERIE_DU_JOUR              7m57s      7m55s      -2s  ✅  Yahweh is Mighty (Imah Adegoke)
+19:59:49 BLOC_D_SERIE_DU_JOUR              6m02s      6m00s      -2s  ✅  Rejoice - PHF
+20:05:49 BLOC_D_SERIE_DU_JOUR              4m20s      4m20s      +0s  ✅  There's A Mighty River Flowing - SWBN TV
+20:10:09 BLOC_D_SERIE_DU_JOUR              0m09s      0m07s      -2s  ✅  jingle avant bible 08 prenons un moment pour ecouter la parole
+20:10:16 BLOC_D_SERIE_DU_JOUR              5m20s      5m18s      -2s  ✅  1 Rois 3
+20:15:34 BLOC_D_SERIE_DU_JOUR              4m57s      4m55s      -2s  ✅  1 Rois 4
+20:20:29 BLOC_D_SERIE_DU_JOUR              3m08s      3m05s      -3s  ✅  1 Rois 5
+20:23:34 BLOC_D_SERIE_DU_JOUR              5m43s      5m41s      -2s  ✅  1 Rois 6
+20:29:15 BLOC_D_SERIE_DU_JOUR              8m47s      8m44s      -3s  ✅  1 Rois 7
+20:37:59 BLOC_D_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant louange 06 que la louange seleve
+20:38:10 BLOC_D_SERIE_DU_JOUR              3m24s      3m21s      -3s  ✅  Cantique sa miséricorde
+20:41:31 BLOC_D_SERIE_DU_JOUR              5m21s      5m19s      -2s  ✅  By the word of the lord - Ketu HF
+20:46:50 BLOC_D_SERIE_DU_JOUR              5m50s      5m47s      -3s  ✅  Jesus I'm Waiting for You (Mary Umoh)
+20:52:37 BLOC_D_SERIE_DU_JOUR              6m13s      6m11s      -2s  ✅  Immortal God - Elohim Adonai - Abuja HF
+20:58:48 BLOC_D_SERIE_DU_JOUR              6m41s      6m38s      -3s  ✅  6 minutes
+21:05:26 BLOC_D_SERIE_DU_JOUR              5m52s      5m50s      -2s  ✅  Not Naked (Abasiama Timothy)
+21:11:16 BLOC_D_SERIE_DU_JOUR              4m18s      4m16s      -2s  ✅  You Are Worthy - Ketu HF
+21:15:32 BLOC_D_SERIE_DU_JOUR              5m43s      5m40s      -3s  ✅  Cantique l Éternel est mon Berger (1)
+21:21:12 BLOC_D_SERIE_DU_JOUR              6m09s      6m07s      -2s  ✅  Hymne des vainqueurs
+21:27:19 BLOC_D_SERIE_DU_JOUR              4m52s      4m50s      -2s  ✅  God is Moving Us On - Ketu HF
+21:32:09 BLOC_D_SERIE_DU_JOUR              0m10s      0m11s      +1s  ✅  jingle avant bible 06 ouvrons les saintes ecritures
+21:32:20 BLOC_D_SERIE_DU_JOUR              2m37s      2m34s      -3s  ✅  Michée 1
+21:34:54 BLOC_D_SERIE_DU_JOUR              2m20s      2m18s      -2s  ✅  Michée 2
+21:37:12 BLOC_D_SERIE_DU_JOUR              2m05s      2m03s      -2s  ✅  Michée 3
+21:39:15 BLOC_D_SERIE_DU_JOUR              2m34s      2m31s      -3s  ✅  Michée 4
+21:41:46 BLOC_D_SERIE_DU_JOUR              2m20s      2m17s      -3s  ✅  Michée 5
+21:44:03 BLOC_D_SERIE_DU_JOUR              2m37s      2m34s      -3s  ✅  Michée 6
+21:46:37 BLOC_D_SERIE_DU_JOUR              3m27s      3m24s      -3s  ✅  Michée 7
+21:50:01 BLOC_D_SERIE_DU_JOUR              2m40s      2m38s      -2s  ✅  Habacuc 1
+21:52:39 BLOC_D_SERIE_DU_JOUR              3m24s      3m21s      -3s  ✅  Habacuc 2
+21:56:00 BLOC_D_SERIE_DU_JOUR              3m11s      3m09s      -2s  ✅  Habacuc 3
+21:59:09 BLOC_D_SERIE_DU_JOUR              2m59s      2m56s      -3s  ✅  2 Timothée 1
+22:02:05 BLOC_D_SERIE_DU_JOUR              3m52s      3m50s      -2s  ✅  2 Timothée 2
+22:05:55 BLOC_D_SERIE_DU_JOUR              2m37s      2m34s      -3s  ✅  2 Timothée 3
+22:08:29 BLOC_D_SERIE_DU_JOUR              3m09s      3m20s     +11s  ⚠️ TROU APRÈS  2 Timothée 4
+22:11:49 BLOC_D_SERIE_DU_JOUR              4m19s      4m16s      -3s  ✅  I Know The Blood - PHF
+22:16:05 BLOC_D_SERIE_DU_JOUR              4m13s      4m11s      -2s  ✅  4 minutes
+22:20:16 BLOC_D_SERIE_DU_JOUR              5m45s      5m42s      -3s  ✅  How Precious Oh Lord
+22:25:58 BLOC_D_SERIE_DU_JOUR              5m47s      5m44s      -3s  ✅  We Ascribe Greatness - Abuja HF
+22:31:42 BLOC_D_SERIE_DU_JOUR              6m34s      6m32s      -2s  ✅  cantique  béni soit le dieu d israël
+22:38:14 BLOC_D_SERIE_DU_JOUR              6m07s      6m04s      -3s  ✅  There Is Forgiveness In Thee - SWBN TV
+22:44:18 BLOC_D_SERIE_DU_JOUR              8m10s      8m07s      -3s  ✅  Great and Marvellous - Ketu HF
+22:52:25 BLOC_D_SERIE_DU_JOUR              5m58s      5m55s      -3s  ✅  In Jesus - PHF
+22:58:20 BLOC_D_SERIE_DU_JOUR              3m41s      3m39s      -2s  ✅  Adorons l'Éternel GAEL - JÉSUS EST SEIGNEUR -
+23:01:59 BLOC_D_SERIE_DU_JOUR              8m58s      8m55s      -3s  ✅  El Elyon - Toronto & Winnipeg HF
+23:10:54 BLOC_D_SERIE_DU_JOUR              0m09s      0m10s      +1s  ✅  jingle id station 02 radio evangile du royaume
+23:11:04 BLOC_D_SERIE_DU_JOUR              5m29s      5m27s      -2s  ✅  Daniel 7
+23:16:31 BLOC_D_SERIE_DU_JOUR              4m51s      4m49s      -2s  ✅  Daniel 8
+23:21:20 BLOC_D_SERIE_DU_JOUR              5m57s      5m54s      -3s  ✅  Daniel 9
+23:27:14 BLOC_D_SERIE_DU_JOUR              3m45s      3m43s      -2s  ✅  Daniel 10
+23:30:57 BLOC_E_LOUANGE_NUIT               5m13s      5m13s      +0s  ✅  Il s'appelait Emmanuel - Marcel Boungou + Paroles
+23:36:10 BLOC_E_LOUANGE_NUIT               7m18s      7m13s      -5s  ✅  Holy is the Lord (Emmanuel Umoh)
+23:43:23 BLOC_E_LOUANGE_NUIT               6m28s      6m26s      -2s  ✅  Le Bien-Etre Universel
+23:49:49 BLOC_E_LOUANGE_NUIT               7m36s      7m33s      -3s  ✅  There Is No Lie - SWBN TV
+23:57:22 BLOC_E_LOUANGE_NUIT               4m14s      4m22s      +8s  ✅  Mon modèle, c est Jésus
+----------------------------------------------------------------------------------------------------
+Bilan : 298 titres, 2 anomalie(s) (titre coupé de plus de 10s ou trou d'antenne). Gravité : 2 mineure(s) <1min · 0 sérieuse(s) 1-10min · 0 critique(s) >10min.
+
+====================================================================================================
+CONTRÔLES APPROFONDIS
+====================================================================================================
+MESSAGE DU JOUR « PQE J 6 » : 4 diffusion(s) pour 4 prévue(s) ✅
+   00:06:27  (étiquette BLOC_A_SERIE_DU_JOUR)
+   06:00:24  (étiquette BLOC_B_SERIE_DU_JOUR)
+   12:03:48  (étiquette BLOC_C_SERIE_DU_JOUR)
+   18:04:18  (étiquette BLOC_D_SERIE_DU_JOUR)
+JINGLES : 31 joués / 36 prévus (86%) ⚠️   ·   BLOC_A 7/9 · BLOC_B 9/9 · BLOC_C 8/9 · BLOC_D 7/9
+HORS FENÊTRE : aucun débordement de bloc détecté ✅
+BOUCHE-TROUS : 1 titre(s) hors plan sans playlist ⚠️
+   00:01:50  ?  (4m37s)
+COUVERTURE : premier titre à 00:01:39 ✅ · dernier titre finit vers 00:01:36 (estimé) ✅
+
+====================================================================================================
+RÉEL vs PRÉVU — ce qui a joué vs ce que le plan prévoyait
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+BLOC_A  (00:00-06:00)  prévus  81 · atteignables  76 · joués  76 · conformité  97% · sautés  2 · en trop  2
+   ⏭️  PRÉVU NON JOUÉ : jingle avant bible 08 prenons un moment pour ecouter la parole · JINGLE
+   ➕  JOUÉ NON PRÉVU : ? · jingle avant bible 08 prenons un moment pour ecouter la parole
+   ⏸️  FIN DE BLOC NON ATTEINTE (5 titres · ~27m35s) — marge anti-rebouclage au-delà de la fenêtre, normal : JINGLE · Psalm 93 - Port Harcourt HF · Good God - Asaba Fellowship · The Lord is my Light and Salvation - Nonso Njoku · He Has Given Me & Emmanuel You Joy Over Us (Medley) (Abasiama Timothy & Imah Adegoke)
+----------------------------------------------------------------------------------------------------
+BLOC_B  (06:00-12:00)  prévus  74 · atteignables  72 · joués  72 · conformité  99% · sautés  1 · en trop  1
+   ⏭️  PRÉVU NON JOUÉ : jingle avant message 01 voici le message du jour
+   ➕  JOUÉ NON PRÉVU : jingle avant message 03 vous ecoutez parole prophetique fm
+   ⏸️  FIN DE BLOC NON ATTEINTE (2 titres · ~16m47s) — marge anti-rebouclage au-delà de la fenêtre, normal : Praise the Lord All Ye Nations - Toronto HF · Baruch Ha'ba B'Shem Adonai/Blessed Is He Who Comes in the Name of the Lord - Port Harcourt HF
+----------------------------------------------------------------------------------------------------
+BLOC_C  (12:00-18:00)  prévus  77 · atteignables  75 · joués  74 · conformité  99% · sautés  1 · en trop  0
+   ⏭️  PRÉVU NON JOUÉ : jingle id station 02 radio evangile du royaume
+   ⏸️  FIN DE BLOC NON ATTEINTE (2 titres · ~9m41s) — marge anti-rebouclage au-delà de la fenêtre, normal : I Choose the Way of the Lord - Abuja HF · He Shall Feed His Flock - I Want to walk  - Ketu HF
+----------------------------------------------------------------------------------------------------
+BLOC_D  (18:00-23:30)  prévus  76 · atteignables  72 · joués  71 · conformité  99% · sautés  1 · en trop  0
+   ⏭️  PRÉVU NON JOUÉ : jingle avant louange 07 voici un temps de louange
+   ⏸️  FIN DE BLOC NON ATTEINTE (4 titres · ~25m30s) — marge anti-rebouclage au-delà de la fenêtre, normal : jingle id station 01 la bonne nouvelle partout · My Heart Rejoices - Toronto HF · Hashem - PHF · We Shall Come - Asaba Fellowship
+----------------------------------------------------------------------------------------------------
+CONFORMITÉ GLOBALE : 290/295 titres atteignables joués dans l'ordre = 98%  (3 titre(s) hors plan · 13 non atteint(s) en fin de bloc, marge normale)
