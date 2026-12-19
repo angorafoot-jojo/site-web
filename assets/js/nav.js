@@ -207,33 +207,15 @@ window.EduRoyaume.config.version   = '1.0.0';
   /* ── Injection ───────────────────────────────────────────── */
   var page = document.body.getAttribute('data-page') || '';
 
-  /* CSP via <meta> — actif sur GitHub Pages (le fichier _headers ne l'est pas).
-     ✓ script-src : 'unsafe-inline' supprimé — tous les blocs <script> inline externalisés.
-     ⚠ style-src  : 'unsafe-inline' conservé — 28 attributs style= répartis sur 10+ pages.
-       Certains sont dynamiques (background-image URL, progress width=0%).
-       Supprimer après migration vers classes CSS ou initialisation JS (CAT-05).
-     ⚠ connect-src : le motif est *.sentry.io, PAS *.ingest.sentry.io.
-       L'hôte réel du DSN est o<id>.ingest.us.sentry.io : le label « us » s'intercale,
-       donc *.ingest.sentry.io ne correspond pas et bloquait TOUS les envois Sentry.
-       Le SDK s'annonçait pourtant « initialisé » — panne silencieuse, corrigée le 28/11/2026.
-       Ne pas resserrer ce motif sans vérifier la console sur une page réelle. */
-  var CSP_META = '<meta http-equiv="Content-Security-Policy" content="'
-    + "default-src 'self';"
-    + " script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com;"
-    + " style-src 'self' 'unsafe-inline' fonts.googleapis.com;"
-    + " font-src 'self' fonts.gstatic.com;"
-    + " img-src 'self' data: img.youtube.com;"
-    + " frame-src www.youtube.com www.youtube-nocookie.com drive.google.com;"
-    + " media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com;"
-    + " connect-src 'self' parole-prophetique-fm.levangileduroyaume.com api.rss2json.com *.sentry.io;"
-    + " object-src 'none';"
-    + " base-uri 'self';"
-    + " form-action 'none';"
-    + " upgrade-insecure-requests"
-    + '">';
-
-  /* Injecter la CSP dans <head> */
-  document.head.insertAdjacentHTML('afterbegin', CSP_META);
+  /* CSP — n'est plus injectée ici.
+     Une politique posée par JavaScript arrive trop tard : tout ce que
+     <head> référence (CSS, polices, favicons) est déjà demandé avant
+     qu'elle existe, et une politique qui dépend de l'exécution d'un
+     script n'est plus une politique. La balise <meta> est désormais
+     écrite en clair dans chaque page, juste après <meta charset>.
+     Source unique : scripts/csp.mjs — recopiée par scripts/sync-csp.mjs,
+     et la CI refuse une page qui a dérivé.
+     NE PAS réintroduire d'injection de CSP ici. */
 
   /* Charger le module de surveillance des erreurs JS (error-monitor.js).
      Chargé tôt pour capturer les erreurs de tous les autres scripts.
