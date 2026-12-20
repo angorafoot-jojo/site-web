@@ -643,3 +643,364 @@
 2026/12/19 21:55:03 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_008.mp3" (RID 310).
 2026/12/19 22:07:29 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_008.mp3" ended: Ffmpeg_decoder.End_of_file.
 2026/12/19 22:07:29 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_009.mp3" (RID 311).
+2026/12/19 22:12:14 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_009.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:12:14 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_010.mp3" (RID 312).
+2026/12/19 22:16:54 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_010.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:16:54 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_011.mp3" (RID 313).
+2026/12/19 22:24:24 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/1_rois_011.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:24:25 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_louange_05_elevons_nos_coeurs_vers_dieu.mp3" (RID 314).
+2026/12/19 22:24:36 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_louange_05_elevons_nos_coeurs_vers_dieu.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:24:36 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/02 - Unto Him (Vincent Opara).mp3" (RID 315).
+2026/12/19 22:25:08 [clock.main:2] We must catchup 0.03 seconds!
+2026/12/19 22:30:07 [clock.main:2] We must catchup 0.21 seconds!
+2026/12/19 22:33:14 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/02 - Unto Him (Vincent Opara).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:33:14 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/47 - You Are the Captain of the Host - Toronto HF.mp3" (RID 316).
+2026/12/19 22:36:09 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/47 - You Are the Captain of the Host - Toronto HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:36:09 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/62 - All in All - CHF.mp3" (RID 317).
+2026/12/19 22:40:46 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/62 - All in All - CHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:40:46 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/56 - Hashem - PHF.mp3" (RID 318).
+2026/12/19 22:52:36 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/56 - Hashem - PHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 22:52:37 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/04 - Yahweh Is Mighty - SWBN TV.mp3" (RID 319).
+2026/12/19 23:00:52 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/04 - Yahweh Is Mighty - SWBN TV.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:00:52 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/60 - Be Exalted - PHF.mp3" (RID 320).
+2026/12/19 23:11:27 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/60 - Be Exalted - PHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:11:28 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/16 - I Will Not Be Silent - Calabar HF.mp3" (RID 321).
+2026/12/19 23:15:28 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/16 - I Will Not Be Silent - Calabar HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:15:28 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_id_station_01_la_bonne_nouvelle_partout.mp3" (RID 322).
+2026/12/19 23:15:37 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_id_station_01_la_bonne_nouvelle_partout.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:15:38 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_029.mp3" (RID 323).
+2026/12/19 23:22:02 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_029.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:22:03 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_030.mp3" (RID 324).
+2026/12/19 23:27:02 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_030.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:27:02 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_031.mp3" (RID 325).
+2026/12/19 23:31:11 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_chroniques_031.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:31:11 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/06 - Psalm 93 - Port Harcourt HF.mp3" (RID 326).
+2026/12/19 23:32:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:32:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:32:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:32:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:02 [clock.main:2] We must catchup 1.17 seconds!
+2026/12/19 23:33:03 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:05 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:13 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:33:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:03 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:04 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:06 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:08 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:15 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:03 [clock.main:2] We must catchup 1.04 seconds!
+2026/12/19 23:35:04 [clock.main:2] We must catchup 1.54 seconds!
+2026/12/19 23:35:05 [clock.main:2] We must catchup 2.19 seconds!
+2026/12/19 23:35:05 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:06 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:06 [clock.main:2] We must catchup 3.06 seconds!
+2026/12/19 23:35:07 [clock.main:2] We must catchup 2.65 seconds!
+2026/12/19 23:35:09 [clock.main:2] We must catchup 3.05 seconds!
+2026/12/19 23:35:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:10 [clock.main:2] We must catchup 2.78 seconds!
+2026/12/19 23:35:11 [clock.main:2] We must catchup 2.27 seconds!
+2026/12/19 23:35:12 [clock.main:2] We must catchup 1.84 seconds!
+2026/12/19 23:35:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:13 [clock.main:2] We must catchup 1.13 seconds!
+2026/12/19 23:35:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:35:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:02 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:05 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:08 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:15 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:36:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:04 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:05 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:13 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:15 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:37:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/19 23:40:47 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/06 - Psalm 93 - Port Harcourt HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:40:47 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique-A jamais, tu seras l_Agneau de Dieu.mp3" (RID 327).
+2026/12/19 23:49:59 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique-A jamais, tu seras l_Agneau de Dieu.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:49:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/cantique___il_s_est_lui-même_humilié.mp3" (RID 1122).
+2026/12/19 23:55:24 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/cantique___il_s_est_lui-même_humilié.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:55:25 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/84 - Song Of Victory - Emmanuel Igunbor.mp3" (RID 1123).
+2026/12/19 23:59:27 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/84 - Song Of Victory - Emmanuel Igunbor.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/19 23:59:28 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/psaumes_020.mp3" (RID 1124).
