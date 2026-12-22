@@ -211,3 +211,10 @@
 @media (max-width: 640px) {
   .legal-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* Mention finale. Était #aaa sur fond clair : contraste sous 4,5:1. */
+.legal-body .legal-copyright {
+  margin-top: 1.5rem;
+  font-size: .83rem;
+  color: var(--warm-grey);
+}

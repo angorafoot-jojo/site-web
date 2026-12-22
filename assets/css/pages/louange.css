@@ -184,3 +184,25 @@
       .cantique-grid { grid-template-columns: 1fr; }
      
     }
+
+/* ── Verset du bandeau ───────────────────────────────────────────── */
+.hero-verset {
+  margin-top: 1.25rem;
+  border-left: 3px solid rgba(196,137,46,.5);
+  padding-left: 1rem;
+  max-width: 480px;
+}
+.hero-verset-texte {
+  font-style: italic;
+  font-size: .9rem;
+  color: rgba(255,255,255,.65);
+  line-height: 1.6;
+}
+.hero-verset-ref {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-top: .5rem;
+}

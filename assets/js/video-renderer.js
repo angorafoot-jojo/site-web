@@ -117,7 +117,7 @@
     var container = document.getElementById('video-sections-container');
     if (!container) return;
     container.innerHTML =
-      '<p style="padding:2rem;text-align:center;color:var(--warm-grey)">' +
+      '<p class="etat-vide">' +
       'Aucun résultat pour « ' + esc(query) + ' »</p>';
   }
 
@@ -153,7 +153,7 @@
       var container = document.getElementById('video-sections-container');
       if (container) {
         container.innerHTML =
-          '<p style="padding:2rem;text-align:center;color:var(--warm-grey)">' +
+          '<p class="etat-vide">' +
           'Impossible de charger les vidéos. Veuillez réessayer.' +
           '</p>';
       }

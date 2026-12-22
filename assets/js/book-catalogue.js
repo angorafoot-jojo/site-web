@@ -176,7 +176,7 @@
 
       /* Rendu */
       if (list.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:rgba(28,28,40,.45);padding:3rem 0">' +
+        grid.innerHTML = '<p class="etat-vide">' +
           'Aucun résultat pour « ' + esc(search.value) + ' »</p>';
         return;
       }
@@ -259,7 +259,7 @@
         openFromHash();
       })
       .catch(function(e) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:rgba(28,28,40,.45);padding:3rem 0">' +
+        grid.innerHTML = '<p class="etat-vide">' +
           esc(opts.errorMsg) + '</p>';
         console.error(opts.dataUrl + ' load error:', e);
       });

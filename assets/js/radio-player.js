@@ -135,7 +135,7 @@
       playBtn.setAttribute('aria-pressed', 'false');
       playBtn.classList.remove('is-playing');
       labelEl.textContent  = 'Appuyez pour écouter';
-      statusEl.innerHTML   = '⚠️ Flux indisponible — <a href="' + NOWPLAYING_API.replace('/api/nowplaying/1', '') + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ouvrir le lecteur web</a>';
+      statusEl.innerHTML   = '⚠️ Flux indisponible — <a href="' + NOWPLAYING_API.replace('/api/nowplaying/1', '') + '" target="_blank" rel="noopener noreferrer">ouvrir le lecteur web</a>';
       statusEl.className   = 'radio-status is-error';
       startPolling(POLL_IDLE);
 

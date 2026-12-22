@@ -263,6 +263,7 @@
       overflow: hidden;
     }
     .nowplaying-progress {
+      width: 0;   /* avancée par radio-player.js */
       height: 100%;
       background: var(--gold, #C4892E);
       border-radius: 99px;
@@ -276,6 +277,7 @@
       min-height: 1.4em;
       margin-bottom: .5rem;
     }
+    .radio-status a { color: inherit; text-decoration: underline; }
     .radio-status.is-loading { color: var(--gold-light); }
     .radio-status.is-error   { color: #ef5350; }
 

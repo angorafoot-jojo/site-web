@@ -55,6 +55,7 @@
       border-bottom: 1px solid rgba(255,255,255,.07);
       position: sticky; top: 82px; z-index: 90;
     }
+    .lire-tabs-inner { display: flex; gap: 0; }
     .lire-tab {
       display: flex; align-items: center; gap: .5rem;
       padding: .95rem 1.5rem; font-size: .83rem; font-weight: 700;

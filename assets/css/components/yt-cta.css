@@ -47,6 +47,8 @@
   flex-shrink: 0;
 }
 
+.yt-cta-icon svg { color: #fff; }
+
 .yt-cta strong {
   display: block;
   font-family: var(--font-serif);

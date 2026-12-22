@@ -39,6 +39,12 @@
   color: #fff;
 }
 
+.lib-stat-pill--gratuit {
+  background: rgba(196,137,46,.2);
+  border-color: rgba(196,137,46,.35);
+  color: #E4A84A;
+}
+
 /* ── Search & Filter bar ────────────────── */
 .lib-filters {
   background: #fff;

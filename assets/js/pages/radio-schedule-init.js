@@ -24,7 +24,7 @@
     })
     .catch(function (e) {
       var grid = document.getElementById('program-grid');
-      if (grid) grid.innerHTML = '<p style="padding:1rem;color:rgba(255,255,255,.5)">Programme temporairement indisponible.</p>';
+      if (grid) grid.innerHTML = '<p class="etat-vide">Programme temporairement indisponible.</p>';
       console.error('radio-schedule.json load error:', e);
     });
 })();

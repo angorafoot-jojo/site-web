@@ -85,6 +85,13 @@
       font-size: 1.2rem; font-weight: 700;
       color: var(--navy); margin-bottom: .75rem;
     }
+    /* En-tête icône + titre sur une ligne */
+    .about-card-hd {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: .75rem;
+    }
+    .about-card-hd .about-card-icon { flex-shrink: 0; }
+    .about-card-hd h2 { margin: 0; }
     .about-card-full p {
       font-size: .9rem; color: #666; line-height: 1.75;
       margin-bottom: .65rem;

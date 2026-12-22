@@ -6,6 +6,8 @@
    Ce script la pose :
      - dans les pages HTML de la racine, juste APRÈS <meta charset>
      - dans la ligne Content-Security-Policy de `_headers`
+   Et il refuse ce que cette politique bloque : les attributs style="…" et
+   onclick="…", écrits dans une page ou dans le HTML généré par un script.
 
    Pourquoi après <meta charset> et non en premier enfant de <head> :
    la déclaration d'encodage doit tenir dans les 1024 premiers octets du
@@ -75,6 +77,29 @@ try {
   derives.push('_headers : fichier illisible');
 }
 
+/* ── Attributs inline que la CSP bloque ───────────────────────
+   style="…" (style-src-attr 'none') et on…="…" (script-src sans
+   'unsafe-inline') seraient ignorés par le navigateur SANS RIEN CASSER de
+   visible au premier coup d'œil. C'est arrivé : le repli d'image de
+   videos.html, écrit en onerror=, n'a jamais fonctionné. */
+const INLINE = /<[a-z][^<>]*?\s(style|on[a-z]+)\s*=\s*["'][^<>]*/gi;
+/* recursive : assets/js/pages/ génère aussi du HTML */
+const scripts = readdirSync(join(RACINE, 'assets/js'), { recursive: true })
+  .filter((f) => f.endsWith('.js')).map((f) => 'assets/js/' + f);
+const interdits = [];
+for (const nom of [...pages, ...scripts, 'scripts/generate-pages.mjs']) {
+  const texte = readFileSync(join(RACINE, nom), 'utf8');
+  for (const m of texte.matchAll(INLINE)) {
+    const ligne = texte.slice(0, m.index).split('\n').length;
+    interdits.push(`${nom}:${ligne} : attribut ${m[1]}= → passer par une classe CSS ou addEventListener`);
+  }
+}
+if (interdits.length) {
+  console.error(`✗ ${interdits.length} attribut(s) inline que la CSP bloque :`);
+  for (const i of interdits) console.error('   - ' + i);
+  process.exit(1);
+}
+
 /* ── Verdict ──────────────────────────────────────────────── */
 if (CHECK) {
   if (derives.length) {
@@ -83,7 +108,7 @@ if (CHECK) {
     console.error('\n  Corriger avec :  node scripts/sync-csp.mjs');
     process.exit(1);
   }
-  console.log(`✓ CSP : ${pages.length} pages + _headers conformes à scripts/csp.mjs`);
+  console.log(`✓ CSP : ${pages.length} pages + _headers conformes à scripts/csp.mjs, 0 attribut inline`);
 } else {
   if (derives.length) {
     console.error('✗ ' + derives.length + ' problème(s) :');

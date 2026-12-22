@@ -28,9 +28,16 @@
 export const DIRECTIVES = [
   ['default-src', "'self'"],
   ['script-src',  "'self'", 'cdn.jsdelivr.net', 'browser.sentry-cdn.com'],
-  /* 'unsafe-inline' conservé en style-src : 49 attributs style= subsistent
-     (M5 de l'audit). À retirer quand ils auront disparu. */
+  /* 'unsafe-inline' est ici pour epub.js, et pour lui seul : il crée des
+     balises <style> dans l'iframe de chaque chapitre, et cette iframe
+     (srcdoc) hérite de la CSP de la page. Testé le 21/12/2026 : sans lui,
+     le lecteur affiche « Aperçu non disponible » sur les 73 titres.
+     Ne pas le retirer sans rouvrir un livre. */
   ['style-src',   "'self'", "'unsafe-inline'"],
+  /* Les attributs style="…", eux, sont interdits : le site n'en contient plus
+     (M5 de l'audit) et sync-csp.mjs --check refuse qu'il en revienne.
+     Ne concerne pas `element.style.x = …` en JavaScript, qui reste permis. */
+  ['style-src-attr', "'none'"],
   /* Polices auto-hébergées depuis le 21/12/2026 (assets/fonts/) : plus aucun
      hôte Google n'est nécessaire, ni pour la feuille ni pour les fichiers. */
   ['font-src',    "'self'"],
