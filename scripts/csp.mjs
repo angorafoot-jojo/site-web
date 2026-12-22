@@ -30,8 +30,10 @@ export const DIRECTIVES = [
   ['script-src',  "'self'", 'cdn.jsdelivr.net', 'browser.sentry-cdn.com'],
   /* 'unsafe-inline' conservé en style-src : 49 attributs style= subsistent
      (M5 de l'audit). À retirer quand ils auront disparu. */
-  ['style-src',   "'self'", "'unsafe-inline'", 'fonts.googleapis.com'],
-  ['font-src',    "'self'", 'fonts.gstatic.com'],
+  ['style-src',   "'self'", "'unsafe-inline'"],
+  /* Polices auto-hébergées depuis le 21/12/2026 (assets/fonts/) : plus aucun
+     hôte Google n'est nécessaire, ni pour la feuille ni pour les fichiers. */
+  ['font-src',    "'self'"],
   /* blob: — les images contenues dans les EPUB sont servies par epub.js
      sous forme d'URL blob:. Sans cela, couvertures et illustrations des
      livres sont bloquées (I1 de l'audit). */
