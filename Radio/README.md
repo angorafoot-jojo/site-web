@@ -196,8 +196,8 @@ La journée est découpée en 4 blocs de ~6 h. Chaque bloc rejoue **le même mes
 
 | Playlist | Plage horaire (UTC) | ID API | Reconstruite chaque jour ? |
 |----------|---------------------|--------|----------------------------|
-| `000_TRANSITION` | 00h00 – **00h05** (jingle long, comble le silence du restart — élargi de 00h02 le 01/12/2026) | 34 | non |
-| `BLOC_A_SERIE_DU_JOUR` | **00h05** – 05h59 (début reculé de 00h02 le 01/12/2026) | 30 | oui |
+| `000_TRANSITION` | 00h00 – **00h02** (jingles pendant le restart ; créneau de 5 min du 01/12 au 22/12/2026) | 34 | non |
+| `BLOC_A_SERIE_DU_JOUR` | **00h02** – 05h59 | 30 | oui |
 | `BLOC_B_SERIE_DU_JOUR` | 06h00 – 11h59 | 31 | oui |
 | `BLOC_C_SERIE_DU_JOUR` | 12h00 – 17h59 | 32 | oui |
 | `BLOC_D_SERIE_DU_JOUR` | 18h00 – **23h29** (construit à 5h30 via `BLOCK_SLOT_SECONDS`) | 33 | oui |
