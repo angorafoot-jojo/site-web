@@ -39,9 +39,11 @@ Il n'a supprimé aucun silence, et il a un coût : le message du jour commence p
 | Avant (22/09–14/10 et 25/11–30/11) | 29 | **00:03:30** | 00:01:47 – 00:05:43, plus une nuit à 01:04 |
 | Après (01/12–20/12) | 19 | **00:06:09** | 00:03:20 – 00:07:02 |
 
-**À décider (non appliqué) :** ramener `000_TRANSITION` à 00:00–00:02 et `BLOC_A` à 00:02
-rendrait environ 2 min 40 au message. Rien d'urgent : l'antenne est couverte dans les deux
-cas. Si on le fait, changer `EXPECTED_SLOTS` dans `validate_paths.py` au même moment (§4.3).
+**Annulé le 22/12/2026 à 16h13 UTC**, sur décision de Jonathan : `000_TRANSITION` est revenue à
+00:00–00:02 et `BLOC_A` commence à 00:02. Relu sur le serveur : `0->2` et `2->559`, et aucun autre
+champ des 21 playlists n'a changé. Le code suit dans la PR 41 (`EXPECTED_SLOTS`).
+**Reste à mesurer** : le début du message devrait revenir vers 00:03:30. Pas avant 14 nuits.
+Les §4 à §7 décrivent le passage à 5 min : ils ne sont plus à appliquer.
 
 **Ce qui n'est pas prouvé :** le journal montre que ces fichiers sont lus et décodés. Personne
 n'a écouté l'antenne à cette heure pour confirmer qu'ils sont audibles.

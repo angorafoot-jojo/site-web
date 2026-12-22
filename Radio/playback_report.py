@@ -128,7 +128,7 @@ RESET_BURST_BEFORE_MINUTES = 3
 RESET_BURST_AFTER_MINUTES = 2
 
 # ── Jingles de transition : joués, mais absents de l'historique ─────────────
-# 000_TRANSITION (00h00-00h05) est en « Mode Jingle » : l'endpoint /history ne
+# 000_TRANSITION (à partir de 00h00) est en « Mode Jingle » : l'endpoint /history ne
 # la renvoie presque jamais. Le titre qui la précède paraît donc suivi d'un
 # « trou » de 1 à 5 min. Le journal de Liquidsoap, lui, montre ces jingles
 # décodés l'un après l'autre, sans interruption. Confronté le 22/12/2026 aux

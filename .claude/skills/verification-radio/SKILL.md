@@ -145,12 +145,9 @@ C'est la journalisation qui l'ignore (`is_jingle: true`, hypothèse non confirm�
 **une absence au journal ne prouve pas qu'une playlist est muette** — erreur commise puis
 corrigée le 29/11. Sa preuve de diffusion est `played_at`, via
 `gh workflow run radio-test-playlists.yml` (lecture seule).
-Le « correctif à 180 s » qui circulait est faux — mesuré sur la fin réelle des 21 trous, un
-créneau à 00:03 n'en couvre que 19 %, autant que les 120 s actuelles. Cible : **300 s**,
-et **aucun média à ajouter** (3 titres, `total_length` = 324 s, relevé le 29/11).
-Procédure chiffrée : `Radio/PROCEDURE_TROU_DE_MINUIT.md` (29/11/2026). Vérifier sur
-**14 jours** : à 41 % de base, 3 jours propres ont 1 chance sur 5 d'arriver pour rien.
-(2) ne se traite qu'après (1) : le titre suivant enchaîne, l'effet est mineur.
+⛔ **Ne pas élargir ce créneau.** Il est passé à 300 s du 01/12 au 22/12/2026 pour combler ce
+« trou », qui n'était pas un silence : il ne faisait que retarder le message du jour. Il est
+revenu à **120 s** (`0->2`, `BLOC_A` `2->559`). Détail : `Radio/PROCEDURE_TROU_DE_MINUIT.md` §0.
 
 ### E. Alertes bâillonnées — à faire **en premier** si quelque chose semble muet
 

@@ -26,7 +26,8 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > 🟢 **Le « trou de minuit » n'est pas un silence** (établi le 22/12/2026). Les jingles de
 > `000_TRANSITION` le remplissent, mais l'historique d'AzuraCast ne les journalise pas.
 > 18 journées concernées sur 89, **0 sans preuve de diffusion**. Le rapport affiche désormais
-> « 🎵 PUIS JINGLES DE TRANSITION » et ne le compte plus. Détail et décision à prendre :
+> « 🎵 PUIS JINGLES DE TRANSITION » et ne le compte plus. Le créneau, élargi à 5 min le 01/12
+> pour rien, est revenu à 2 min le 22/12 à 16h13 UTC. Détail :
 > [`PROCEDURE_TROU_DE_MINUIT.md`](PROCEDURE_TROU_DE_MINUIT.md) §0.
 >
 > 🟢 **« Dernière louange tronquée » : même explication.** Les 25 coupures relevées autour de
