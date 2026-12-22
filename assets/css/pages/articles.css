@@ -91,7 +91,7 @@
       border: 1.5px solid rgba(28,28,40,.15); border-radius: 8px;
       font-size: .88rem; font-family: inherit;
       color: var(--charcoal, #1C1C28); background: var(--ivory, #FAF7F0);
-      outline: none; transition: border-color .18s;
+      transition: border-color .18s;
     }
     #lib-search:focus { border-color: var(--brand-blue, #1E4FA3); background: #fff; }
     #lib-search::placeholder { color: rgba(28,28,40,.38); }
@@ -109,7 +109,7 @@
       border: 1.5px solid rgba(28,28,40,.15); border-radius: 8px;
       font-size: .83rem; font-weight: 600; font-family: inherit;
       color: var(--charcoal, #1C1C28); background: #fff;
-      cursor: pointer; outline: none; transition: border-color .18s; white-space: nowrap;
+      cursor: pointer; transition: border-color .18s; white-space: nowrap;
     }
     .lib-select:focus { border-color: var(--brand-blue, #1E4FA3); }
     .lib-select:hover { border-color: rgba(28,28,40,.4); }

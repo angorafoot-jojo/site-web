@@ -412,7 +412,6 @@
       transition: border-color .15s, box-shadow .15s;
     }
     .vr-search-input:focus {
-      outline: none;
       border-color: var(--brand-gold, #C4892E);
       box-shadow: 0 0 0 3px rgba(196,137,46,.18);
     }

@@ -134,7 +134,6 @@
       font-family: inherit;
       color: var(--charcoal, #1C1C28);
       background: var(--ivory, #FAF7F0);
-      outline: none;
       transition: border-color .18s;
     }
     #lib-search:focus { border-color: var(--brand-blue, #1E4FA3); background: #fff; }
@@ -178,7 +177,6 @@
       color: var(--charcoal, #1C1C28);
       background: #fff;
       cursor: pointer;
-      outline: none;
       transition: border-color .18s;
       white-space: nowrap;
     }

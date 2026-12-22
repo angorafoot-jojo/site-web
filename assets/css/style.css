@@ -296,7 +296,22 @@ h1, h2, h3, h4 {
   height: 14px;
   transition: transform var(--transition);
 }
-.nav-item:hover .chevron { transform: rotate(180deg); }
+.nav-item:hover .chevron,
+.nav-item:focus-within .chevron { transform: rotate(180deg); }
+
+/* ── Indicateur de focus clavier (WCAG 1.4.11) ──────────────────
+   Anneau à DEUX tons, et non une seule couleur : le site a un en-tête
+   sombre et des pages claires, et aucune teinte unique n'atteint 3:1
+   sur les deux. L'or suggéré par l'audit tombe à ~1,9:1 sur blanc.
+   Ici la bande or porte sur fond sombre, le liseré anthracite sur fond
+   clair — il y a donc toujours un contraste suffisant.
+   :focus-visible et non :focus : pas d'anneau au clic à la souris. */
+:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--gold-light);
+  border-radius: 2px;
+}
 
 /* Dropdown */
 .dropdown {
@@ -312,12 +327,23 @@ h1, h2, h3, h4 {
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-8px);
-  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+  /* visibility bascule SANS délai à l'ouverture, et attend la fin du fondu
+     à la fermeture. Avec visibility dans la transition, les liens restent
+     non focusables pendant 0,28 s : une tabulation rapide saute le
+     sous-menu — mesuré, 14 tabulations d'affilée le manquaient. */
+  transition: opacity var(--transition), transform var(--transition), visibility 0s .28s;
 }
-.nav-item:hover .dropdown {
+/* :focus-within — sans lui, les sous-menus restent en visibility:hidden,
+   donc hors de l'ordre de tabulation : 5 destinations de l'en-tête étaient
+   inatteignables au clavier. Le déclencheur est DANS le .nav-item, c'est
+   lui qui ouvre le menu en recevant le focus, et les liens deviennent
+   alors tabulables à leur tour. */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s;
 }
 .dropdown-link {
   display: flex;
@@ -328,7 +354,13 @@ h1, h2, h3, h4 {
   font-size: .88rem;
   font-weight: 500;
   color: var(--charcoal);
-  transition: var(--transition);
+  /* Surtout PAS `transition: var(--transition)` : la forme courte vaut
+     transition-property: all, donc la visibility HÉRITÉE du menu est
+     transitionnée ici aussi. Le lien restait alors non focusable bien
+     après l'ouverture — mesuré : hidden à 500 ms, visible à 2 500 ms —
+     et la tabulation sautait le sous-menu malgré :focus-within.
+     On ne transitionne que ce que :hover change réellement. */
+  transition: background var(--transition), color var(--transition);
 }
 .dropdown-link:hover {
   background: var(--brand-blue-pale);
@@ -411,6 +443,15 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Les entrées à sous-menu sont de vrais <button> (Entrée et Espace les
+     activent, ce qu'un <div role="button"> ne fait pas). Un bouton n'hérite
+     ni de la police ni de la largeur : on les réaligne sur les <a> voisins. */
+  width: 100%;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
   font-size: 1.1rem;
@@ -1231,7 +1272,6 @@ h1, h2, h3, h4 {
   color: var(--white);
   font-size: .9rem;
   font-family: var(--font-sans);
-  outline: none;
   transition: var(--transition);
 }
 .newsletter-input::placeholder { color: rgba(255,255,255,.65); }
