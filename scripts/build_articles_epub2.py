@@ -12,7 +12,7 @@ import docx
 from ebooklib import epub
 
 SRC_DIR = "/Users/jonathanangora/Downloads/drive-download-20260528T150939Z-3-001"
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "assets", "articles")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "articles")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 ARTICLES = [

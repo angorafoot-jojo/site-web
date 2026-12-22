@@ -163,11 +163,6 @@ const SCHEMAS = {
     ],
     mediaFields: [],
   },
-  'radio-schedule.json': {
-    required: ['id', 'time', 'name', 'desc'],
-    rules: [],
-    mediaFields: [],
-  },
 };
 
 /* ═══════════════════════════════════════════════════════════════
@@ -450,20 +445,21 @@ function validateSvgIcons() {
   );
   logOk(`${defined.size} symbole(s) défini(s) dans le sprite (nav.js)`);
 
-  /* Icônes utilisées dans tous les HTML */
-  const htmlFiles = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
-  /* Également les JS qui construisent du HTML */
-  const jsAssets = ['assets/js/nav.js', 'assets/js/modal-player.js',
-                    'assets/js/video-renderer.js', 'assets/js/book-catalogue.js']
-    .map(p => path.join(ROOT, p));
+  /* Toutes les pages (racine et générées) et tous les JS du site. Une icône
+     peut être écrite dans un href ou nommée dans une chaîne, comme
+     '#icon-pause' dans media-player.js : on cherche donc « #icon-xxx ». */
+  const lister = (dossier, ext) => fs.readdirSync(path.join(ROOT, dossier), { recursive: true })
+    .filter(f => f.endsWith(ext)).map(f => path.join(ROOT, dossier, f));
+  const sources = [
+    ...fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).map(f => path.join(ROOT, f)),
+    ...['livres', 'articles', 'videos', 'audios', 'podcasts'].flatMap(d => lister(d, '.html')),
+    ...lister('assets/js', '.js'),
+  ];
 
   const used = new Set();
-  [...htmlFiles.map(f => path.join(ROOT, f)), ...jsAssets].forEach(fp => {
-    if (!fs.existsSync(fp)) return;
-    const content = fs.readFileSync(fp, 'utf8');
-    [...content.matchAll(/href=['"](#)(icon-[^'"]+)['"]/g)].forEach(m => used.add(m[2]));
-    /* use href sans # (inline SVG) */
-    [...content.matchAll(/href=['"]#(icon-[^'"]+)['"]/g)].forEach(m => used.add(m[1]));
+  sources.forEach(fp => {
+    [...fs.readFileSync(fp, 'utf8').matchAll(/#(icon-[a-z0-9-]*[a-z0-9])/g)]
+      .forEach(m => used.add(m[1]));
   });
 
   const missing = [...used].filter(id => !defined.has(id));
@@ -476,7 +472,7 @@ function validateSvgIcons() {
   }
 
   if (unused.length > 0) {
-    unused.forEach(id => logInfo(`Icône définie mais inutilisée : #${id}`));
+    unused.forEach(id => logWarn(`Icône définie mais inutilisée : #${id}`));
   }
 }
 

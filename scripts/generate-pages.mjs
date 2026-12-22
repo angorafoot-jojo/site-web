@@ -182,6 +182,11 @@ function buildPage({ dir, item, titreOnglet, description, ogImage, schema, meta,
   <meta property="og:title"       content="${esc(onglet)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image"       content="${ogImage || `${BASE_URL}/assets/images/og-default.png`}">
+${ogImage ? '' : `  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+`}  <meta property="og:image:alt"   content="${esc(ogImage ? title : SITE_NAME)}">
+  <meta property="og:site_name"   content="${SITE_NAME}">
+  <meta property="og:locale"      content="fr_FR">
   <meta name="twitter:card"       content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png"     href="assets/images/favicon.png" sizes="32x32">

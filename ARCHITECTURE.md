@@ -43,7 +43,6 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   │       ├── podcasts-init.js
 │   │       ├── louange-init.js
 │   │       ├── partners-init.js
-│   │       ├── radio-schedule-init.js
 │   │       ├── nouveau-init.js
 │   │       └── index-init.js
 │   ├── data/
@@ -53,9 +52,7 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   │   ├── podcasts.json       → Épisodes de podcast
 │   │   ├── videos.json         → Vidéos YouTube
 │   │   ├── louange.json        → Cantiques de louange
-│   │   ├── partners.json       → Partenaires / liens
-│   │   ├── pages-meta.json     → Métadonnées SEO par page
-│   │   └── radio-schedule.json → Grille horaire radio
+│   │   └── partners.json       → Partenaires / liens
 │   ├── images/                 → Images, favicon, og-images
 │   └── books/                  → Fichiers EPUB (assets/books/*.epub)
 ├── scripts/

@@ -584,20 +584,20 @@ autre entrée ne pointe un fichier absent.
 
 | # | Constat | Preuve |
 |---|---|---|
-| m1 | `api.rss2json.com` autorisé dans `connect-src` — **jamais appelé** nulle part | `grep -rn rss2json --include='*.js' --include='*.html' .` → seulement la ligne CSP |
-| m2 | `assets/data/pages-meta.json` n'est référencé par aucun code | `grep -rn 'pages-meta' .` → 0 hors le fichier lui-même |
+| m1 | ✅ **Retiré le 22/12/2026.** `api.rss2json.com` autorisé dans `connect-src` — **jamais appelé** nulle part | `grep -rn rss2json --include='*.js' --include='*.html' .` → seulement la ligne CSP |
+| m2 | ✅ **Supprimé le 22/12/2026.** `assets/data/pages-meta.json` n'est référencé par aucun code | `grep -rn 'pages-meta' .` → 0 hors le fichier lui-même |
 | m3 | CSS mort : `.newsletter-form`, `.newsletter-input` (7 règles) — reliquat du formulaire supprimé, alors qu'aucun HTML ne les utilise | `grep -rn newsletter --include='*.html' .` → 0 |
 | m4 | ~105 classes CSS sur 481 ne sont référencées nulle part (chiffre indicatif : les classes construites dynamiquement, type `gc-N`, gonflent le total) | script d'analyse, §CSS |
-| m5 | Twitter Card réduite à `twitter:card` — pas de `twitter:title/description/image` (le repli sur `og:` fonctionne, mais ce n'est pas ce qu'annonce le §10) | 1 balise `twitter:` par page |
-| m6 | `og:image:width/height/alt`, `og:locale`, `og:site_name` absents partout | `grep -rn 'og:image:width' *.html` → 0 |
-| m7 | `404.html` sans `<meta name="robots" content="noindex">` ni `description` | lecture |
-| m8 | `role="button"` sur des `<a href>` qui naviguent, `aria-haspopup="true"` sans moyen d'ouvrir, `role="menuitem"` posé sur le `<li>` et non sur le `<a>` focusable | `nav.js:103,115,108-110,120-121` |
-| m9 | Piège de focus dupliqué : `utils.js:49` (`trapFocus`) et `epub-reader.js:348-357` réimplémentent la même logique — §12 | lecture |
-| m10 | `media-player.js:200` insère `dl.href` dans `innerHTML` sans `esc()` (risque faible : valeur issue d'une propriété DOM déjà normalisée, mais c'est l'exception au §9) | lecture |
-| m11 | `slide1-agneau.png` : **292 Ko en PNG** pour 963×543 — le carrousel pèse ~653 Ko sur l'accueil | `ls -lhS assets/images/carousel/` |
+| m5 | ➖ **Laissé tel quel, volontairement** (22/12/2026) : X lit les balises `og:` à défaut ; les ajouter recopierait 3 lignes sur 240 pages sans effet. Twitter Card réduite à `twitter:card` — pas de `twitter:title/description/image` (le repli sur `og:` fonctionne, mais ce n'est pas ce qu'annonce le §10) | 1 balise `twitter:` par page |
+| m6 | ✅ **Ajoutés le 22/12/2026** (12 pages et 227 générées). `og:image:width/height/alt`, `og:locale`, `og:site_name` absents partout | `grep -rn 'og:image:width' *.html` → 0 |
+| m7 | ✅ **Corrigé le 22/12/2026**, plus un vrai `<main>`. `404.html` sans `<meta name="robots" content="noindex">` ni `description` | lecture |
+| m8 | ✅ **Corrigé le 22/12/2026** : rôles de menu retirés, ce sont de simples listes de liens. `role="button"` sur des `<a href>` qui naviguent, `aria-haspopup="true"` sans moyen d'ouvrir, `role="menuitem"` posé sur le `<li>` et non sur le `<a>` focusable | `nav.js:103,115,108-110,120-121` |
+| m9 | ✅ **Corrigé le 22/12/2026** : le lecteur utilise `trapFocus`. Piège de focus dupliqué : `utils.js:49` (`trapFocus`) et `epub-reader.js:348-357` réimplémentent la même logique — §12 | lecture |
+| m10 | ✅ **Corrigé le 22/12/2026.** `media-player.js:200` insère `dl.href` dans `innerHTML` sans `esc()` (risque faible : valeur issue d'une propriété DOM déjà normalisée, mais c'est l'exception au §9) | lecture |
+| m11 | ✅ **Corrigé le 22/12/2026** : WebP, 292 → 52 Ko ; l'image du héros 189 → 143 Ko. Les autres panneaux ne se chargent qu'à l'affichage : l'accueil passe de 481 à 195 Ko d'images. `slide1-agneau.png` : **292 Ko en PNG** pour 963×543 — le carrousel pèse ~653 Ko sur l'accueil | `ls -lhS assets/images/carousel/` |
 | m12 | ✅ **Corrigé le 22/12/2026** (`<base href="../">`). `<base href="/">` dans les 226 pages générées : elles ne fonctionneront qu'à la racine d'un domaine. Tant que le DNS n'est pas basculé, leurs assets sont en 404 sur l'URL `github.io` | lecture + `CNAME` |
-| m13 | Icônes du sprite inutilisées : `#icon-facebook`, `#icon-whatsapp`, `#icon-pause`, `#icon-skip-next/prev`, `#icon-download`, `#icon-chevron-up/down`, `#icon-close` (9 sur 31) | sortie de `validate-data.mjs` |
-| m14 | `build_articles_epub2.py` et `azuracast_4_blocs_debug.json` traînent à la racine (le second est pourtant gitignoré par motif) | `ls` |
+| m13 | ✅ **Corrigé le 22/12/2026** : 5 icônes retirées, pas 9. Les 4 autres **servaient** (`media-player.js`, pages de détail) : le validateur ne lisait que 4 fichiers JS, il les lit tous. Icônes du sprite inutilisées : `#icon-facebook`, `#icon-whatsapp`, `#icon-pause`, `#icon-skip-next/prev`, `#icon-download`, `#icon-chevron-up/down`, `#icon-close` (9 sur 31) | sortie de `validate-data.mjs` |
+| m14 | ✅ **Corrigé le 22/12/2026** : le script est dans `scripts/`. Le JSON n'est ni versionné ni publié. `build_articles_epub2.py` et `azuracast_4_blocs_debug.json` traînent à la racine (le second est pourtant gitignoré par motif) | `ls` |
 
 ---
 
