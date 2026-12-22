@@ -31,20 +31,18 @@ def iter_config_paths(node: Any, key: str | None = None) -> Iterator[str]:
         yield node
 
 
-# Créneaux attendus (heures de la station UTC, format HHMM).
-# 000_TRANSITION joue le jingle d'identification 00:00→00:02 juste après le
-# restart de minuit ; BLOC_A enchaîne à 00:02. Toute dérive (planification
-# vidée, playlist désactivée, option interrupt réactivée) fait échouer la
-# validation → Issue GitHub avant la prochaine rotation.
-# Créneaux attendus, en HHMM (le format de start_time/end_time de l'API).
-# 000_TRANSITION est passée de (0, 2) à (0, 5) le 01/12/2026, et BLOC_A de (2, 559)
-# à (5, 559) dans le même geste : le restart de l'AutoDJ est confirmé vers
-# 00:02:0x, soit APRÈS la fin de l'ancien créneau de 120 s. Voir
-# PROCEDURE_TROU_DE_MINUIT.md. La playlist a 324 s de contenu, donc 300 s de
-# créneau n'ont demandé aucun ajout de média.
+# Créneaux attendus, en heure UTC et au format HHMM (celui de l'API AzuraCast).
+# Toute dérive (planification vidée, playlist désactivée, option interrupt
+# réactivée) fait échouer la validation → Issue GitHub.
+#
+# 000_TRANSITION couvre le redémarrage de minuit, BLOC_A enchaîne. Le créneau a
+# été porté à (0, 5) du 01/12 au 22/12/2026 pour combler un silence qui
+# n'existait pas : l'historique d'AzuraCast ne journalise pas ces jingles. Il ne
+# faisait que retarder le message du jour de 2 min 40 en médiane.
+# Changer une valeur ici oblige à changer AzuraCast en même temps, et l'inverse.
 EXPECTED_SLOTS = {
-    "000_TRANSITION": (0, 5),
-    "BLOC_A_SERIE_DU_JOUR": (5, 559),
+    "000_TRANSITION": (0, 2),
+    "BLOC_A_SERIE_DU_JOUR": (2, 559),
     "BLOC_B_SERIE_DU_JOUR": (600, 1159),
     "BLOC_C_SERIE_DU_JOUR": (1200, 1759),
     # BLOC_D s'arrête à 23h29 : la rotation de 23h30 ne doit JAMAIS reconstruire
