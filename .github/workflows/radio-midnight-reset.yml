@@ -1,19 +1,19 @@
 name: Reset AutoDJ à Minuit
 
 # Déclenché par cron-job.org à 00h00 UTC pile via l'API workflow_dispatch.
-# But : forcer Liquidsoap à redémarrer juste avant le début de BLOC_A (00h02),
+# But : forcer Liquidsoap à redémarrer juste avant le début de BLOC_A (00h05),
 # ce qui remet tous les pointeurs de playlists séquentielles à la position 1.
 # Résultat garanti : BLOC_A démarre sur jingle → message, comme B/C/D.
 #
-# Prérequis côté AzuraCast (à faire une fois dans l'UI) :
-#   1. Créer une playlist "000_TRANSITION" schedulée 00h00 → 00h02 UTC
-#      contenant un jingle de station (~2 min) — comble le silence du restart.
-#   2. Décaler BLOC_A de 00h00 → 00h02 UTC dans le scheduler.
+# Côté AzuraCast (en place, créneaux du 01/12/2026) :
+#   1. Playlist "000_TRANSITION" de 00h00 à 00h05 UTC, 3 jingles de station :
+#      couvre le redémarrage.
+#   2. BLOC_A commence à 00h05 UTC.
 #
 # Ordre d'exécution chaque nuit :
 #   23h30 UTC — cron-job.org → radio-rotation.yml (construit les 4 blocs)
 #   00h00 UTC — cron-job.org → radio-midnight-reset.yml (restart + clear queue)
-#   00h02 UTC — BLOC_A démarre depuis la position 1 ✅
+#   00h05 UTC — BLOC_A démarre depuis la position 1
 
 on:
   workflow_dispatch:        # Déclencheur PRINCIPAL : cron-job.org à 00h00 UTC
@@ -25,8 +25,8 @@ on:
   #
   # ⚠️ Contrairement à la rotation, ce workflow n'est PAS idempotent : il
   # redémarre Liquidsoap et vide la file à chaque exécution. Un cron GitHub
-  # arrive avec +51 à +129 min de retard (mesuré sur ce dépôt) ; sans garde, il
-  # couperait donc un titre en pleine diffusion vers 01h CHAQUE nuit — une
+  # arrive avec 51 min à 23 h 10 de retard (relevé du 22/12/2026) ; sans garde,
+  # il couperait donc un titre en pleine diffusion CHAQUE jour — une
   # régression, pas un filet. D'où la garde ci-dessous, qui n'agit que si le
   # reset n'a pas déjà eu lieu cette nuit.
   schedule:
