@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { META as CSP_META } from './csp.mjs';
+import { versionnerAssets } from './asset-version.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT      = join(__dirname, '..');
@@ -478,7 +479,10 @@ for (const { file, dir, fn } of configs) {
     if (!slug) { console.warn(`⚠️  Item sans slug dans ${file} :`, item); continue; }
 
     try {
-      const html = fn(item);
+      /* Version de contenu sur les CSS/JS : sans elle, un visiteur d'une
+         page de détail reçoit l'ancien fichier après un correctif. Les 227
+         pages n'avaient aucune version (681 liens nus) — c'est I6. */
+      const html = versionnerAssets(fn(item));
       const outPath = join(outDir, `${slug}.html`);
       const url     = `${BASE_URL}/${dir}/${slug}.html`;
 

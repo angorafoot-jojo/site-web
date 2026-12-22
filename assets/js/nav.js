@@ -222,7 +222,7 @@ window.EduRoyaume.config.version   = '1.0.0';
      async : ne bloque pas le rendu, s'exécute dès que disponible. */
   (function() {
     var em = document.createElement('script');
-    em.src   = 'assets/js/error-monitor.js';
+    em.src   = 'assets/js/error-monitor.js?v=afe74d5f';
     em.async = true;
     document.head.appendChild(em);
   })();
