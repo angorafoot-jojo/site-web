@@ -1,0 +1,258 @@
+# Relecture — travaux du 21 et 22 décembre 2026
+
+Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
+Rien n'est encore en ligne : **onze PR attendent ta décision**, aucune n'est fusionnée.
+
+Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
+
+---
+
+## 1. En bref
+
+**Ce qui était cassé pour les visiteurs, et qui est réparé**
+
+| Défaut | Où le voir aujourd'hui | PR |
+|---|---|---|
+| Changer de mode dans un livre le fait disparaître | un livre → « Défilement » | 33 |
+| La page Confidentialité déborde sur téléphone (1 328 px au lieu de 375) | en ligne, sur téléphone | 38 |
+| Les 227 pages de détail sont presque illisibles, menu mobile inerte | n'importe quelle page de livre ou de vidéo | 29 |
+| Le menu ne s'utilise pas au clavier ; sur mobile, son bouton est mal visible | toutes les pages | 29 |
+| Le titre de la page 404 est noir sur noir | une adresse inexistante | 39 |
+| Le rapport radio signale un silence à minuit qui n'existe pas | rapports quotidiens | 31 |
+
+**Ce qui a été vérifié ensemble** : les dix branches de code ont été fusionnées dans une copie de
+`main`. Résultat : 0 conflit, les 6 contrôles du site passent, 191 tests radio passent, et la
+publication simulée donne 387 fichiers, 0 fichier interne exposé, 0 page manquante.
+
+**Ce qui n'a pas été vérifié** : Safari, iPhone, et le site en ligne. Tout a été testé en local,
+sous Chromium.
+
+---
+
+## 2. Comment fusionner
+
+⚠️ **Utilise toujours « Create a merge commit », jamais « Squash and merge ».**
+
+Les PR du site sont empilées : chacune part de la précédente. Avec un squash, GitHub ne reconnaît
+plus les morceaux communs. J'ai fait l'essai : **5 fichiers en conflit dès la deuxième PR, 264 si on
+fusionne la dernière ensuite**. Avec un merge commit : aucun.
+
+**Pour chaque PR**
+
+1. Vérifie que la page affiche « into `main` ».
+2. Fusionne avec « Create a merge commit ».
+3. Clique sur « Delete branch ». C'est ce qui fait pointer la PR suivante vers `main`.
+   Si tu l'oublies, la suivante se fusionnerait dans l'ancienne branche, et pas sur le site.
+
+**L'ordre**
+
+| Ordre | PR | Sujet | Risque |
+|---|---|---|---|
+| libre | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | faible, ne touche que le rapport |
+| libre | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | faible |
+| 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
+| 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
+| 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
+| 4 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | moyen, 141 sélecteurs retirés |
+| 5 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | moyen |
+| 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
+| 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
+| 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
+| 9 | celle-ci | Ce document | aucun |
+
+Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
+Mon conseil : fusionne la 29, regarde le site en ligne, puis continue.
+
+---
+
+## 3. Les décisions qui t'attendent
+
+### Radio
+
+**Ramener les jingles de minuit de 5 à 2 minutes ?** Le 1er décembre, nous avions élargi ce créneau
+pour combler un silence. Ce silence n'existait pas : le journal ignore les jingles, et le rapport
+prenait cette absence pour un vide. Résultat de l'élargissement : le premier message commence en
+médiane à **00:06:09** au lieu de **00:03:30**.
+Je conseille de revenir à 2 minutes. Il faut changer la playlist `000_TRANSITION` et `BLOC_A` dans
+AzuraCast, et `EXPECTED_SLOTS` dans le code, **en même temps**.
+
+### Contenus
+
+| Question | Ce que j'ai constaté |
+|---|---|
+| « Direction Spirituelle I » (1095) et « II » (718) | C'est le même livre, deux fois. L'un des deux tomes n'est donc pas en ligne. |
+| Vidéo 64, « Les bienfaits de la présence de DIEU, 4ème partie » | Non répertoriée sur YouTube, mais publiée sur le site. Est-ce voulu ? |
+| Vidéo 87 | « La parole de puissance » sur le site, « La puissance de la parole » sur YouTube. |
+| Vidéo 6 | « Message 3 » sur le site, « Part1 » sur YouTube. |
+| Noms des orateurs | Les descriptions reprises de YouTube les affichent sur les pages de détail. |
+| Livre 1603, « Samuel, jeune héros de la foi » | Aucune ponctuation : le texte vient d'une numérisation automatique. |
+| Livre 1783, « Antichrist et Systèmes Antichrists » | Texte de qualité médiocre. |
+
+Je n'ai rien changé à ces contenus.
+
+### Domaine
+
+`levangileduroyaume.com` affiche toujours l'ancien site WordPress (vérifié le 22/12). La bascule se
+fait chez ton hébergeur et dans les réglages GitHub, je n'y ai pas accès. La liste des étapes est à
+la fin du §18 de `CLAUDE.md`. ⚠️ Ne pas toucher au sous-domaine de la radio.
+
+---
+
+## 4. PR par PR
+
+### PR 29 — Les gros défauts de l'audit
+
+**Ce qui change**
+
+- **Pages de détail** (227) : texte lisible, menu qui s'ouvre, pied de page partout. Elles
+  contiennent maintenant un extrait du livre ou la description de la vidéo. Texte médian par page :
+  30 mots avant, 79 après.
+- **Clavier** : les sous-menus s'ouvrent, Échap les ferme, l'élément actif est entouré.
+- **Sécurité** : la politique du site est écrite en tête de chaque page. Avant, elle arrivait trop tard.
+- **Mises à jour** : un correctif arrive tout de suite chez les visiteurs. Avant, les scripts
+  pouvaient rester périmés dans leur navigateur.
+- **Polices** : servies par ton site. Google n'est plus contacté à chaque visite.
+
+**À regarder** : une page de livre, une page de vidéo, un audio ; puis le menu avec la touche Tab.
+
+**Risque** : c'est la plus grosse PR (310 fichiers), mais 227 sont des pages générées.
+
+### PR 33 — Le lecteur de livres
+
+**Ce qui change** : on peut passer de « Pages » à « Défilement » sans perdre le livre. La progression
+s'affiche ; avant, elle restait à 0 %. Un livre introuvable donne une erreur tout de suite, au lieu
+de 15 à 30 secondes d'attente, et ta page n'est plus oubliée.
+
+**Vérifié** : les 73 livres et articles ouverts un par un, 0 échec.
+
+**À regarder** : ouvrir un livre, changer de mode, le fermer, le rouvrir.
+
+### PR 34 — Les points mineurs
+
+**Ce qui change** : l'accueil charge 195 Ko d'images au lieu de 481. Le lien « Aller au contenu »
+fonctionne sur la page radio. Des fichiers que rien n'utilisait sont supprimés, dont l'ancienne
+grille horaire de la radio.
+
+### PR 35 et 36 — Le rangement du CSS
+
+**Ce qui change** : rien de voulu à l'écran, sauf trois détails. Des titres noirs deviennent bleu
+nuit (qui sommes-nous, partenaires, confidentialité), la graisse la plus forte des titres baisse d'un
+cran, et un halo disparaît au survol de deux boutons.
+
+`style.css` passe de 1 250 à 318 lignes. Le reste est rangé selon la page qui s'en sert.
+
+**Vérifié** : 27 millions de valeurs de style comparées avant et après, sur 18 pages et 3 largeurs.
+La mesure a trouvé une vraie erreur de ma part, corrigée depuis : quatre cartes de l'accueil avaient
+perdu leur animation.
+
+### PR 37 — Les contrôles automatiques
+
+**Ce qui change** : GitHub refuse maintenant une page sans titre, sans balises de partage, avec un
+menu qui ne s'ouvre pas, ou absente du plan du site. Même chose pour une couleur qui n'existe pas.
+J'ai provoqué 19 défauts différents : les 19 ont été refusés.
+
+Un avertissement restera affiché tant que les deux « Direction Spirituelle » seront identiques.
+
+### PR 38 — Le débordement sur téléphone
+
+**Ce qui change** : la page Confidentialité tient dans l'écran. Quatre autres pages dépassaient un peu
+sur les très petits téléphones.
+
+**Vérifié** : 17 pages à 3 largeurs, 0 débordement.
+
+### PR 39 — Les textes trop pâles
+
+**Ce qui change** : 26 styles de texte sont plus lisibles. Les boutons dorés de la page 404, de « Qui
+sommes-nous » et de « Louange » sont un peu plus foncés : c'est la teinte que l'accueil utilisait déjà.
+
+**Vérifié** : 3 687 textes sur 18 pages, 0 sous le seuil recommandé.
+
+**À regarder** : l'accueil et « Nos partenaires ». Si une teinte ne te plaît pas, dis-le-moi : elle se
+change à un seul endroit, dans `style.css`.
+
+### PR 31 — Radio, le faux trou de minuit
+
+**Ce qui change** : le rapport ne compte plus les jingles de minuit comme un silence. Sur 89 rapports,
+18 journées affichaient ce trou, 0 désormais.
+
+⚠️ C'est prouvé par le journal du serveur, **pas à l'oreille**. Écouter la radio une fois entre 00:00
+et 00:07 UTC lèverait le dernier doute.
+
+### PR 32 — Radio, les tâches en retard
+
+**Ce qui change** : une tâche de secours lancée avec un jour de retard ne déclenche plus de fausse
+alerte, et un rapport manquant est rattrapé le lendemain. La fusion ferme l'alerte 30, qui était fausse.
+
+**Après la fusion**, tu peux récupérer le rapport manquant du 2 décembre :
+
+```bash
+gh workflow run radio-playback-report.yml -f date=2026-12-02
+```
+
+**État de la radio au 22/12** : 28 rotations sur 28 et 28 remises à zéro sur 28 à l'heure ; aucun
+message en double sur 25 jours de rapports.
+
+---
+
+## 5. Après la fusion : dix minutes de vérification
+
+Sur le site en ligne, avec **un iPhone** si possible, car Safari n'a jamais été testé :
+
+- [ ] Accueil : le menu s'ouvre et se ferme, l'image s'affiche
+- [ ] Un livre : ouvrir, tourner une page, changer de mode, fermer, rouvrir
+- [ ] Un message audio : lecture, pause, avancer dans la barre
+- [ ] Une vidéo : elle se lance au clic
+- [ ] Radio : le direct se lance
+- [ ] Confidentialité : la page ne glisse pas sur le côté
+- [ ] Une adresse inventée : la page 404 s'affiche avec son titre
+- [ ] Une page de livre, de vidéo et de podcast, ouvertes directement
+
+**Si quelque chose casse**, ouvre la PR concernée et clique sur « Revert ». GitHub prépare
+l'annulation. Annule toujours en partant de la dernière PR fusionnée.
+
+---
+
+## 6. Ce que je n'ai pas fait, et pourquoi
+
+| Sujet | Raison |
+|---|---|
+| Compresser les fichiers CSS et JavaScript | Quelques Ko à gagner, contre un code illisible en ligne |
+| Faire arriver plus vite les corrections de contenu | Le délai est de 10 minutes, et la solution compliquerait l'ajout de contenu |
+| Un audit d'accessibilité complet | L'outil prévu (axe-core) a été refusé par le mode automatique. J'ai mesuré les contrastes, le clavier et les débordements autrement. Un lecteur d'écran n'a pas été essayé |
+| Mesurer le temps de chargement | Mon navigateur de test est ralenti, le chiffre aurait été faux |
+| La fin de la louange de nuit parfois coupée (23h5x) | Connue, peu gênante : le titre suivant enchaîne |
+
+---
+
+## 7. Ce que la documentation disait de faux
+
+Tu m'as demandé de ne plus laisser croire que tout va bien. Voici ce que j'ai corrigé :
+
+- `CLAUDE.md` : « responsive sur toutes les pages, contrastes AA ». **Faux** sur les deux points.
+- `DEPLOYMENT.md` : « domaine déjà configuré et en HTTPS ». **Faux**, c'est encore WordPress.
+- `ARCHITECTURE.md` : « Safari fonctionnel ». **Non vérifié** depuis les changements de décembre.
+- `CONTENT_GUIDE.md` : ses exemples étaient refusés par le contrôle automatique. Ils passent maintenant.
+- `AGENTS.md` : copie périmée de `CLAUDE.md`, remplacée par un renvoi.
+- L'audit de novembre : au moins trois de ses correctifs auraient aggravé les choses (M4, M5 et m13).
+- **Moi-même** : le « trou de minuit » que je t'ai fait corriger le 1er décembre n'existait pas.
+
+---
+
+## 8. Refaire les vérifications
+
+Les contrôles automatiques :
+
+```bash
+node scripts/validate-data.mjs --quick && node scripts/validate-links.mjs && node scripts/validate-pages.mjs && node scripts/validate-css.mjs
+```
+
+Les tests de la radio :
+
+```bash
+python3 -m pytest Radio/ -q
+```
+
+Les mesures dans le navigateur ont leur mode d'emploi en tête de fichier :
+`scripts/mesure-debordement.js`, `scripts/mesure-contraste-site.js`, `scripts/mesure-rendu-site.js`.
+
+Le détail technique de chaque point est dans `CLAUDE.md`, §18.
