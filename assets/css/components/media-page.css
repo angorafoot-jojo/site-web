@@ -1,0 +1,75 @@
+/* ══════════════════════════════════════════════════════════════════
+   media-page.css — la coquille d'une page de médias
+   ══════════════════════════════════════════════════════════════════
+
+   Les deux bandes que partagent les pages de listing : le bandeau
+   sombre du haut (.media-hero*) et le corps ivoire en dessous
+   (.media-body). Elles sont réunies ici parce qu'elles forment une
+   seule responsabilité — la mise en page d'une page de médias — même
+   si toutes les pages ne portent pas les deux (nouveau n'a pas de
+   corps, nospartenaires pas de .media-hero-inner).
+
+   Chargé par : articles, audios, louange, nospartenaires, nouveau,
+   podcasts, videos — soit 7 pages qui en avaient chacune leur copie.
+
+   ⚠️ ORDRE DE CHARGEMENT : ce fichier doit être lié AVANT le CSS de la
+   page. Les sélecteurs ont la même spécificité, donc c'est l'ordre qui
+   décide : la page ne redéclare que ce qui diffère de cette base.
+
+   Les valeurs ci-dessous sont celles d'audios/podcasts, la forme la
+   plus répandue (4 pages sur 7 à l'identique).
+   ══════════════════════════════════════════════════════════════════ */
+
+.media-hero {
+  background: linear-gradient(160deg, var(--brand-blue-dk) 0%, #162854 55%, var(--brand-blue) 100%);
+  padding: 7rem 0 3rem;
+}
+
+.media-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.media-hero-eyebrow {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: .6rem;
+}
+
+.media-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: .65rem;
+}
+
+.media-hero-sub {
+  font-size: .93rem;
+  color: rgba(255, 255, 255, .55);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.media-body {
+  background: var(--ivory);
+  padding: 2.5rem 0 6rem;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────
+   Le bandeau passe en colonne. articles et nouveau n'avaient pas
+   cette règle avant l'extraction : elle leur est donc ajoutée, et
+   l'écart a été mesuré à 375 px (voir CLAUDE.md). */
+@media (max-width: 480px) {
+  .media-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

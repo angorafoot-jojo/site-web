@@ -1,23 +1,8 @@
-/* nospartenaires.css */
-/* ══ Hero ═══════════════════════════════════════════════ */
-    .media-hero {
+/* nospartenaires.css *//* ══ Hero ═══════════════════════════════════════════════ */
+.media-hero {
       background: linear-gradient(160deg, #0d1b3e 0%, #1a3060 55%, #1e3a6e 100%);
-      padding: 7rem 0 3rem;
-    }
-    .media-hero-eyebrow {
-      font-size: .7rem; font-weight: 800; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem;
-    }
-    .media-hero-title {
-      font-family: var(--font-serif); font-size: clamp(2rem,4vw,3rem);
-      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: .65rem;
-    }
-    .media-hero-sub {
-      font-size: .93rem; color: rgba(255,255,255,.55); max-width: 480px; line-height: 1.6;
-    }
-
-    /* ══ Page body ══════════════════════════════════════════ */
-    .media-body { background: var(--ivory); padding: 3rem 0 6rem; }
+    }.media-hero-sub { max-width: 480px; }/* ══ Page body ══════════════════════════════════════════ */
+.media-body { padding: 3rem 0 6rem; }
 
     /* ══ Partners grid ══════════════════════════════════════ */
     .partners-grid {

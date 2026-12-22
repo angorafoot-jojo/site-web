@@ -1,16 +1,7 @@
-/* louange.css */
-/* ══ Hero ═══════════════════════════════════════════════ */
-    .media-hero {
+/* louange.css *//* ══ Hero ═══════════════════════════════════════════════ */
+.media-hero {
       background: linear-gradient(160deg, #2D1B4E 0%, #5B2D8E 55%, #7B3FB0 100%);
-      padding: 7rem 0 3rem;
     }
-    .media-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .media-hero-eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem; }
-    .media-hero-title { font-family: var(--font-serif); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: .65rem; }
-    .media-hero-sub { font-size: .93rem; color: rgba(255,255,255,.55); max-width: 420px; line-height: 1.6; }
-
-    /* ══ Page body ══════════════════════════════════════════ */
-    .media-body { background: var(--ivory); padding: 2.5rem 0 6rem; }
 
     /* ══ Cantique grid ══════════════════════════════════════ */
     .cantique-grid {
@@ -172,24 +163,10 @@
       text-decoration: none; transition: color .15s;
     }
     .modal-fallback-link:hover,
-    .modal-fallback-link:focus { color: rgba(255,255,255,.75); text-decoration: underline; }
-
-    /* ══ CTA bar ════════════════════════════════════════════ */
-    .yt-cta {
-      margin-top: 3rem;
+    .modal-fallback-link:focus { color: rgba(255,255,255,.75); text-decoration: underline; }/* ══ CTA bar ════════════════════════════════════════════ */
+.yt-cta {
       background: linear-gradient(135deg, #2D1B4E 0%, #5B2D8E 100%);
-      border-radius: var(--radius-lg); padding: 2rem 1.75rem;
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
-    }
-    .yt-cta-left { display: flex; align-items: center; gap: 1rem; }
-    .yt-cta-icon {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(255,255,255,.15);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .yt-cta strong { display: block; font-family: var(--font-serif); font-size: 1.1rem; color: #fff; margin-bottom: .2rem; }
-    .yt-cta span { font-size: .78rem; color: rgba(255,255,255,.5); }
+    }.yt-cta-icon { background: rgba(255,255,255,.15); }.yt-cta span { color: rgba(255,255,255,.5); }
     .btn-primary {
       display: inline-flex; align-items: center; gap: .5rem;
       background: var(--gold); color: #fff;
@@ -205,5 +182,5 @@
     }
     @media (max-width: 600px) {
       .cantique-grid { grid-template-columns: 1fr; }
-      .media-hero-inner { flex-direction: column; align-items: flex-start; }
+     
     }

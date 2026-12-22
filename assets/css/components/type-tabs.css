@@ -1,0 +1,53 @@
+/* ══════════════════════════════════════════════════════════════════
+   type-tabs.css — la barre d'onglets de type de contenu
+   ══════════════════════════════════════════════════════════════════
+
+   Les onglets « Radio / Messages audio / Séries podcast / Vidéos »
+   qui relient les pages de médias entre elles.
+
+   Chargé par : articles, audios, podcasts, radio, videos — 5 pages,
+   et non 3 comme l'annonçait CLAUDE.md.
+
+   ⚠️ ORDRE DE CHARGEMENT : à lier AVANT le CSS de la page (même
+   spécificité, c'est l'ordre qui tranche).
+
+   Base = audios/podcasts. radio a des onglets sensiblement différents
+   (plus compacts, bordure de 2 px) et les redéclare donc largement ;
+   seules les enveloppes et les états lui sont communs.
+   ══════════════════════════════════════════════════════════════════ */
+
+.type-tabs {
+  background: var(--brand-blue-dk);
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.type-tabs-inner {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.type-tabs-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.type-tab {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .95rem 1.5rem;
+  font-size: .83rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .6);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+
+.type-tab:hover        { color: rgba(255, 255, 255, .85); }
+.type-tab.active       { color: #fff; border-bottom-color: var(--gold-light); }
+.type-tab svg          { opacity: .7; }
+.type-tab.active svg   { opacity: 1; }

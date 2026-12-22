@@ -1,69 +1,23 @@
 /* audios.css — spécifique à la page audios.html
-   Les styles du lecteur (lignes .audio-row + barre .player-bar)
-   sont dans assets/css/media-player.css (composant partagé). */
-/* ══════════════════════════════════════════════════════
-       PAGE MÉDIAS — styles communs (copié de videos.html)
-    ══════════════════════════════════════════════════════ */
-    .media-hero {
-      background: linear-gradient(160deg, var(--brand-blue-dk) 0%, #162854 55%, var(--brand-blue) 100%);
-      padding: 7rem 0 3rem;
-    }
-    .media-hero-inner {
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    }
-    .media-hero-eyebrow {
-      font-size: .7rem; font-weight: 800; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem;
-    }
-    .media-hero-title {
-      font-family: var(--font-serif); font-size: clamp(2rem,4vw,3rem);
-      font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: .65rem;
-    }
-    .media-hero-sub { font-size: .93rem; color: rgba(255,255,255,.55); max-width: 420px; line-height: 1.6; }
-    .type-tabs { background: var(--brand-blue-dk); border-top: 1px solid rgba(255,255,255,.1); }
-    .type-tabs-inner { display: flex; gap: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .type-tabs-inner::-webkit-scrollbar { display: none; }
-    .type-tab {
-      display: flex; align-items: center; gap: .5rem;
-      padding: .95rem 1.5rem; font-size: .83rem; font-weight: 700;
-      color: rgba(255,255,255,.6); text-decoration: none;
-      border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap;
-    }
-    .type-tab:hover { color: rgba(255,255,255,.85); }
-    .type-tab.active { color: #fff; border-bottom-color: var(--gold-light); }
-    .type-tab svg { opacity: .7; }
-    .type-tab.active svg { opacity: 1; }
 
-    /* ── Page body ──────────────────────────────────────── */
-    .media-body { background: var(--ivory); padding: 2.5rem 0 6rem; }
+   La coquille de page (bandeau + corps), les onglets de type et le
+   bandeau d'abonnement sont désormais dans assets/css/components/
+   (media-page.css, type-tabs.css, yt-cta.css), liés AVANT ce fichier.
+   Ce fichier n'avait, à la virgule près, aucun style propre : il était
+   identique à podcasts.css.
 
-    /* ── YouTube CTA ─────────────────────────────────── */
-    .yt-cta {
-      margin-top: 3rem;
-      background: linear-gradient(135deg, #0d0d0d 0%, #1c1c1c 100%);
-      border-radius: var(--radius-lg); padding: 2rem 1.75rem;
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
-    }
-    .yt-cta-left { display: flex; align-items: center; gap: 1rem; }
-    .yt-cta-icon {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--brand-blue);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .yt-cta strong { display: block; font-family: var(--font-serif); font-size: 1.1rem; color: #fff; margin-bottom: .2rem; }
-    .yt-cta span { font-size: .78rem; color: rgba(255,255,255,.45); }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--brand-blue); color: #fff;
-      padding: .75rem 1.5rem; border-radius: 99px;
-      font-size: .86rem; font-weight: 700; text-decoration: none;
-      transition: background .2s, transform .15s; white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--brand-blue-dk); transform: scale(1.04); }
+   Les styles du lecteur (.audio-row, .player-bar) sont dans
+   assets/css/media-player.css. */
 
-    /* ── Responsive ──────────────────────────────────── */
-    @media (max-width: 480px) {
-      .media-hero-inner { flex-direction: column; align-items: flex-start; }
-    }
+/* ⚠️ Même nom que le .btn-primary de style.css, mais tout autre bouton :
+   une pilule bleue, là où style.css en définit une dorée. Conflit de nom
+   connu, consigné comme dette — ne pas « factoriser » les deux sans
+   vérifier chaque page, videos.html comprise, qui utilise la dorée. */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--brand-blue); color: #fff;
+  padding: .75rem 1.5rem; border-radius: 99px;
+  font-size: .86rem; font-weight: 700; text-decoration: none;
+  transition: background .2s, transform .15s; white-space: nowrap;
+}
+.btn-primary:hover { background: var(--brand-blue-dk); transform: scale(1.04); }

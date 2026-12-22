@@ -1,28 +1,15 @@
 /* radio.css */
 /* ─── Radio page overrides ────────────────────────────────────── */
-    body { background: var(--charcoal); color: #fff; }
-
-    /* ── Type tabs (Radio / Messages audio / Séries podcast) ── */
-    .type-tabs { background: var(--brand-blue-dk); border-top: 1px solid rgba(255,255,255,.1); }
-    .type-tabs-inner {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .type-tabs-inner::-webkit-scrollbar { display: none; }
-    .type-tab {
-      display: inline-flex; align-items: center; gap: .45rem;
-      padding: .85rem 1.4rem; font-size: .85rem; font-weight: 600;
-      color: rgba(255,255,255,.6); border-bottom: 2px solid transparent;
-      text-decoration: none; white-space: nowrap; transition: color .2s;
+    body { background: var(--charcoal); color: #fff; }.type-tab {
+      display: inline-flex;
+      gap: .45rem;
+      padding: .85rem 1.4rem;
+      font-size: .85rem;
+      font-weight: 600;
+      border-bottom-width: 2px;
+      transition: color .2s;
       flex-shrink: 0;
     }
-    .type-tab:hover { color: rgba(255,255,255,.85); }
-    .type-tab.active { color: #fff; border-bottom-color: var(--gold-light, #E4A84A); }
-    .type-tab svg { opacity: .7; }
-    .type-tab.active svg { opacity: 1; }
 
     .radio-page {
       min-height: 100dvh;

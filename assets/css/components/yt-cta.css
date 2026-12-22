@@ -1,0 +1,61 @@
+/* ══════════════════════════════════════════════════════════════════
+   yt-cta.css — le bandeau d'appel à l'abonnement
+   ══════════════════════════════════════════════════════════════════
+
+   Le bloc sombre « Abonnez-vous » en bas des pages de médias.
+
+   Chargé par : audios, louange, podcasts, videos — 4 pages.
+
+   ⚠️ ORDRE DE CHARGEMENT : à lier AVANT le CSS de la page.
+
+   ⚠️ `.btn-primary` n'est VOLONTAIREMENT pas ici. Le nom désigne deux
+   boutons différents dans ce projet : une pilule dorée définie dans
+   style.css, et une pilule bleue redéfinie dans audios.css et
+   podcasts.css (dorée dans louange.css). videos.css, lui, n'en
+   redéfinit aucun et reçoit donc la version de style.css. Mettre la
+   pilule bleue ici changerait le bouton de videos. Conflit de nom
+   consigné comme dette dans CLAUDE.md, pas traité en même temps que
+   cette extraction.
+   ══════════════════════════════════════════════════════════════════ */
+
+.yt-cta {
+  margin-top: 3rem;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1c1c1c 100%);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.yt-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.yt-cta-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.yt-cta strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: .2rem;
+}
+
+.yt-cta span {
+  font-size: .78rem;
+  color: rgba(255, 255, 255, .45);
+}
