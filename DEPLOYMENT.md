@@ -102,6 +102,8 @@ l'ancienne version. Sans changement d'URL, une partie des visiteurs verrait l'an
 ### Contenu
 - [ ] JSON valides : `node scripts/validate-data.mjs --quick`
 - [ ] Liens internes : `node scripts/validate-links.mjs`
+- [ ] Contenu des pages : `node scripts/validate-pages.mjs`
+- [ ] CSS : `node scripts/validate-css.mjs`
 - [ ] Fichiers EPUB présents dans `assets/books/` et `assets/articles/`
 - [ ] Liens audio Backblaze testés en navigation privée
 

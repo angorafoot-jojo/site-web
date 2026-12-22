@@ -77,6 +77,18 @@ jobs:
       - name: Versions des assets (cache-busting)
         run: node scripts/sync-assets.mjs --check
 
+      # ── Étape 5 : Chaque page a-t-elle tout ce qu'il lui faut ? ──
+      # Un <h1>, une cible pour « Aller au contenu », les balises de
+      # partage, main.js pour ouvrir le menu, sa ligne dans le sitemap…
+      - name: Contenu obligatoire des pages
+        run: node scripts/validate-pages.mjs
+
+      # ── Étape 6 : Le CSS lit-il des variables qui existent ? ──
+      # var(--navy) n'a jamais été définie : des titres sont restés noirs
+      # au lieu de bleus, sans que rien ne le signale.
+      - name: Variables, animations et images du CSS
+        run: node scripts/validate-css.mjs
+
   # ────────────────────────────────────────────────────────────
   # JOB 2 : Tests de l'automatisation radio (Python)
   #

@@ -86,6 +86,8 @@ Sans ça, la CI refuse la modification, car le cache servirait l'ancien fichier 
 | `node scripts/validate-data.mjs --quick` | Valide les JSON + fichiers locaux (rapide) |
 | `node scripts/validate-data.mjs` | Validation complète avec requêtes réseau |
 | `node scripts/validate-links.mjs` | Vérifie tous les liens internes HTML |
+| `node scripts/validate-pages.mjs` | Vérifie ce que chaque page doit contenir (titre, partage, menu, accessibilité) |
+| `node scripts/validate-css.mjs` | Repère les variables CSS inexistantes et les classes inutilisées |
 | `node scripts/generate-pages.mjs` | Génère les pages individuelles (livres, audios, etc.) |
 | `node scripts/generate-rss.mjs` | Génère le flux RSS podcasts |
 
