@@ -21,7 +21,8 @@ from playback_report import (norm_title, build_plan_section, build_health_sectio
                              _cut_by_midnight_reset,
                              rotation_without_onair_effect, punctuality_notes,
                              RESET_SCHEDULED, ROTATION_SCHEDULED,
-                             PUNCTUALITY_TOLERANCE_MINUTES)
+                             PUNCTUALITY_TOLERANCE_MINUTES,
+                             transition_intervals, transitions_from_logs)
 
 JOUR = date(2026, 6, 25)
 
@@ -888,3 +889,73 @@ def test_monitor_ne_rougit_plus_pour_la_rotation_du_soir():
     assert "serveur : 0 incident(s)" in avec_plan
     assert "rotation du soir, qui prépare le lendemain (23h26-23h38)" in avec_plan
     assert "23:32 🌐 échec réseau" in avec_plan
+
+
+# ── Jingles de transition : joués mais absents de l'historique ───────────────
+# Extrait réel de liquidsoap_events_2026-12-20.log, ramené au jour des tests.
+_MEDIA = "/var/azuracast/stations/evangile_du_royaume/media"
+JOURNAL_MINUIT = f"""\
+2026/06/25 00:01:30 [threads:1] PANIC: Liquidsoap has crashed, exiting.,
+2026/06/25 00:01:36 [safe_fallback:3] Switch to error_jingle.
+2026/06/25 00:01:37 [next_song:3] Prepared "{_MEDIA}/Jingle/jingle_avant_message_04.mp3" (RID 9).
+2026/06/25 00:01:46 [decoder:2] Decoding "{_MEDIA}/Jingle/jingle_avant_message_04.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/06/25 00:01:47 [next_song:3] Prepared "{_MEDIA}/jingles_de_transition_1.mp3" (RID 16).
+2026/06/25 00:03:22 [decoder:2] Decoding "{_MEDIA}/jingles_de_transition_1.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/06/25 00:03:22 [next_song:3] Prepared "{_MEDIA}/jingles_de_transition_2.mp3" (RID 17).
+2026/06/25 00:04:51 [decoder:2] Decoding "{_MEDIA}/jingles_de_transition_2.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/06/25 00:04:51 [next_song:3] Prepared "{_MEDIA}/jingles_de_transition_1.mp3" (RID 18).
+2026/06/25 00:06:27 [decoder:2] Decoding "{_MEDIA}/jingles_de_transition_1.mp3" ended: Ffmpeg_decoder.End_of_file.
+"""
+
+
+def _nuit_du_20_decembre():
+    # Ce que /history renvoyait : un jingle de 10 s, puis plus rien 4 min 41.
+    return [entry("jingle avant message 04", 0, 1, 42, duration=10),
+            entry("pqe j8", 0, 6, 33, duration=1504),
+            entry("suite", 0, 31, 37, duration=60),
+            entry("fin", 0, 32, 37, duration=60)]
+
+
+def test_trou_de_minuit_rempli_par_les_jingles_de_transition():
+    transitions = transition_intervals(JOURNAL_MINUIT)
+    assert len(transitions) == 3
+    assert playback_incidents(_nuit_du_20_decembre(), JOUR,
+                              transitions=transitions) == []
+    out, problems = build_report(_nuit_du_20_decembre(), JOUR, transitions)
+    assert problems == 0
+    assert "🎵 PUIS JINGLES DE TRANSITION" in out and "TROU APRÈS" not in out
+
+
+def test_sans_journal_serveur_le_trou_reste_un_trou():
+    # Pas de preuve, pas d'excuse : on ne blanchit rien par défaut.
+    assert len(playback_incidents(_nuit_du_20_decembre(), JOUR)) == 1
+    _, problems = build_report(_nuit_du_20_decembre(), JOUR)
+    assert problems == 1
+
+
+def test_un_jingle_qui_ne_remplit_pas_tout_ne_blanchit_pas_le_trou():
+    # Un seul jingle (00:01:47-00:03:22) sur un vide de 4 min 41 : 3 min de
+    # silence restent, et doivent rester signalées.
+    un_seul = "\n".join(JOURNAL_MINUIT.splitlines()[:6])
+    transitions = transition_intervals(un_seul)
+    assert len(transitions) == 1
+    assert len(playback_incidents(_nuit_du_20_decembre(), JOUR,
+                                  transitions=transitions)) == 1
+
+
+def test_jingle_prepare_mais_jamais_termine_ne_prouve_rien():
+    texte = f'2026/06/25 00:01:47 [next_song:3] Prepared "{_MEDIA}/jingles_de_transition_1.mp3" (RID 16).'
+    assert transition_intervals(texte) == []
+
+
+def test_transition_interrompue_par_le_redemarrage():
+    # 23:59:59 dernier titre, 00:00:24 transition, 00:01:30 redémarrage.
+    texte = (f'2026/06/26 00:00:24 [next_song:3] Prepared "{_MEDIA}/jingles_de_transition_2.mp3" (RID 1125).\n'
+             "2026/06/26 00:01:30 [threads:1] PANIC: Liquidsoap has crashed, exiting.,")
+    (debut, fin), = transitions_from_logs({"server": "", "server_next": texte})
+    assert (fin - debut).total_seconds() == 66
+
+
+def test_un_autre_titre_non_journalise_ne_passe_pas_pour_une_transition():
+    texte = JOURNAL_MINUIT.replace("jingles_de_transition_", "psaumes_02")
+    assert transition_intervals(texte) == []

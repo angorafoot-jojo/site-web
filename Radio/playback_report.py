@@ -79,12 +79,9 @@ ROTATION_WINDOW = (time(23, 30), time(23, 40))
 # du redémarrage (CurlException / API djoff), bascule brièvement sur le
 # jingle d'erreur (moins d'une seconde) et tombe parfois en PANIC avant de se
 # relever seul en ~15 s.
-# ⚠️ Ces commentaires ont longtemps dit que les 2 min de 000_TRANSITION
-# couvraient la coupure. C'était faux : le restart n'est confirmé que vers
-# 00:02:04-00:02:11, soit APRÈS la fin d'un créneau qui s'arrêtait à 00:02.
-# Le créneau est passé à 00h00-00h05 le 01/12/2026 ; la couverture est donc
-# PLAUSIBLE, pas démontrée, tant que 14 jours ne l'ont pas confirmée.
-# Voir PROCEDURE_TROU_DE_MINUIT.md.
+# Le « trou de 2 min » signalé ici jusqu'au 22/12/2026 n'était PAS un silence :
+# les jingles de 000_TRANSITION jouaient, mais l'historique d'AzuraCast ne les
+# journalise pas. Voir transition_intervals() et PROCEDURE_TROU_DE_MINUIT.md §0.
 MIDNIGHT_RESET_WINDOW = (time(0, 0), time(0, 3))
 
 # ── Ponctualité : la mesure qui manquait ────────────────────────────────────
@@ -130,6 +127,18 @@ ROTATION_BURST_AFTER_MINUTES = 2
 RESET_BURST_BEFORE_MINUTES = 3
 RESET_BURST_AFTER_MINUTES = 2
 
+# ── Jingles de transition : joués, mais absents de l'historique ─────────────
+# 000_TRANSITION (00h00-00h05) est en « Mode Jingle » : l'endpoint /history ne
+# la renvoie presque jamais. Le titre qui la précède paraît donc suivi d'un
+# « trou » de 1 à 5 min. Le journal de Liquidsoap, lui, montre ces jingles
+# décodés l'un après l'autre, sans interruption. Confronté le 22/12/2026 aux
+# 89 rapports disponibles : 48 des 52 « trous » de minuit étaient ce cas.
+#
+# Un trou n'est requalifié que si le serveur PROUVE que ces jingles l'ont
+# rempli, à ce reliquat près : tolérance de mesure (10 s) + redémarrage de
+# l'AutoDJ (4 à 12 s mesurées). Sans journal serveur, il reste un trou.
+TRANSITION_UNCOVERED_MAX_SECONDS = 20
+
 BASE_URL = "https://parole-prophetique-fm.levangileduroyaume.com"
 STATION_ID = 1
 
@@ -161,7 +170,60 @@ def fetch_history(api_key: str, day: date) -> list[dict]:
         return json.load(response)
 
 
-def iter_day_playback(history: list[dict], day: date):
+_TRANSITION_FILE = re.compile(r'"([^"]*/jingles_de_transition_\d+\.mp3)"')
+
+
+def transition_intervals(server_text: str) -> list[tuple[datetime, datetime]]:
+    """Intervalles où Liquidsoap a joué un jingle de 000_TRANSITION.
+
+    Chaque intervalle va de « Prepared "…transition_N.mp3" » à la fin de
+    décodage du même fichier. Si l'AutoDJ redémarre entre-temps, le jingle
+    s'arrête au redémarrage. Sans fin connue, l'intervalle est ignoré : il ne
+    prouverait rien."""
+    intervals = []
+    pending: dict[str, datetime] = {}
+    for line in server_text.splitlines():
+        m = _SERVER_LINE.match(line)
+        if not m:
+            continue
+        try:
+            dt = datetime.strptime(m.group(1), "%Y/%m/%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        text = m.group(2)
+        if "Switch to error_jingle" in text or "PANIC" in text:
+            intervals += [(start, dt) for start in pending.values()]
+            pending.clear()
+            continue
+        found = _TRANSITION_FILE.search(text)
+        if not found:
+            continue
+        if "Prepared" in text:
+            pending.setdefault(found.group(1), dt)
+        elif "ended" in text and found.group(1) in pending:
+            intervals.append((pending.pop(found.group(1)), dt))
+    return sorted(intervals)
+
+
+def filled_by_transition(started: datetime, expected: float, actual: float,
+                         transitions: list[tuple[datetime, datetime]]) -> bool:
+    """Vrai si le vide laissé après un titre a été rempli par 000_TRANSITION."""
+    cursor = started + timedelta(seconds=expected)
+    end = started + timedelta(seconds=actual)
+    silence = 0.0
+    played = False
+    for start, stop in transitions:
+        if stop <= cursor or start >= end:
+            continue
+        silence += max(0.0, (start - cursor).total_seconds())
+        cursor = max(cursor, min(stop, end))
+        played = True
+    silence += max(0.0, (end - cursor).total_seconds())
+    return played and silence <= TRANSITION_UNCOVERED_MAX_SECONDS
+
+
+def iter_day_playback(history: list[dict], day: date,
+                      transitions: list[tuple[datetime, datetime]] = ()):
     """Pour chaque titre joué le jour `day`, sa durée réelle (écart avec le
     lancement du titre suivant) comparée à la durée du fichier.
 
@@ -183,14 +245,18 @@ def iter_day_playback(history: list[dict], day: date):
         }
         if i + 1 < len(entries):
             actual = entries[i + 1]["played_at"] - entry["played_at"]
-            yield {**base, "actual": actual, "gap": actual - base["expected"],
-                   "is_last": False}
+            gap = actual - base["expected"]
+            yield {**base, "actual": actual, "gap": gap, "is_last": False,
+                   "transition": gap > TOLERANCE_SECONDS and filled_by_transition(
+                       started, base["expected"], actual, transitions)}
         else:
-            yield {**base, "actual": None, "gap": None, "is_last": True}
+            yield {**base, "actual": None, "gap": None, "is_last": True,
+                   "transition": False}
 
 
-def build_report(history: list[dict], day: date) -> tuple[str, int]:
-    plays = list(iter_day_playback(history, day))
+def build_report(history: list[dict], day: date,
+                 transitions: list[tuple[datetime, datetime]] = ()) -> tuple[str, int]:
+    plays = list(iter_day_playback(history, day, transitions))
     lines = [
         f"Rapport de diffusion — {day.isoformat()} (heures UTC)",
         f"{len(plays)} titres joués | tolérance ±{TOLERANCE_SECONDS}s",
@@ -213,6 +279,8 @@ def build_report(history: list[dict], day: date) -> tuple[str, int]:
                 status, shown_gap = "❌ COUPÉ", f"{gap:+d}s"
                 problems += 1
                 severities.append(-gap)
+            elif p["transition"]:
+                status, shown_gap = "🎵 PUIS JINGLES DE TRANSITION", f"{gap:+d}s"
             elif gap > TOLERANCE_SECONDS:
                 status, shown_gap = "⚠️ TROU APRÈS", f"{gap:+d}s"
                 problems += 1
@@ -819,13 +887,14 @@ def group_incidents(events: list[ServerEvent],
 
 
 def playback_incidents(history: list[dict], day: date,
-                       reset_at: time | None = None) -> list[dict]:
+                       reset_at: time | None = None,
+                       transitions: list[tuple[datetime, datetime]] = ()) -> list[dict]:
     """Anomalies horodatées du RÉEL : titres coupés et trous d'antenne.
     Réutilise `iter_day_playback` (même détection que le tableau titre par
     titre)."""
     out = []
-    for p in iter_day_playback(history, day):
-        if p["is_last"] or not p["expected"]:
+    for p in iter_day_playback(history, day, transitions):
+        if p["is_last"] or not p["expected"] or p["transition"]:
             continue
         gap = p["gap"]
         if gap < -TOLERANCE_SECONDS:
@@ -1082,9 +1151,19 @@ def load_sibling_logs(day: date, output_dir: str | Path) -> dict[str, str]:
 
     return {
         "server": read(f"liquidsoap_events_{day.isoformat()}.log"),
+        # Le dernier titre du jour déborde sur le lendemain, où les jingles de
+        # transition prennent la suite dès 00h00.
+        "server_next": read(
+            f"liquidsoap_events_{(day + timedelta(days=1)).isoformat()}.log"),
         "midnight": read(f"midnight_watch_{day.isoformat()}.log"),
         "boundary": read(f"boundary_watch_{day.isoformat()}.log"),
     }
+
+
+def transitions_from_logs(logs: dict[str, str]) -> list[tuple[datetime, datetime]]:
+    """Jingles de transition du jour et du début du lendemain."""
+    return transition_intervals(
+        logs.get("server", "") + "\n" + logs.get("server_next", ""))
 
 
 def build_monitor_section(history: list[dict], day: date, plan: dict | None,
@@ -1114,7 +1193,8 @@ def build_monitor_section(history: list[dict], day: date, plan: dict | None,
     groups = group_incidents(parse_server_events(logs.get("server", ""), day,
                                                  reset_at, rotation_at,
                                                  evening_rotation_at))
-    anomalies = playback_incidents(history, day, reset_at)
+    anomalies = playback_incidents(history, day, reset_at,
+                                   transitions_from_logs(logs))
     plays = _message_plays(history, day, plan)
     doubles = [p["dt"] for p in plays if p["double"]]
 
@@ -1326,7 +1406,7 @@ def main() -> int:
     logs = load_sibling_logs(day, args.output_dir)
     # Le moniteur (synthèse + corrélation des 3 rapports) ouvre le fichier ;
     # viennent ensuite le détail titre par titre, les contrôles et le plan.
-    body, problems = build_report(history, day)
+    body, problems = build_report(history, day, transitions_from_logs(logs))
     report = build_monitor_section(history, day, plan, logs, next_plan)
     report += body
     report += build_health_section(history, day, plan)
