@@ -203,5 +203,7 @@
     @media (max-width: 560px) {
       .pillars-grid  { grid-template-columns: 1fr; }
       .bible-quote   { padding: 2rem 1.25rem; }
-      .about-cta     { flex-direction: column; align-items: flex-start; }
+      .about-cta     { flex-direction: column; align-items: stretch; padding: 2rem 1.25rem; }
+      /* L'adresse e-mail est longue : elle doit pouvoir passer à la ligne. */
+      .btn-gold      { white-space: normal; justify-content: center; padding-inline: 1rem; }
     }
