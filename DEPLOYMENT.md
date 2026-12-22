@@ -81,25 +81,19 @@ Suivre la progression dans **GitHub → onglet Actions**.
 
 ## 4. ⚠️ Cache-busting après modification CSS / JS
 
-Les feuilles de style et scripts sont liés avec un numéro de version dans les pages HTML, p. ex. :
+Chaque CSS et JS est lié avec une version, par exemple `style.css?v=3f9a1c07`. Cette version est
+**l'empreinte du contenu du fichier** : il n'y a aucun numéro à incrémenter à la main.
 
-```html
-<link rel="stylesheet" href="assets/css/style.css?v=contrast-aa-2">
-<link rel="stylesheet" href="assets/css/pages/audios.css?v=contrast-aa-2">
-```
-
-**Règle obligatoire : à chaque modification d'un fichier `.css` ou `.js`, incrémenter ce numéro de version** (`contrast-aa-2` → `contrast-aa-3`, etc.) sur **toutes les pages** qui référencent le fichier modifié.
-
-Pourquoi : GitHub Pages sert les assets avec un cache (~10 min) et le navigateur du visiteur garde l'ancienne version. Sans changement d'URL (`?v=`), une partie des visiteurs voit l'ancien CSS/JS après le déploiement.
-
-Astuce pour tout aligner d'un coup (depuis la racine du repo) :
+**Après toute modification d'un `.css` ou d'un `.js`, lancer :**
 
 ```bash
-# Remplace l'ancienne version par la nouvelle dans toutes les pages HTML
-grep -rl '?v=contrast-aa-2' *.html | xargs sed -i '' 's/?v=contrast-aa-2/?v=contrast-aa-3/g'
+node scripts/sync-assets.mjs && node scripts/generate-pages.mjs
 ```
 
-> Le `<base href="/">` des sous-pages (livres/, audios/…) n'est PAS concerné — seuls les `?v=` des `<link>`/`<script>` le sont.
+La CI refuse une page dont la version ne correspond plus au fichier.
+
+Pourquoi : GitHub Pages sert les assets avec un cache (~10 min) et le navigateur du visiteur garde
+l'ancienne version. Sans changement d'URL, une partie des visiteurs verrait l'ancien fichier.
 
 ---
 
@@ -123,7 +117,7 @@ grep -rl '?v=contrast-aa-2' *.html | xargs sed -i '' 's/?v=contrast-aa-2/?v=cont
 
 ### Production
 - [ ] HTTPS actif (domaine custom déjà configuré)
-- [ ] Numéros de version `?v=` incrémentés si CSS/JS modifié (voir section 4)
+- [ ] `sync-assets` et `generate-pages` relancés si CSS/JS modifié (voir section 4)
 - [ ] Radio joue correctement
 - [ ] Un EPUB s'ouvre dans le lecteur
 

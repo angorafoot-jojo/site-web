@@ -302,7 +302,9 @@ Le §9 ne le présente que comme « recommandé », mais le §19 le présente co
 
 ## 🟡 Moyen
 
-### M1 — 226 pages de détail au contenu squelettique
+### M1 — 226 pages de détail au contenu squelettique — ✅ CORRIGÉ le 22/12/2026
+
+> Le défaut était plus grave que décrit ici : la mise en page elle-même était cassée (titre à 1,08:1, menu mobile inerte). Détail dans `CLAUDE.md` §18.
 
 Chaque page générée contient : un fil d'Ariane, un `<h1>`, un tag, deux boutons, un lien retour.
 Aucun texte, résumé, date ni auteur. La `description` est un gabarit :
@@ -358,7 +360,9 @@ francophone/européen transmet l'IP de chaque visiteur à Google. C'est déclar�
 
 - **Correctif :** auto-héberger les woff2 dans `assets/fonts/` avec `@font-face` + `font-display:swap`. À défaut : `<link rel="preconnect">` + `<link rel="stylesheet">` dans `<head>`
 
-### M4 — 57 EPUB sur 73 réclament un `clean.css` absent du manifeste
+### M4 — 57 EPUB sur 73 réclament un `clean.css` absent du manifeste — ✅ CORRIGÉ le 21/12/2026
+
+> ⚠️ **Ne pas appliquer le correctif proposé ci-dessous** : déclarer `clean.css` au manifeste le fait servir en `blob:`, que la CSP refuse, soit 2 erreurs par chapitre. Détail dans `CLAUDE.md` §18.
 
 À chaque ouverture de livre : `GET /clean.css → 404`.
 
@@ -381,7 +385,9 @@ for f in assets/books/*.epub assets/articles/*.epub; do unzip -l "$f" | grep -q 
 
 - **Correctif :** ajouter `<item id="clean_css" href="clean.css" media-type="text/css"/>` au manifeste des 57 EPUB (script de reconditionnement), ou retirer les `<link>` orphelins
 
-### M5 — 49 attributs `style=` en dur
+### M5 — 49 attributs `style=` en dur — ✅ CORRIGÉ le 21/12/2026
+
+> ⚠️ `'unsafe-inline'` **doit rester** dans `style-src` : le retirer casse le lecteur EPUB. Détail dans `CLAUDE.md` §18.
 
 ```
 25  dans les 11 pages racine  (index.html : 8, louange.html : 4, livres.html : 3, qui-sommes-nous.html : 3…)
@@ -589,7 +595,7 @@ autre entrée ne pointe un fichier absent.
 | m9 | Piège de focus dupliqué : `utils.js:49` (`trapFocus`) et `epub-reader.js:348-357` réimplémentent la même logique — §12 | lecture |
 | m10 | `media-player.js:200` insère `dl.href` dans `innerHTML` sans `esc()` (risque faible : valeur issue d'une propriété DOM déjà normalisée, mais c'est l'exception au §9) | lecture |
 | m11 | `slide1-agneau.png` : **292 Ko en PNG** pour 963×543 — le carrousel pèse ~653 Ko sur l'accueil | `ls -lhS assets/images/carousel/` |
-| m12 | `<base href="/">` dans les 226 pages générées : elles ne fonctionneront qu'à la racine d'un domaine. Tant que le DNS n'est pas basculé, leurs assets sont en 404 sur l'URL `github.io` | lecture + `CNAME` |
+| m12 | ✅ **Corrigé le 22/12/2026** (`<base href="../">`). `<base href="/">` dans les 226 pages générées : elles ne fonctionneront qu'à la racine d'un domaine. Tant que le DNS n'est pas basculé, leurs assets sont en 404 sur l'URL `github.io` | lecture + `CNAME` |
 | m13 | Icônes du sprite inutilisées : `#icon-facebook`, `#icon-whatsapp`, `#icon-pause`, `#icon-skip-next/prev`, `#icon-download`, `#icon-chevron-up/down`, `#icon-close` (9 sur 31) | sortie de `validate-data.mjs` |
 | m14 | `build_articles_epub2.py` et `azuracast_4_blocs_debug.json` traînent à la racine (le second est pourtant gitignoré par motif) | `ls` |
 

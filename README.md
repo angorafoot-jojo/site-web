@@ -70,10 +70,13 @@ Le site est accessible sur **http://localhost:3000**
 
 ### ⚠️ Cache-busting après toute modification CSS/JS
 
-Les feuilles de style sont liées avec un numéro de version, p. ex. `style.css?v=contrast-aa-2`.
-**À chaque fois que tu modifies un fichier `.css` (ou `.js`), incrémente ce numéro** dans les `<link>`/`<script>` des pages HTML concernées.
+Chaque CSS et JS est lié avec l'empreinte de son contenu, p. ex. `style.css?v=3f9a1c07`. Rien à incrémenter à la main : après avoir modifié un `.css` ou un `.js`, lancer
 
-Sans ça, GitHub Pages (cache ~10 min) sert l'ancien fichier aux visiteurs après le déploiement, et le navigateur garde la version en cache. La version est unifiée sur toutes les pages (`?v=contrast-aa-N`) — passer à `contrast-aa-3`, etc.
+```bash
+node scripts/sync-assets.mjs && node scripts/generate-pages.mjs
+```
+
+Sans ça, la CI refuse la modification, car le cache servirait l'ancien fichier aux visiteurs.
 
 ---
 
