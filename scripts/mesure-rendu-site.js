@@ -15,7 +15,8 @@
    `serve` peut tomber (EMFILE) après quelques passages : le relancer.
 
    États mesurés : page au repos, puis menu mobile ouvert (375 px) ou
-   premier sous-menu ouvert au clavier (1280 px).
+   premier sous-menu ouvert au clavier (1280 px), puis tous les survols et
+   focus activés à la fois.
    ============================================================ */
 window.site = (function () {
   var PAGES = ['index', '404', 'articles', 'audios', 'confidentialite', 'livres', 'louange',
@@ -56,6 +57,21 @@ window.site = (function () {
     return suite;
   }
 
+  /* Active d'un coup tous les :hover, :focus et :active, en les remplaçant par
+     un sélecteur toujours vrai de MÊME spécificité : l'ordre de la cascade est
+     donc celui qu'un visiteur verrait en survolant. */
+  function toutSurvoler(d) {
+    (function parcourir(regles) {
+      Array.prototype.forEach.call(regles, function (r) {
+        if (r.selectorText && /:(hover|focus|active)/.test(r.selectorText)) {
+          r.selectorText = r.selectorText.replace(/:(hover|focus-visible|focus-within|focus|active)(?![\w-])/g, ':not(.jamais)');
+        } else if (r.cssRules) parcourir(r.cssRules);
+      });
+    }).call(null, Array.prototype.reduce.call(d.styleSheets, function (t, f) {
+      return f.href && f.href.indexOf(location.origin) === 0 ? t.concat(Array.from(f.cssRules)) : t;
+    }, []));
+  }
+
   async function mesurer(mode, page, largeur, essai) {
     var f = document.createElement('iframe');
     f.style.cssText = 'position:fixed;left:0;top:0;border:0;height:900px;width:' + largeur + 'px';
@@ -68,6 +84,7 @@ window.site = (function () {
       if ((essai || 0) < 3) return mesurer(mode, page, largeur, (essai || 0) + 1);
       return [{ nom: page, largeur: largeur, erreur: 'page non chargée' }];
     }
+    d.querySelectorAll('[data-animate]').forEach(function (el) { el.classList.add('visible'); });
     await stable(d);
     await new Promise(function (r) {
       var s = d.createElement('script'); s.src = '/scripts/mesure-rendu-page.js'; s.onload = r; d.head.append(s);
@@ -88,6 +105,7 @@ window.site = (function () {
         await attendre(700); await noter('sous-menu');
       });
     }
+    toutSurvoler(d); await attendre(700); await noter('survol');
     f.remove();
     return res;
   }

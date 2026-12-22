@@ -1,0 +1,452 @@
+/* ══════════════════════════════════════════════════════════════════
+   navigation.css — tout ce que nav.js écrit dans chaque page
+   ══════════════════════════════════════════════════════════════════
+
+   En-tête, menus déroulants, menu mobile, pastilles « en direct »,
+   planche d'icônes et pied de page. À lier sur TOUTES les pages, juste
+   après style.css, dont il utilise les variables.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════
+   HEADER / NAVIGATION
+═══════════════════════════════════════════════════════════ */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.site-header.scrolled {
+  background: rgba(15,31,61,.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(0,0,0,.3);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+  gap: 2rem;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-shrink: 0;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .01em;
+}
+.logo-sub {
+  font-size: .68rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.logo-mark {
+  width: 36px;
+  height: 42px;
+  flex-shrink: 0;
+  color: var(--gold-light);
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-item { position: relative; }
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .55rem .9rem;
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.82);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--white);
+  background: rgba(255,255,255,.1);
+}
+.nav-link .chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition);
+}
+.nav-item:hover .chevron,
+.nav-item:focus-within .chevron { transform: rotate(180deg); }
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + .75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: .6rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-8px);
+  /* visibility bascule SANS délai à l'ouverture, et attend la fin du fondu
+     à la fermeture. Avec visibility dans la transition, les liens restent
+     non focusables pendant 0,28 s : une tabulation rapide saute le
+     sous-menu — mesuré, 14 tabulations d'affilée le manquaient. */
+  transition: opacity var(--transition), transform var(--transition), visibility 0s .28s;
+}
+/* :focus-within — sans lui, les sous-menus restent en visibility:hidden,
+   donc hors de l'ordre de tabulation : 5 destinations de l'en-tête étaient
+   inatteignables au clavier. Le déclencheur est DANS le .nav-item, c'est
+   lui qui ouvre le menu en recevant le focus, et les liens deviennent
+   alors tabulables à leur tour. */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s;
+}
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .9rem;
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  /* Surtout PAS `transition: var(--transition)` : la forme courte vaut
+     transition-property: all, donc la visibility HÉRITÉE du menu est
+     transitionnée ici aussi. Le lien restait alors non focusable bien
+     après l'ouverture — mesuré : hidden à 500 ms, visible à 2 500 ms —
+     et la tabulation sautait le sous-menu malgré :focus-within.
+     On ne transitionne que ce que :hover change réellement. */
+  transition: background var(--transition), color var(--transition);
+}
+.dropdown-link strong { display: block; font-size: .9rem; }
+.dropdown-link small  { opacity: .6; }
+.dropdown-link:hover {
+  background: var(--brand-blue-pale);
+  color: var(--brand-blue);
+}
+.dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Nav Right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-shrink: 0;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  /* Sans ces deux lignes, le navigateur applique son bouton par défaut :
+     fond #efefef sous des barres blanches, l'icône disparaît. */
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: .5rem;
+  min-width: 44px;   /* cible tactile */
+  min-height: 44px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--brand-blue-dk);
+  z-index: 999;
+  padding: 6rem 2rem 2rem;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: .5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Les entrées à sous-menu sont de vrais <button> (Entrée et Espace les
+     activent, ce qu'un <div role="button"> ne fait pas). Un bouton n'hérite
+     ni de la police ni de la largeur : on les réaligne sur les <a> voisins. */
+  width: 100%;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  transition: var(--transition);
+}
+.mobile-nav-link:hover { background: rgba(255,255,255,.08); }
+.m-chevron { width: 18px; height: 18px; transition: .3s; }
+.mobile-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.mobile-cta .btn { justify-content: center; }
+.mobile-cta .status-dot { width: 7px; height: 7px; }
+.mobile-sub {
+  display: none;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .5rem 0 .5rem 1rem;
+}
+.mobile-sub.open { display: flex; }
+.mobile-sub-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: .95rem;
+  color: rgba(255,255,255,.75);
+  transition: var(--transition);
+}
+.mobile-sub-link:hover { color: var(--gold-light); }
+
+/* ═══════════════════════════════════════════════════════════
+   ICÔNES COLORÉES DU MENU
+═══════════════════════════════════════════════════════════ */
+.icon-bg-1 { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); color: #BF360C; }
+.icon-bg-2 { background: linear-gradient(135deg, #FCE4EC, #F8BBD0); color: #880E4F; }
+.icon-bg-3 { background: linear-gradient(135deg, #E8EAF6, #C5CAE9); color: #1A237E; }
+.icon-bg-4 { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); color: #1B5E20; }
+.icon-bg-5 { background: linear-gradient(135deg, #FFF9C4, #FFF176); color: #E65100; }
+
+/* ═══════════════════════════════════════════════════════════
+   RADIO LIVE BANNER
+═══════════════════════════════════════════════════════════ */
+.live-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76,175,80,.3);
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+/* Pastille verte simple : même teinte que .live-dot, sans halo */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4CAF50;
+  flex-shrink: 0;
+}
+.status-dot--pulse { animation: live-pulse 1.5s ease-in-out infinite; }
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(76,175,80,.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(76,175,80,.15); }
+}
+
+/* ── Badge Radio Live — nav (global) ─────────────────────────────── */
+.nav-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #4CAF50;
+  background: rgba(76,175,80,.1);
+  border: 1px solid rgba(76,175,80,.25);
+  padding: .35rem .85rem;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: background .25s, border-color .25s;
+}
+.nav-live-badge .live-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+}
+.nav-live-badge:hover { background: rgba(76,175,80,.18); border-color: rgba(76,175,80,.4); }
+
+/* Planche d'icônes de nav.js : jamais affichée, seulement référencée */
+.svg-sprite { display: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+.site-footer {
+  background: var(--brand-blue-dk);
+  color: rgba(255,255,255,.75);
+  padding-top: 5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-brand .logo { margin-bottom: 1.25rem; }
+.footer-brand p {
+  font-size: .9rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  gap: .65rem;
+}
+.social-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: rgba(255,255,255,.6);
+  transition: var(--transition);
+}
+.social-btn:hover {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.25);
+  color: var(--white);
+}
+
+/* Couleurs de marque, conservées au survol */
+.social-btn--youtube, .social-btn--youtube:hover { color: #FF0000; }
+.social-btn--radio,   .social-btn--radio:hover   { color: #4CAF50; }
+
+.footer-grid h4 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.footer-link {
+  font-size: .88rem;
+  color: rgba(255,255,255,.55);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.footer-link:hover { color: var(--gold-light); padding-left: .3rem; }
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  font-size: .88rem;
+  color: rgba(255,255,255,.55);
+  margin-bottom: .85rem;
+}
+.footer-contact-item a { color: inherit; }
+.footer-live { color: #4CAF50; }
+.contact-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  flex-shrink: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  font-size: .82rem;
+  color: rgba(255,255,255,.6);
+}
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a {
+  color: rgba(255,255,255,.7);
+  transition: var(--transition);
+}
+.footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-right { display: none; }
+  .hamburger { display: flex; }
+}
+
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+}

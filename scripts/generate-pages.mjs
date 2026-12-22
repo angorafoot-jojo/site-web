@@ -191,6 +191,7 @@ ${ogImage ? '' : `  <meta property="og:image:width"  content="1200">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png"     href="assets/images/favicon.png" sizes="32x32">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/components/media-page.css">
   <link rel="stylesheet" href="assets/css/pages/detail.css">
   <script type="application/ld+json">

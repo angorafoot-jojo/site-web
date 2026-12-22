@@ -37,7 +37,6 @@ Le nouveau site est **fonctionnel, complet et déployé sur GitHub Pages**. La m
 | 🟡 Important | **Erreurs console Sentry** à confirmer sur le site live | Vérifier dans un vrai navigateur que le monitoring d'erreurs remonte bien |
 | 🟢 Planifié | **Mesure de performance** réelle | Lancer Lighthouse sur le site live (le serveur local fausse les scores) ; envisager minification/fingerprinting des assets |
 | 🟢 Planifié | **Tests a11y automatisés** | Intégrer axe-core / pa11y au pipeline CI |
-| 🟢 Planifié | **`style.css` monolithique** (~1600 lignes) | Découper par responsabilité (§5 de CLAUDE.md) ; dédupliquer le composant `.type-tabs` copié dans 3 CSS de page |
 
 ---
 
