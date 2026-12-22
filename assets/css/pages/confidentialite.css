@@ -5,7 +5,7 @@
       padding: 7rem 0 3.5rem;
     }
     .legal-hero-eyebrow {
-      font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em;
       text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem;
     }
     .legal-hero-title {
@@ -47,10 +47,10 @@
     }
     .legal-toc-title {
       font-size: .72rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--navy);
+      color: var(--brand-blue-dk);
       margin-bottom: 1rem;
     }
     .legal-toc ul {
@@ -94,7 +94,7 @@
 
     .legal-section-number {
       font-size: .7rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--gold);
@@ -105,7 +105,7 @@
       font-family: var(--font-serif);
       font-size: 1.3rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--brand-blue-dk);
       margin-bottom: 1rem;
       line-height: 1.3;
     }
@@ -195,7 +195,7 @@
 .legal-table td {
   text-align: left;
   padding: .65rem .85rem;
-  border-bottom: 1px solid var(--border, #e8e0d0);
+  border-bottom: 1px solid #e8e0d0;
   vertical-align: top;
 }
 .legal-table thead th {

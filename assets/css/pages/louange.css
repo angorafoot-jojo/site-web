@@ -74,14 +74,12 @@
     /* Type badge on thumb */
     .cantique-type-badge {
       position: absolute; top: .6rem; left: .6rem;
-      font-size: .6rem; font-weight: 800; letter-spacing: .08em;
+      font-size: .6rem; font-weight: 700; letter-spacing: .08em;
       text-transform: uppercase;
       padding: .2rem .5rem; border-radius: 99px;
       backdrop-filter: blur(6px);
     }
     .badge-yt  { background: rgba(255,0,0,.75); color: #fff; }
-    .badge-audio { background: rgba(91,45,142,.75); color: #fff; }
-
     /* Card body */
     .cantique-body {
       padding: .9rem 1rem 1rem;
@@ -132,11 +130,6 @@
       position: absolute; inset: 0; width: 100%; height: 100%; border: none;
     }
 
-    /* GD audio embed */
-    .media-modal-audio iframe {
-      display: block; width: 100%; height: 160px; border: none;
-    }
-
     /* Durée dans les cartes cantiques */
     .cantique-duration { color: var(--warm-grey); }
 
@@ -167,14 +160,8 @@
 .yt-cta {
       background: linear-gradient(135deg, #2D1B4E 0%, #5B2D8E 100%);
     }.yt-cta-icon { background: rgba(255,255,255,.15); }.yt-cta span { color: rgba(255,255,255,.5); }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--gold); color: #fff;
-      padding: .75rem 1.5rem; border-radius: 99px;
-      font-size: .86rem; font-weight: 700; text-decoration: none;
-      transition: background .2s, transform .15s; white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--gold-dk, #a8721e); transform: scale(1.04); }
+    .yt-cta-btn { background: var(--gold); }
+    .yt-cta-btn:hover { background: #a8721e; }
 
     /* ══ Responsive ═════════════════════════════════════════ */
     @media (max-width: 1024px) {
@@ -200,7 +187,7 @@
 }
 .hero-verset-ref {
   font-size: .75rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--gold-light);

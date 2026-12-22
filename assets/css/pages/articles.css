@@ -1,38 +1,4 @@
-/* articles.css */
-/* ══════════════════════════════════════════ HERO ══════════════════════════════════════════ */
-.media-hero {
-      background: linear-gradient(160deg, #07112a 0%, #122454 45%, #1a3a7a 100%);
-      padding: 7rem 0 3.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .media-hero::before {
-      content: ''; position: absolute;
-      top: -80px; right: -80px; width: 420px; height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196,137,46,.18), transparent 65%);
-      pointer-events: none;
-    }.media-hero-inner { align-items: flex-end; }.media-hero-eyebrow {
-      font-size: .72rem;
-      margin-bottom: .7rem;
-    }.media-hero-title {
-      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
-      line-height: 1.05;
-      margin-bottom: .6rem;
-    }.media-hero-sub {
-      color: rgba(255,255,255,.68);
-      font-size: 1rem;
-      line-height: 1.65;
-      max-width: 520px;
-    }/* ── Lire tabs (sticky) ─────────────────── */
-.type-tabs {
-      background: #07122a;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      position: sticky;
-      top: 82px;
-      z-index: 90;
-    }.type-tabs-inner { overflow-x: visible; }.type-tab { color: rgba(255,255,255,.5); }
-
+/* articles.css — les écarts de cette page avec components/library.css */
 
 /* ── Bibliothèque : les 5 écarts de cette page ─────────────────────
    Le reste vient de components/library.css, dont la base est la

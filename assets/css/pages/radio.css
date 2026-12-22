@@ -233,7 +233,7 @@
     }
     .nowplaying-label {
       font-size: .62rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: .14em;
       color: #4CAF50;
       margin-bottom: .35rem;
@@ -282,20 +282,6 @@
     .radio-status.is-error   { color: #ef5350; }
 
     /* ── Back link ─── */
-    .radio-back {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      color: rgba(255,255,255,.45);
-      text-decoration: none;
-      font-size: .85rem;
-      margin-bottom: 2rem;
-      transition: color .2s;
-      align-self: flex-start;
-    }
-    .radio-back:hover { color: rgba(255,255,255,.8); }
-
     @media (max-width: 600px) {
       .radio-big-play { width: 112px; height: 112px; }
       .radio-station-name { font-size: clamp(1.8rem, 8vw, 2.5rem); }

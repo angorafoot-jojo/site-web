@@ -5,7 +5,7 @@
       padding: 7rem 0 4rem;
     }
     .about-hero-eyebrow {
-      font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em;
       text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem;
     }
     .about-hero-title {
@@ -47,7 +47,7 @@
       font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--brand-blue-dk);
       margin-bottom: .75rem;
     }
 
@@ -83,7 +83,7 @@
     .about-card-full h2 {
       font-family: var(--font-serif);
       font-size: 1.2rem; font-weight: 700;
-      color: var(--navy); margin-bottom: .75rem;
+      color: var(--brand-blue-dk); margin-bottom: .75rem;
     }
     /* En-tête icône + titre sur une ligne */
     .about-card-hd {
@@ -119,7 +119,7 @@
     .bible-quote blockquote::after  { content: '\201D'; }
     .bible-quote cite {
       font-size: .82rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--gold);
@@ -154,7 +154,7 @@
       font-family: var(--font-serif);
       font-size: 1rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--brand-blue-dk);
       margin-bottom: .5rem;
     }
     .pillar-card p {

@@ -10,7 +10,7 @@
      const s = document.createElement('script');
      s.src = '/scripts/mesure-rendu-page.js'; document.head.append(s);
      sonde.relever()     // avant la modification → IndexedDB
-     sonde.comparer()    // après → { elements, valeurs, ecarts, exemples }
+     sonde.comparer()    // après → { elements, valeurs, ecarts, proprietes, exemples }
 
    Les deux acceptent un nom : sonde.relever('accueil') sur une copie de
    l'ancienne version, sonde.comparer('accueil') sur la nouvelle.
@@ -87,7 +87,7 @@ window.sonde = (function () {
           get.onsuccess = function () {
             var avant = get.result, apres = mesurer();
             if (!avant) return ok({ cle: cle(nom), erreur: 'aucun relevé de référence' });
-            var valeurs = 0, ecarts = 0, absents = 0, exemples = [];
+            var valeurs = 0, ecarts = 0, absents = 0, exemples = [], proprietes = {};
             Object.keys(avant).forEach(function (k) {
               if (!apres[k]) { absents++; return; }
               var a = avant[k].split(' ');
@@ -95,12 +95,15 @@ window.sonde = (function () {
                 valeurs++;
                 if (hache(v) === a[i]) return;
                 ecarts++;
+                var prop = v.slice(0, v.indexOf(':'));
+                proprietes[prop] = (proprietes[prop] || 0) + 1;
                 if (exemples.length < 12) exemples.push(k + ' → ' + v.slice(0, 90));
               });
             });
             var nouveaux = Object.keys(apres).filter(function (k) { return !avant[k]; }).length;
             ok({ cle: cle(nom), elements: Object.keys(avant).length, valeurs: valeurs,
-                 ecarts: ecarts, absents: absents, nouveaux: nouveaux, exemples: exemples });
+                 ecarts: ecarts, absents: absents, nouveaux: nouveaux,
+                 proprietes: proprietes, exemples: exemples });
           };
         };
       });
