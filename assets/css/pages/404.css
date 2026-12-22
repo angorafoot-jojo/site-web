@@ -17,12 +17,13 @@
   font-weight: 700;
   line-height: 1;
   color: var(--gold, #D4A84B);
-  opacity: .3;
+  opacity: .65;
   margin-bottom: 1rem;
 }
 .error-title {
   font-size: clamp(1.4rem, 4vw, 2rem);
   font-weight: 700;
+  color: #fff;   /* la règle commune h1 le mettait en noir, sur fond noir */
   margin-bottom: 1rem;
 }
 .error-sub {
@@ -42,14 +43,14 @@
   align-items: center;
   gap: .5rem;
   padding: .85rem 1.75rem;
-  background: var(--gold, #D4A84B);
+  background: var(--gold-deep);
   color: #fff;
   border-radius: 8px;
   font-weight: 700;
   text-decoration: none;
-  transition: opacity .2s;
+  transition: background .2s;
 }
-.btn-gold:hover { opacity: .85; }
+.btn-gold:hover { background: #7E5A14; }
 .btn-ghost-white {
   display: inline-flex;
   align-items: center;

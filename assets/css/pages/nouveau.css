@@ -104,7 +104,7 @@
   backdrop-filter: blur(10px);
 }
 .highlight-badge.live    { background: rgba(76, 175, 80, .18); border: 1px solid rgba(76, 175, 80, .35); color: #7edc89; }
-.highlight-badge.video   { background: rgba(255, 0, 0, .82); }
+.highlight-badge.video   { background: #C00000; }
 .highlight-badge.audio   { background: rgba(30, 79, 163, .9); }
 .highlight-badge.podcast { background: rgba(80, 63, 181, .88); }
 .highlight-badge.louange { background: rgba(123, 63, 176, .88); }

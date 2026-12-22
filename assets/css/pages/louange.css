@@ -79,7 +79,7 @@
       padding: .2rem .5rem; border-radius: 99px;
       backdrop-filter: blur(6px);
     }
-    .badge-yt  { background: rgba(255,0,0,.75); color: #fff; }
+    .badge-yt  { background: #C00000; color: #fff; }
     /* Card body */
     .cantique-body {
       padding: .9rem 1rem 1rem;
@@ -112,7 +112,7 @@
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
     .media-modal-title { font-size: .85rem; font-weight: 700; color: #fff; }
-    .media-modal-sub   { font-size: .68rem; color: rgba(255,255,255,.4); margin-top: .1rem; }
+    .media-modal-sub   { font-size: .68rem; color: var(--color-on-dark); margin-top: .1rem; }
     .media-modal-close {
       background: none; border: none; cursor: pointer;
       color: rgba(255,255,255,.5); padding: .35rem;
@@ -152,16 +152,16 @@
     .modal-fallback-link {
       display: block; text-align: center;
       padding: .55rem 1rem .65rem;
-      font-size: .68rem; color: rgba(255,255,255,.35);
+      font-size: .68rem; color: var(--color-on-dark);
       text-decoration: none; transition: color .15s;
     }
     .modal-fallback-link:hover,
-    .modal-fallback-link:focus { color: rgba(255,255,255,.75); text-decoration: underline; }/* ══ CTA bar ════════════════════════════════════════════ */
+    .modal-fallback-link:focus { color: #fff; text-decoration: underline; }/* ══ CTA bar ════════════════════════════════════════════ */
 .yt-cta {
       background: linear-gradient(135deg, #2D1B4E 0%, #5B2D8E 100%);
-    }.yt-cta-icon { background: rgba(255,255,255,.15); }.yt-cta span { color: rgba(255,255,255,.5); }
-    .yt-cta-btn { background: var(--gold); }
-    .yt-cta-btn:hover { background: #a8721e; }
+    }.yt-cta-icon { background: rgba(255,255,255,.15); }
+    .yt-cta-btn { background: var(--gold-deep); }
+    .yt-cta-btn:hover { background: #7E5A14; }
 
     /* ══ Responsive ═════════════════════════════════════════ */
     @media (max-width: 1024px) {
@@ -182,7 +182,7 @@
 .hero-verset-texte {
   font-style: italic;
   font-size: .9rem;
-  color: rgba(255,255,255,.65);
+  color: var(--color-on-dark);
   line-height: 1.6;
 }
 .hero-verset-ref {
@@ -190,6 +190,6 @@
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-pale);
   margin-top: .5rem;
 }

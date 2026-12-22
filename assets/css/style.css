@@ -129,12 +129,12 @@
   --gold-pale:     #F5E6C0;
   --charcoal:      #1C1C28;
   --warm-grey:     #67604F;  /* texte sourdine — AA 4.5:1 sur ivoire/ivory-dark */
-  --muted:         #A09890;
   --white:         #FDFCFA;
 
   /* Semantic aliases */
   --color-surface:   var(--ivory);
-  --color-on-dark:   rgba(255,255,255,.78);
+  --color-on-dark:   rgba(255,255,255,.85);  /* texte secondaire sur fond bleu ou violet */
+  --live-text:       #C8E6C9;                /* « En direct » : le vert #4CAF50 reste pour les pastilles */
 
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans:  'Outfit', system-ui, sans-serif;
@@ -168,7 +168,7 @@
   left: 1rem;
   z-index: 9999;
   padding: .6rem 1.2rem;
-  background: var(--gold);
+  background: var(--gold-deep);
   color: #fff;
   border-radius: 6px;
   font-weight: 700;

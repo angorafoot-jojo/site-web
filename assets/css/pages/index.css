@@ -8,7 +8,7 @@
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .section { padding-block: clamp(4rem, 8vw, 7rem); }
@@ -114,7 +114,7 @@
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-pale);
 }
 .eyebrow-dot {
   width: 6px; height: 6px;
@@ -144,7 +144,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.05rem;
-  color: rgba(255,255,255,.65);
+  color: var(--color-on-dark);
   margin-bottom: .5rem;
   padding-left: 1.25rem;
   border-left: 3px solid var(--gold);
@@ -155,7 +155,7 @@
   font-size: .82rem;
   font-weight: 600;
   letter-spacing: .08em;
-  color: var(--gold);
+  color: var(--gold-pale);
   text-transform: uppercase;
   margin-bottom: 2.5rem;
 }
@@ -171,7 +171,7 @@
   flex-direction: column;
   align-items: center;
   gap: .5rem;
-  color: rgba(255,255,255,.4);
+  color: var(--color-on-dark);
   font-size: .72rem;
   font-weight: 500;
   letter-spacing: .1em;
@@ -253,7 +253,7 @@
   border: 1px solid var(--ivory-dark);
 }
 .start-card-praise {
-  background: linear-gradient(150deg, #2D1B4E 0%, #5B2D8E 55%, #C4892E 100%);
+  background: linear-gradient(150deg, #2D1B4E 0%, #5B2D8E 55%, var(--gold-deep) 100%);
 }
 
 .start-card-badge {
@@ -269,9 +269,10 @@
   width: fit-content;
 }
 .start-card-listen .start-card-badge,
-.start-card-watch .start-card-badge {
+.start-card-watch .start-card-badge,
+.start-card-praise .start-card-badge {
   background: rgba(255,255,255,.12);
-  color: var(--gold-light);
+  color: var(--gold-pale);
   border: 1px solid rgba(255,255,255,.15);
 }
 .start-card-read .start-card-badge {
@@ -288,7 +289,8 @@
   justify-content: center;
 }
 .start-card-listen .start-card-icon,
-.start-card-watch .start-card-icon {
+.start-card-watch .start-card-icon,
+.start-card-praise .start-card-icon {
   background: rgba(255,255,255,.12);
   color: rgba(255,255,255,.9);
 }
@@ -316,9 +318,9 @@
   flex: 1;
 }
 .start-card-listen .start-card-desc,
-.start-card-watch .start-card-desc { color: rgba(255,255,255,.62); }
+.start-card-watch .start-card-desc { color: var(--color-on-dark); }
 .start-card-read .start-card-desc   { color: var(--warm-grey); }
-.start-card-praise .start-card-desc { color: rgba(255,255,255,.62); }
+.start-card-praise .start-card-desc { color: var(--color-on-dark); }
 
 .start-card-items {
   display: flex;
@@ -327,9 +329,9 @@
   font-size: .83rem;
 }
 .start-card-listen .start-card-items,
-.start-card-watch .start-card-items { color: rgba(255,255,255,.5); }
-.start-card-read   .start-card-items { color: var(--muted); }
-.start-card-praise .start-card-items { color: rgba(255,255,255,.5); }
+.start-card-watch .start-card-items { color: var(--color-on-dark); }
+.start-card-read   .start-card-items { color: var(--warm-grey); }
+.start-card-praise .start-card-items { color: var(--color-on-dark); }
 
 .start-card-items li {
   display: flex;
@@ -363,7 +365,7 @@
 
 .start-card-listen .start-card-cta,
 .start-card-watch  .start-card-cta,
-.start-card-praise .start-card-cta { color: var(--gold-light); }
+.start-card-praise .start-card-cta { color: var(--gold-pale); }
 .start-card-read   .start-card-cta { color: var(--brand-blue); }
 
 /* ── Bandeau et chemins : petits écrans ─────────────────────── */
@@ -534,7 +536,7 @@
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-pale);
   background: rgba(196, 137, 46, .15);
   border: 1px solid rgba(196, 137, 46, .3);
   padding: .2rem .55rem;
@@ -581,7 +583,7 @@
   font-size: .68rem;
   font-weight: 700;
   letter-spacing: .1em;
-  color: #4CAF50;
+  color: var(--live-text);
   background: rgba(76, 175, 80, .12);
   border: 1px solid rgba(76, 175, 80, .3);
   padding: .3rem .75rem;
@@ -615,7 +617,7 @@
 }
 .radio-player-info span {
   font-size: .72rem;
-  color: rgba(255, 255, 255, .55);
+  color: var(--color-on-dark);
   white-space: nowrap;
 }
 
@@ -633,7 +635,7 @@
   flex-shrink: 0;
   transition: background .2s, transform .15s;
 }
-.radio-play-btn:hover { background: var(--gold-light); transform: scale(1.08); }
+.radio-play-btn:hover { background: var(--gold-deep); transform: scale(1.08); }
 .radio-play-btn:active { transform: scale(.95); }
 
 .radio-vol-wrap svg { opacity: .55; }
@@ -660,7 +662,7 @@
 }
 
 .radio-ext-btn {
-  color: rgba(255, 255, 255, .45);
+  color: rgba(255, 255, 255, .65);
   text-decoration: none;
   transition: color .2s;
   padding: .3rem;
@@ -671,7 +673,7 @@
 .radio-close-btn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, .45);
+  color: rgba(255, 255, 255, .65);
   cursor: pointer;
   padding: .3rem;
   flex-shrink: 0;
