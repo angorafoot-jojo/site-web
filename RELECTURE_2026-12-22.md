@@ -58,7 +58,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
-| 9 | celle-ci | Ce document | aucun |
+| 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
 Mon conseil : fusionne la 29, regarde le site en ligne, puis continue.
