@@ -1,8 +1,7 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-Rien n'est encore en ligne : **douze PR attendent ta décision**, aucune n'est fusionnée.
-(Seule exception : les jingles de minuit, déjà changés dans AzuraCast à ta demande. Voir §3.)
+**Onze PR attendent ta décision.** Une douzième, la 41 (jingles de minuit), est déjà fusionnée : voir §3.
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
@@ -49,7 +48,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 
 | Ordre | PR | Sujet | Risque |
 |---|---|---|---|
-| **en premier, le 22/12** | [41](https://github.com/angorafoot-jojo/site-web/pull/41) | Radio : jingles de minuit à 2 minutes | faible ; **fausse alerte si elle attend** |
+| ✅ fusionnée le 22/12 | [41](https://github.com/angorafoot-jojo/site-web/pull/41) | Radio : jingles de minuit à 2 minutes | — |
 | libre | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | faible, ne touche que le rapport |
 | libre | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | faible |
 | 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
@@ -76,7 +75,7 @@ pour combler un silence. Ce silence n'existait pas : le journal ignore les jingl
 prenait cette absence pour un vide. Résultat de l'élargissement : le premier message commence en
 médiane à **00:06:09** au lieu de **00:03:30**.
 AzuraCast est modifié depuis le 22/12 à 16h13 UTC : `000_TRANSITION` de 00:00 à 00:02, `BLOC_A` à
-partir de 00:02. Il reste à fusionner la PR 41, qui apprend ces horaires au contrôle quotidien.
+partir de 00:02. La PR 41, fusionnée le même jour, apprend ces horaires au contrôle quotidien.
 
 ### Contenus
 
@@ -183,8 +182,7 @@ et 00:07 UTC lèverait le dernier doute.
 ### PR 41 — Radio, les jingles de minuit
 
 **Ce qui change** : le contrôle quotidien attend de nouveau 2 minutes de jingles, comme AzuraCast.
-Tant qu'elle n'est pas fusionnée, ce contrôle ouvre une fausse alerte. Si c'est déjà arrivé :
-fusionne la PR, puis ferme l'alerte, car une alerte ouverte empêche les suivantes.
+Fusionnée le 22/12 à 16h38 UTC ; le contrôle, relancé sur `main` juste après, réussit.
 
 **À vérifier** : le premier message devrait recommencer vers 00:03:30. Attendre 14 nuits avant de conclure.
 
