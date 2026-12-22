@@ -1,0 +1,303 @@
+/* ══════════════════════════════════════════════════════════════════
+   library.css — le catalogue de la bibliothèque
+   ══════════════════════════════════════════════════════════════════
+
+   La barre de recherche et de filtres, la grille et les cartes :
+   tout ce qui sert à PARCOURIR livres et articles. L'interface de
+   LECTURE est dans epub-reader.css.
+
+   Chargé par : articles, livres.
+
+   Sur 78 sélecteurs que articles.css et livres.css avaient en commun,
+   73 étaient rigoureusement identiques. Les 5 autres ont ici la
+   valeur de livres.html, et articles.css ne redéclare que son écart.
+
+   ⚠️ ORDRE DE CHARGEMENT : à lier AVANT le CSS de la page.
+
+   Les 6 variantes de couverture (.gc-1 … .gc-8) ne sont PAS ici :
+   elles vivent dans style.css depuis le 02/12/2026, parce que c'est
+   là que l'unification de décembre les a placées.
+   ══════════════════════════════════════════════════════════════════ */
+
+.lib-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.5rem;
+}
+
+.lib-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+  padding: .5rem 1rem;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Search & Filter bar ────────────────── */
+.lib-filters {
+  background: #fff;
+  border-bottom: 1px solid rgba(28,28,40,.1);
+  position: sticky;
+  top: 130px;
+  z-index: 89;
+  padding: .85rem 0;
+}
+
+.lib-filters-inner {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+/* Search input */
+.lib-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 380px;
+}
+
+.lib-search-wrap svg {
+  position: absolute;
+  left: .85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(28,28,40,.35);
+  pointer-events: none;
+}
+
+#lib-search {
+  width: 100%;
+  padding: .6rem .9rem .6rem 2.4rem;
+  border: 1.5px solid rgba(28,28,40,.15);
+  border-radius: 8px;
+  font-size: .88rem;
+  font-family: inherit;
+  color: var(--charcoal, #1C1C28);
+  background: var(--ivory, #FAF7F0);
+  transition: border-color .18s;
+}
+
+#lib-search:focus { border-color: var(--brand-blue, #1E4FA3); background: #fff; }
+
+#lib-search::placeholder { color: rgba(28,28,40,.38); }
+
+/* Results count */
+.lib-results-count {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--warm-grey);
+  white-space: nowrap;
+}
+
+/* Select dropdowns */
+.lib-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lib-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: .7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid rgba(28,28,40,.45);
+  pointer-events: none;
+}
+
+.lib-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: .55rem 2rem .55rem .85rem;
+  border: 1.5px solid rgba(28,28,40,.15);
+  border-radius: 8px;
+  font-size: .83rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--charcoal, #1C1C28);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .18s;
+  white-space: nowrap;
+}
+
+.lib-select:focus { border-color: var(--brand-blue, #1E4FA3); }
+
+.lib-select:hover { border-color: rgba(28,28,40,.4); }
+
+/* ── Book grid ──────────────────────────── */
+.lib-body {
+  background: var(--ivory, #FAF7F0);
+  padding: 2.5rem 0 5rem;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Book card ──────────────────────────── */
+.book-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15,45,107,.08);
+  transition: transform .22s, box-shadow .22s;
+  cursor: pointer;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(15,45,107,.16);
+}
+
+/* Les 6 variantes de couverture (.gc-1 … .gc-8) sont définies une seule fois dans assets/css/style.css — ne pas les recopier ici. *//* Decorative cross on cover */
+.book-cover-deco {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  background-image:
+    linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.book-cover-badge {
+  position: absolute;
+  top: .75rem; right: .75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .28rem .6rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.badge-pdf { background: rgba(76,175,80,.2); border: 1px solid rgba(76,175,80,.4); color: #a5d6a7; }
+
+.badge-soon { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.6); }
+
+.badge-en { background: rgba(33,150,243,.22); border: 1px solid rgba(33,150,243,.4); color: #90caf9; }
+
+.book-meta {
+  padding: 1rem 1rem .9rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--charcoal, #1C1C28);
+  margin-bottom: auto;
+  padding-bottom: .75rem;
+}
+
+.book-read-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .6rem 1rem;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background .18s, transform .1s;
+}
+
+.book-read-btn.available {
+  background: var(--brand-blue, #1E4FA3);
+  color: #fff;
+}
+
+.book-read-btn.unavailable-btn {
+  background: rgba(28,28,40,.07);
+  color: rgba(28,28,40,.35);
+  cursor: not-allowed;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem .8rem;
+  border-radius: 5px;
+  font-size: .8rem;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: var(--reader-muted);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.mode-btn.active {
+  background: var(--reader-accent);
+  color: #fff;
+}
+
+.mode-btn:not(.active):hover { color: var(--reader-text); }
+
+.book-card.unavailable { cursor: default; opacity: .72; }
+
+.book-card.unavailable:hover { transform: none; box-shadow: 0 4px 18px rgba(15,45,107,.08); }
+
+.book-cover {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.book-cover-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+.book-read-btn.available:hover { background: #163c82; transform: none; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .lib-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .lib-grid { grid-template-columns: repeat(2, 1fr); gap: .85rem; }
+  .book-cover { height: 170px; }
+}

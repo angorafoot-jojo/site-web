@@ -1,0 +1,343 @@
+/* ══════════════════════════════════════════════════════════════════
+   epub-reader.css — l'interface du lecteur EPUB
+   ══════════════════════════════════════════════════════════════════
+
+   La surcouche plein écran qui s'ouvre sur « Lire en ligne » : barre
+   du haut, zone de page, flèches, zoom, progression, chargement et
+   états d'erreur. Le catalogue est dans library.css.
+
+   C'est le `reader.css` que le §5 de CLAUDE.md appelle, rangé dans
+   components/ avec les autres.
+
+   Chargé par : articles, livres. Ces règles étaient recopiées à
+   l'identique dans les deux CSS de page.
+
+   ⚠️ ORDRE DE CHARGEMENT : à lier AVANT le CSS de la page.
+
+   Le comportement, lui, est dans assets/js/epub-reader.js.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* livres.css *//* ── Variables ─────────────────────────────────────── */
+:root {
+  --reader-bg:     #0d1117;
+  --reader-bar:    #161b27;
+  --reader-border: rgba(255,255,255,.09);
+  --reader-text:   rgba(255,255,255,.88);
+  --reader-muted:  rgba(255,255,255,.42);
+  --reader-accent: #C4892E;
+  --page-shadow:   0 8px 48px rgba(0,0,0,.7);
+}
+
+.book-dl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  width: 100%;
+  margin-top: .45rem;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  font-size: .79rem;
+  font-weight: 700;
+  color: var(--brand-blue, #1E4FA3);
+  background: rgba(30,79,163,.08);
+  border: 1.5px solid rgba(30,79,163,.2);
+  text-decoration: none;
+  transition: background .18s, border-color .18s, color .18s;
+}
+
+.book-dl-btn:hover {
+  background: rgba(30,79,163,.15);
+  border-color: rgba(30,79,163,.4);
+  color: #163c82;
+}
+
+/* Bouton téléchargement dans la barre du lecteur */
+.reader-dl-btn {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .38rem .85rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.07);
+  color: var(--reader-muted);
+  cursor: pointer;
+  transition: all .18s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.reader-dl-btn:hover {
+  background: rgba(196,137,46,.2);
+  border-color: rgba(196,137,46,.4);
+  color: #E4A84A;
+}
+
+.reader-dl-btn.hidden { display: none; }
+
+/* ══════════════════════════════════════════ READER — full-page overlay ══════════════════════════════════════════ */
+#reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--reader-bg);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+#reader-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Reader top bar ─────────────────────── */
+.reader-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  height: 58px;
+  padding: 0 1.25rem;
+  background: var(--reader-bar);
+  border-bottom: 1px solid var(--reader-border);
+  flex-shrink: 0;
+}
+
+.reader-back {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--reader-muted);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s;
+  background: none;
+  border: none;
+  padding: .3rem .5rem;
+  border-radius: 5px;
+}
+
+.reader-back:hover { color: var(--reader-text); background: rgba(255,255,255,.06); }
+
+.reader-book-title {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--reader-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+  flex: 1;
+}
+
+.reader-bar-spacer { flex: 1; }
+
+/* Mode toggle */
+.reader-mode-toggle {
+  display: flex;
+  background: rgba(255,255,255,.07);
+  border-radius: 7px;
+  padding: 3px;
+  gap: 2px;
+}
+
+/* Page indicator */
+.reader-page-info {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--reader-muted);
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Zoom */
+.reader-zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zoom-btn {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.07);
+  border: none;
+  border-radius: 5px;
+  color: var(--reader-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.zoom-btn:hover { background: rgba(255,255,255,.14); color: var(--reader-text); }
+
+/* Close */
+.reader-close {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.07);
+  border: none;
+  border-radius: 6px;
+  color: var(--reader-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+
+.reader-close:hover { background: rgba(220,50,50,.3); color: #ff8080; }
+
+/* ── Reader body ─────────────────────────── */
+.reader-body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+/* ── EPUB viewer ────────────────────────── */
+#epub-viewer {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFFDF7;
+}
+
+#epub-viewer iframe {
+  border: none !important;
+}
+
+/* Navigation arrows — overlaid on viewer */
+.page-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(7,18,42,.55);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  color: rgba(255,255,255,.8);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background .18s, color .18s, transform .18s;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
+.page-arrow:hover {
+  background: rgba(7,18,42,.85);
+  color: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.page-arrow.disabled {
+  opacity: .18;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+#arrow-prev { left: 1rem; }
+
+#arrow-next { right: 1rem; }
+
+/* Loading overlay */
+.page-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--reader-bg);
+  color: var(--reader-muted);
+  font-size: .9rem;
+  z-index: 15;
+}
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(255,255,255,.1);
+  border-top-color: var(--reader-accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Progress bar ───────────────────────── */
+.reader-progress {
+  height: 3px;
+  background: rgba(255,255,255,.07);
+  flex-shrink: 0;
+}
+
+.reader-progress-fill {
+  height: 100%;
+  background: var(--reader-accent);
+  transition: width .4s;
+  width: 0%;
+}
+
+/* ── Error state ────────────────────────── */
+.reader-error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--reader-muted);
+  background: var(--reader-bg);
+  z-index: 15;
+}
+
+.reader-error.visible { display: flex; }
+
+.reader-error-icon { font-size: 3rem; }
+
+.reader-error h3 { color: var(--reader-text); font-size: 1.2rem; margin-bottom: .25rem; }
+
+.reader-error p { font-size: .9rem; max-width: 420px; line-height: 1.65; }
+
+.reader-error-actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin-top: .5rem; }
+
+/* ── Responsive ─────────────────────────── *//* Flèches masquées en mode défilement */
+.reader-body.scroll-mode #arrow-prev, .reader-body.scroll-mode #arrow-next { display: none; }
+
+/* Indicateur de zoom */
+#reader-zoom-level {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--reader-muted);
+  min-width: 36px;
+  text-align: center;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  #arrow-prev { left: .4rem; }
+  #arrow-next { right: .4rem; }
+  .reader-book-title { max-width: 140px; }
+  .reader-mode-toggle { display: none; }
+}
+
+@media (max-width: 600px) {
+  .reader-bar { gap: .4rem; padding: 0 .75rem; }
+  .reader-book-title { display: none; }
+  .page-arrow { width: 40px; height: 40px; }
+}
