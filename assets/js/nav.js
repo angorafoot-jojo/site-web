@@ -23,7 +23,9 @@ window.EduRoyaume.config.version   = '1.0.0';
   'use strict';
 
   /* ── Config ─────────────────────────────────────────────────*/
-  /* Pages sans footer global (lecteur plein écran ou expérience immersive) */
+  /* Pages sans footer global (lecteur plein écran ou expérience immersive).
+     Les pages de détail partagent la clé de leur collection mais n'ont pas
+     de lecteur plein écran : l'attribut data-detail leur rend le footer. */
   var NO_FOOTER = ['articles', 'livres', 'radio'];
 
   /* Correspondance page → clé de navigation active */
@@ -242,7 +244,7 @@ window.EduRoyaume.config.version   = '1.0.0';
 
   /* Footer : différé au DOMContentLoaded pour garantir l'insertion
      après tout le contenu de la page, pas après le script tag seul. */
-  if (NO_FOOTER.indexOf(page) === -1) {
+  if (NO_FOOTER.indexOf(page) === -1 || document.body.hasAttribute('data-detail')) {
     document.addEventListener('DOMContentLoaded', function () {
       document.body.insertAdjacentHTML('beforeend', FOOTER_HTML);
     });

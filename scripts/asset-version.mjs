@@ -41,7 +41,7 @@ export function empreinte(cheminRelatif) {
 export function oublierEmpreintes() { cache.clear(); }
 
 /* src="assets/x.js"  href="assets/css/y.css"  avec ou sans ?v= déjà posé.
-   Les pages générées utilisent <base href="/">, donc des chemins sans ../ ;
+   Les pages générées utilisent <base href="../">, donc des chemins sans ../ ;
    le préfixe reste toléré par prudence. Images et polices ne sont pas
    versionnées : leurs noms sont stables et elles ne portent pas de logique. */
 const REF = /(\s(?:src|href)=")((?:\.\.\/)*assets\/[^"?]+\.(?:css|js))(\?v=[^"]*)?(")/g;

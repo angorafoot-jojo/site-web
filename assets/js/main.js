@@ -184,6 +184,13 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       e.preventDefault();
       const offset = header ? header.offsetHeight + 24 : 0;
       window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      /* « Aller au contenu » doit déplacer le FOCUS, pas seulement l'écran :
+         preventDefault ayant annulé le saut natif, la tabulation repartait
+         sinon du menu — le lien ne servait à rien au clavier. */
+      if (link.classList.contains('skip-link')) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
       // Close mobile menu if open
       hamburger?.classList.remove('open');
       mobileMenu?.classList.remove('open');
