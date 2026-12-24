@@ -6,14 +6,14 @@ selon sa position dans le CYCLE_PLAN.
 """
 import sys
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 
 from azuracast_rotation_4_blocs import (
     Episode, MediaItem, CYCLE_PLAN,
     categorize_jingles, pick_jingle_from_category, build_full_cycle,
     extract_book_chapter, group_bible_by_book, pick_bible_sequential,
-    compute_broadcast_date, EVENING_PREP_HOUR_UTC,
+    compute_broadcast_date, EVENING_PREP_HOUR_UTC, secours_perime,
     filter_short_jingles, filter_short_items, MIN_JINGLE_SECONDS, MIN_MUSIC_SECONDS,
     get_playlist_files,
 )
@@ -609,6 +609,27 @@ def test_broadcast_date_no_collision_morning_then_evening():
     assert morning != evening
     print("✅ test_broadcast_date_no_collision_morning_then_evening")
 
+def test_secours_perime_le_cas_reel_du_3_decembre():
+    """Cron du 02/12 23h30 arrivé le 03/12 à 22h13 : le 03/12 était déjà prêt."""
+    now = datetime(2026, 12, 3, 22, 13, 16, tzinfo=timezone.utc)
+    assert compute_broadcast_date(now) == "2026-12-04"   # le garde-fou d'origine ne voit rien
+    assert secours_perime(now, "2026-12-03")
+    print("✅ test_secours_perime_le_cas_reel_du_3_decembre")
+
+def test_secours_perime_quel_que_soit_le_retard():
+    """De 1 min à 23 h 59 de retard, une rotation déjà faite reste reconnue."""
+    prevu = datetime(2026, 12, 2, 23, 30, tzinfo=timezone.utc)
+    for minutes in range(1, 24 * 60):
+        assert secours_perime(prevu + timedelta(minutes=minutes), "2026-12-03"), minutes
+    print("✅ test_secours_perime_quel_que_soit_le_retard")
+
+def test_secours_agit_si_la_rotation_a_manque():
+    """Vraie panne : rien n'a préparé le 03/12, le secours doit travailler."""
+    for heure in (0, 5, 12, 22):
+        assert not secours_perime(datetime(2026, 12, 3, heure, 13, tzinfo=timezone.utc), "2026-12-02")
+    assert not secours_perime(datetime(2026, 12, 3, 5, tzinfo=timezone.utc), None)
+    print("✅ test_secours_agit_si_la_rotation_a_manque")
+
 
 # ─── Jingles trop courts ────────────────────────────────────────────────────
 
@@ -744,6 +765,9 @@ if __name__ == "__main__":
         test_broadcast_date_threshold_boundary,
         test_broadcast_date_crosses_month_end,
         test_broadcast_date_no_collision_morning_then_evening,
+        test_secours_perime_le_cas_reel_du_3_decembre,
+        test_secours_perime_quel_que_soit_le_retard,
+        test_secours_agit_si_la_rotation_a_manque,
         # Jingles trop courts
         test_filter_short_jingles_ecarte_les_indiffusables,
         test_filter_short_jingles_seuil_exact,

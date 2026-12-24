@@ -845,6 +845,25 @@ def compute_broadcast_date(now: datetime) -> str:
     return day.isoformat()
 
 
+def secours_perime(now: datetime, last_run_date: str | None) -> bool:
+    """Vrai si ce run de secours arrive pour une rotation déjà faite.
+
+    Le cron GitHub de 23h30 peut arriver presque un jour plus tard : 22 h 43 de
+    retard le 03/12/2026. Il est alors 22h13, `compute_broadcast_date` vise déjà
+    le lendemain, et le garde-fou `last_run_date` ne reconnaît pas la rotation
+    de la veille. Ce jour-là, le secours a fait la rotation suivante 77 min trop
+    tôt et ouvert une alerte accusant cron-job.org, qui avait répondu.
+
+    Un run de secours appartient au dernier 23h30 passé, quel que soit son
+    retard. Si la journée préparée par ce créneau est déjà prête, il n'a rien à
+    faire. Sinon la rotation a vraiment manqué : il continue normalement.
+    """
+    creneau = now.replace(hour=23, minute=30, second=0, microsecond=0)
+    if now < creneau:
+        creneau -= timedelta(days=1)
+    return last_run_date == (creneau.date() + timedelta(days=1)).isoformat()
+
+
 # Fenêtres horaires UTC des 4 blocs (cohérentes avec les schedule_items AzuraCast :
 # A 00:00-06:00, B 06:00-12:00, C 12:00-18:00, D 18:00-24:00).
 # BLOC_D s'arrête à 23h30 : BLOC_E_LOUANGE_NUIT (statique, hors rotation)
@@ -904,6 +923,9 @@ def main() -> None:
     parser.add_argument("--force-advance", action="store_true")
     parser.add_argument("--force-restart", action="store_true",
                         help="redémarre l'AutoDJ même en plein milieu d'un créneau")
+    parser.add_argument("--secours", action="store_true",
+                        help="run du cron GitHub de secours : ne rien faire si la "
+                             "rotation du dernier 23h30 a déjà eu lieu")
     args = parser.parse_args()
 
     config = load_json(Path(args.config))
@@ -930,6 +952,11 @@ def main() -> None:
         state = {"episode_index": 0, "last_run_date": None}
 
     current_index = int(state.get("episode_index", 0))
+
+    if args.secours and secours_perime(datetime.now(timezone.utc),
+                                       state.get("last_run_date")):
+        print(f"Secours sans objet : la journée du {state['last_run_date']} est déjà prête.")
+        return
 
     if state.get("last_run_date") == broadcast_date and not args.force_advance:
         ep = episodes[current_index]

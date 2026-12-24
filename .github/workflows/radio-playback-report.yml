@@ -1,10 +1,14 @@
 name: Rapport Diffusion Radio
 
 # ──────────────────────────────────────────────────────────────
-# Chaque nuit à 00h15 UTC, génère le rapport de diffusion de la
-# veille : pour chaque titre joué, durée réelle vs durée du
+# Chaque jour, génère le rapport de diffusion de la veille (prévu à
+# 01h00 UTC, en pratique plusieurs heures plus tard) : pour chaque titre joué, durée réelle vs durée du
 # fichier. Les titres coupés et les trous d'antenne sont signalés.
 # Le rapport est committé dans Radio/logs/ pour consultation.
+#
+# Rattrape aussi les rapports manquants des 3 derniers jours : quand
+# le cron arrive après minuit, « hier » a changé et la journée prévue
+# n'est jamais traitée. C'est ainsi que le 02/12/2026 a été perdu.
 # ──────────────────────────────────────────────────────────────
 on:
   schedule:
@@ -38,12 +42,21 @@ jobs:
       - name: Générer le rapport
         env:
           AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
+          JOUR: ${{ inputs.date }}
         run: |
-          if [ -n "${{ inputs.date }}" ]; then
-            python Radio/playback_report.py --date "${{ inputs.date }}"
-          else
-            python Radio/playback_report.py
+          if [ -n "$JOUR" ]; then
+            python Radio/playback_report.py --date "$JOUR"
+            exit 0
           fi
+          python Radio/playback_report.py
+          for n in 2 3; do
+            jour=$(date -u -d "$n days ago" +%F)
+            if [ ! -f "Radio/logs/diffusion_$jour.log" ]; then
+              echo "::notice::Rapport du $jour manquant, rattrapage."
+              python Radio/playback_report.py --date "$jour" \
+                || echo "::warning::Rattrapage du $jour impossible."
+            fi
+          done
 
       - name: Committer le rapport
         run: |

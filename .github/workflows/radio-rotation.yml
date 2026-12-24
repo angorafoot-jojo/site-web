@@ -12,13 +12,13 @@ on:
   # Rotation et reset de minuit dépendaient du même déclencheur externe, sans
   # redondance.
   #
-  # Le 'schedule' avait été retiré parce qu'il arrive avec 1 à 5 h de retard
-  # (file d'attente GitHub partagée ; retard mesuré sur ce dépôt : +51 à
-  # +129 min), ce qui faisait démarrer le bloc A bien après 00h00 UTC. Cette
+  # Le 'schedule' avait été retiré parce qu'il arrive en retard (file d'attente
+  # GitHub partagée ; de 51 min à 22 h 43 sur ce dépôt, relevé du 22/12/2026), ce qui faisait démarrer le bloc A bien après 00h00 UTC. Cette
   # objection ne s'applique PAS à un secours : quand le déclencheur principal a
   # fonctionné, le run tardif est un no-op strict, car la rotation est déjà
   # idempotente (`last_run_date == broadcast_date` → return AVANT tout appel
-  # API, cf. azuracast_rotation_4_blocs.py). Un retard n'a donc aucun effet.
+  # API, cf. azuracast_rotation_4_blocs.py), et `--secours` couvre les retards
+  # qui débordent sur la soirée suivante (voir secours_perime).
   # Il n'agit que si la rotation manque réellement — et là, du contenu frais
   # avec quelques heures de retard vaut mieux que 3 jours de contenu périmé.
   schedule:
@@ -54,10 +54,13 @@ jobs:
       - name: Lancer la rotation
         env:
           AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
+          # Un cron GitHub peut arriver près d'un jour en retard (22 h 43 le
+          # 03/12/2026) : --secours lui fait reconnaître la rotation déjà faite.
+          SECOURS: ${{ github.event_name == 'schedule' && '--secours' || '' }}
         run: |
           python Radio/azuracast_rotation_4_blocs.py \
             --config Radio/azuracast_rotation_config_option_a.example.json \
-            --state Radio/azuracast_rotation_state.json
+            --state Radio/azuracast_rotation_state.json $SECOURS
 
       - name: Sauvegarder l'état dans le repo
         id: sauvegarde
