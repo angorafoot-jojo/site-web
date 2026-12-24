@@ -111,7 +111,7 @@ fenêtre en fin de journée, en lisant `plans/plan_<J+1>.json`).
 les renvoie pas : le titre d'avant paraît suivi d'un trou. Preuve et compte à jour :
 
 ```bash
-python3 Radio/verifier_trous_minuit.py    # « … ne prouve pas qu'il était rempli : 0 » attendu
+python3 Radio/verifier_trous_minuit.py    # attendu : 1, le 02/12/2026 (aucun journal serveur cette nuit-là)
 ```
 
 Depuis ce correctif, `playback_report.py` écrit `🎵 PUIS JINGLES DE TRANSITION` à la place. Un
