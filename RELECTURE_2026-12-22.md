@@ -1,7 +1,7 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Neuf PR attendent ta décision**, toutes sur le site. Les trois de la radio sont fusionnées : la 41
+**Dix PR attendent ta décision** : neuf sur le site, et la 42, une correction de texte sur la radio. Trois autres PR de la radio sont fusionnées : la 41
 (jingles de minuit, le 22/12), la 31 (faux trou de minuit) et la 32 (crons en retard), le 24/12.
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
@@ -60,6 +60,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
+| libre | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | aucun |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
@@ -193,11 +194,8 @@ Attendre 14 nuits avant de conclure, car le 19/12 affichait déjà 00:03:20 avec
 **Ce qui change** : une tâche de secours lancée avec un jour de retard ne déclenche plus de fausse
 alerte, et un rapport manquant est rattrapé le lendemain. La fusion a fermé l'alerte 30, qui était fausse.
 
-**Il reste** à récupérer le rapport manquant du 2 décembre :
-
-```bash
-gh workflow run radio-playback-report.yml -f date=2026-12-02
-```
+Le rapport manquant du 2 décembre a été récupéré le 24/12. Il affiche un « TROU » à minuit que rien ne
+permet de confirmer ni d'écarter : aucun journal du serveur n'a été capturé cette nuit-là.
 
 **État de la radio au 22/12** : 28 rotations sur 28 et 28 remises à zéro sur 28 à l'heure ; aucun
 message en double sur 25 jours de rapports.
