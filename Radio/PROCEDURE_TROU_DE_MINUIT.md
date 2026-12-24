@@ -6,6 +6,54 @@ du §5 avant d'agir : les rapports s'accumulent et les fréquences bougent.
 
 ---
 
+## 0. ⚠️ Conclusion du 22/12/2026 — ce trou n'a jamais été un silence
+
+**Lire ce paragraphe avant tout le reste.** Les §1 à §7 cherchent à couvrir un silence de
+~2 min. Ce silence n'existe pas : pendant tout l'intervalle, le serveur joue les jingles de
+`000_TRANSITION`. C'est l'historique d'AzuraCast qui ne les journalise pas.
+
+Journal de Liquidsoap, nuit du 20/12, que le rapport signalait « TROU APRÈS +281 s » :
+
+```
+00:01:30  PANIC (redémarrage de l'AutoDJ)
+00:01:37  Prepared  jingle_avant_message_04       ← seul titre vu par le rapport
+00:01:47  Prepared  jingles_de_transition_1
+00:03:22  ended     jingles_de_transition_1   →   Prepared jingles_de_transition_2
+00:04:51  ended     jingles_de_transition_2   →   Prepared jingles_de_transition_1
+00:06:27  ended     jingles_de_transition_1   →   Prepared pqe_j8 (message du jour)
+```
+
+| Mesuré le 22/12/2026 sur 89 rapports (22/09 → 20/12) | |
+|---|---|
+| Journées avec un « trou » entre 00:00 et 00:05 | 18 |
+| … dont le serveur ne prouve pas qu'il était rempli | **0** |
+| Vraie coupure au redémarrage (PANIC → reprise) | 4 à 12 s |
+
+Reproduire : `python3 Radio/verifier_trous_minuit.py` (lecture seule, sans clé d'API).
+
+**Le changement du 01/12/2026 (créneau de 2 à 5 min) reposait donc sur une prémisse fausse.**
+Il n'a supprimé aucun silence, et il a un coût : le message du jour commence plus tard.
+
+| Début du message du jour | Nuits | Médiane | Extrêmes |
+|---|---|---|---|
+| Avant (22/09–14/10 et 25/11–30/11) | 29 | **00:03:30** | 00:01:47 – 00:05:43, plus une nuit à 01:04 |
+| Après (01/12–20/12) | 19 | **00:06:09** | 00:03:20 – 00:07:02 |
+
+**Annulé le 22/12/2026 à 16h13 UTC**, sur décision de Jonathan : `000_TRANSITION` est revenue à
+00:00–00:02 et `BLOC_A` commence à 00:02. Relu sur le serveur : `0->2` et `2->559`, et aucun autre
+champ des 21 playlists n'a changé. Le code suit dans la PR 41 (`EXPECTED_SLOTS`).
+**Reste à mesurer** : le début du message devrait revenir vers 00:03:30. Pas avant 14 nuits.
+Les §4 à §7 décrivent le passage à 5 min : ils ne sont plus à appliquer.
+
+**Ce qui n'est pas prouvé :** le journal montre que ces fichiers sont lus et décodés. Personne
+n'a écouté l'antenne à cette heure pour confirmer qu'ils sont audibles.
+
+**La leçon :** le §1.3 établissait déjà que la playlist jouait sans être journalisée. Il
+suffisait d'en déduire que le « trou » mesuré *par ce même journal* pouvait être un artefact.
+Avant de corriger une anomalie, vérifier que l'instrument qui la mesure la voit vraiment.
+
+---
+
 ## 1. Ce que la mesure a changé dans le diagnostic
 
 Cette procédure devait appliquer une recommandation simple : *« allonger `000_TRANSITION` de

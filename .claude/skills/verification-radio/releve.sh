@@ -53,8 +53,9 @@ run "ls Radio/logs/diffusion_*.log | sed -n '1p;\$p'"
 run "awk 'FNR==4' Radio/logs/diffusion_*.log | tail -10"
 run "grep -h '^État :' Radio/logs/diffusion_*.log | sed -E 's/·.*//' | sort | uniq -c"
 
-section "D. LES DEUX ANOMALIES STRUCTURELLES — antérieures à la panne du déclencheur,
-   à rapporter sur le dénominateur du bloc C, jamais seules"
+section "D. LE « TROU » DE MINUIT — rempli par des jingles non journalisés (22/12/2026).
+   Seule la 1re commande compte ; les suivantes décrivent les rapports antérieurs."
+run "python3 Radio/verifier_trous_minuit.py"
 run "for f in Radio/logs/diffusion_*.log; do grep -qE '^00:0[0-4]:.*(TROU APRÈS|COUPÉ)' \"\$f\" && echo \"\$f\"; done | wc -l"
 # Le compte ci-dessus est DILUÉ : pendant les 40 nuits de panne (17/10→24/11/2026)
 # le reset tombait à 03h-05h et ne pouvait pas créer de trou à minuit. Le chiffre

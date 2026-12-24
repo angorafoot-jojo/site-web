@@ -11,7 +11,41 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 
 ---
 
-## 0. État au 29/11/2026 — à relire avant toute intervention
+## 0. État au 22/12/2026 — à relire avant toute intervention
+
+> | Relevé du 22/12/2026 à 05h08 UTC | Résultat |
+> |---|---|
+> | Rotation (prévue 23h30), nuits du 24→25/11 au 21→22/12 | **28 sur 28** en `workflow_dispatch`, succès, entre 23:30:52 et 23:31:03 |
+> | Reset (prévu 00h00), mêmes nuits | **28 sur 28**, succès, entre 00:01:07 et 00:01:18 |
+> | Garde de frontière | **81 sur 81** (3 par jour), succès, aucun doublon retiré |
+> | Doubles messages, rapports du 25/11 au 20/12 | **0** en 25 jours |
+> | Rapport manquant | le **02/12** (voir plus bas) |
+>
+> Reproduire : `gh run list --workflow radio-rotation.yml --event workflow_dispatch --created ">=2026-11-24T23:15:00Z" --limit 200`
+>
+> 🟢 **Le « trou de minuit » n'est pas un silence** (établi le 22/12/2026). Les jingles de
+> `000_TRANSITION` le remplissent, mais l'historique d'AzuraCast ne les journalise pas.
+> 18 journées concernées sur 89, **0 sans preuve de diffusion**. Le rapport affiche désormais
+> « 🎵 PUIS JINGLES DE TRANSITION » et ne le compte plus. Le créneau, élargi à 5 min le 01/12
+> pour rien, est revenu à 2 min le 22/12 à 16h13 UTC. Détail :
+> [`PROCEDURE_TROU_DE_MINUIT.md`](PROCEDURE_TROU_DE_MINUIT.md) §0.
+>
+> 🟢 **« Dernière louange tronquée » : même explication.** Les 25 coupures relevées autour de
+> minuit tombent toutes au redémarrage de l'AutoDJ, prévu ; les vides qui suivent sont remplis
+> par les mêmes jingles. Un seul vide reste sans preuve (31/10, +94 s, pendant la panne).
+>
+> 🟠 **Deux ratés, dus au retard des crons GitHub** (jusqu'à 22 h 43) :
+> - le **03/12**, le cron de secours *de la veille* est arrivé à 22h13. Il a fait la rotation du
+>   lendemain 77 min trop tôt et ouvert l'issue 30, qui accuse cron-job.org à tort ;
+> - le rapport du **02/12** n'a jamais été écrit : le job, parti après minuit le surlendemain,
+>   visait déjà un autre jour.
+>
+> Correctif des deux : branche `fix/radio-crons-en-retard`.
+
+### État au 29/11/2026 (historique)
+
+> ⚠️ Les passages ci-dessous sur le « trou du redémarrage de minuit » et la « dernière louange
+> tronquée » sont **périmés** : voir le bloc du 22/12 ci-dessus.
 
 > 🟢 **Le déclencheur externe est rétabli depuis le 24/11/2026**, après 40 nuits de panne.
 > Les 2 jobs cron-job.org historiques ont refusé de se réactiver : ils ont été **remplacés
