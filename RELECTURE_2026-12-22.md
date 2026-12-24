@@ -1,7 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Onze PR attendent ta décision.** Une douzième, la 41 (jingles de minuit), est déjà fusionnée : voir §3.
+**Dix PR attendent ta décision.** Deux sont déjà fusionnées : la 41 (jingles de minuit, le 22/12) et la 31
+(faux trou de minuit, le 24/12).
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
@@ -49,7 +50,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | Ordre | PR | Sujet | Risque |
 |---|---|---|---|
 | ✅ fusionnée le 22/12 | [41](https://github.com/angorafoot-jojo/site-web/pull/41) | Radio : jingles de minuit à 2 minutes | — |
-| libre | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | faible, ne touche que le rapport |
+| ✅ fusionnée le 24/12 | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | — |
 | libre | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | faible |
 | 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
 | 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
@@ -184,7 +185,8 @@ et 00:07 UTC lèverait le dernier doute.
 **Ce qui change** : le contrôle quotidien attend de nouveau 2 minutes de jingles, comme AzuraCast.
 Fusionnée le 22/12 à 16h38 UTC ; le contrôle, relancé sur `main` juste après, réussit.
 
-**À vérifier** : le premier message devrait recommencer vers 00:03:30. Attendre 14 nuits avant de conclure.
+**À vérifier** : le premier message devrait recommencer vers 00:03:30. Première nuit, le 23/12 : 00:03:40.
+Attendre 14 nuits avant de conclure, car le 19/12 affichait déjà 00:03:20 avec l'ancien réglage.
 
 ### PR 32 — Radio, les tâches en retard
 
