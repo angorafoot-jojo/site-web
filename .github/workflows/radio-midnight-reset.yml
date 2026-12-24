@@ -1,19 +1,19 @@
 name: Reset AutoDJ à Minuit
 
 # Déclenché par cron-job.org à 00h00 UTC pile via l'API workflow_dispatch.
-# But : forcer Liquidsoap à redémarrer juste avant le début de BLOC_A (00h05),
+# But : forcer Liquidsoap à redémarrer juste avant le début de BLOC_A (00h02),
 # ce qui remet tous les pointeurs de playlists séquentielles à la position 1.
 # Résultat garanti : BLOC_A démarre sur jingle → message, comme B/C/D.
 #
-# Côté AzuraCast (en place, créneaux du 01/12/2026) :
-#   1. Playlist "000_TRANSITION" de 00h00 à 00h05 UTC, 3 jingles de station :
+# Côté AzuraCast (en place, créneaux du 22/12/2026) :
+#   1. Playlist "000_TRANSITION" de 00h00 à 00h02 UTC, 3 jingles de station :
 #      couvre le redémarrage.
-#   2. BLOC_A commence à 00h05 UTC.
+#   2. BLOC_A commence à 00h02 UTC.
 #
 # Ordre d'exécution chaque nuit :
 #   23h30 UTC — cron-job.org → radio-rotation.yml (construit les 4 blocs)
 #   00h00 UTC — cron-job.org → radio-midnight-reset.yml (restart + clear queue)
-#   00h05 UTC — BLOC_A démarre depuis la position 1
+#   00h02 UTC — BLOC_A démarre depuis la position 1
 
 on:
   workflow_dispatch:        # Déclencheur PRINCIPAL : cron-job.org à 00h00 UTC
