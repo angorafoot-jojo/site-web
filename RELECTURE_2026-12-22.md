@@ -1,8 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Dix PR attendent ta décision.** Deux sont déjà fusionnées : la 41 (jingles de minuit, le 22/12) et la 31
-(faux trou de minuit, le 24/12).
+**Neuf PR attendent ta décision**, toutes sur le site. Les trois de la radio sont fusionnées : la 41
+(jingles de minuit, le 22/12), la 31 (faux trou de minuit) et la 32 (crons en retard), le 24/12.
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
@@ -51,7 +51,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 |---|---|---|---|
 | ✅ fusionnée le 22/12 | [41](https://github.com/angorafoot-jojo/site-web/pull/41) | Radio : jingles de minuit à 2 minutes | — |
 | ✅ fusionnée le 24/12 | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | — |
-| libre | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | faible |
+| ✅ fusionnée le 24/12 | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | — |
 | 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
 | 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
 | 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
@@ -191,9 +191,9 @@ Attendre 14 nuits avant de conclure, car le 19/12 affichait déjà 00:03:20 avec
 ### PR 32 — Radio, les tâches en retard
 
 **Ce qui change** : une tâche de secours lancée avec un jour de retard ne déclenche plus de fausse
-alerte, et un rapport manquant est rattrapé le lendemain. La fusion ferme l'alerte 30, qui était fausse.
+alerte, et un rapport manquant est rattrapé le lendemain. La fusion a fermé l'alerte 30, qui était fausse.
 
-**Après la fusion**, tu peux récupérer le rapport manquant du 2 décembre :
+**Il reste** à récupérer le rapport manquant du 2 décembre :
 
 ```bash
 gh workflow run radio-playback-report.yml -f date=2026-12-02
