@@ -61,7 +61,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
 | libre | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | aucun |
-| libre | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | faible ; alerte pas encore essayée pour de vrai |
+| libre | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | faible ; alerte essayée pour de vrai le 24/12 |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
