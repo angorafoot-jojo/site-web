@@ -296,52 +296,6 @@
     }
     .radio-back:hover { color: rgba(255,255,255,.8); }
 
-    /* ── Programs section ─── */
-    .radio-programs {
-      background: rgba(255,255,255,.04);
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding: 3rem 1.5rem;
-    }
-    .radio-programs-inner {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .radio-programs h2 {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-    .program-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-    .program-card {
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-    }
-    .program-time {
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: var(--gold-light);
-      margin-bottom: .4rem;
-    }
-    .program-name {
-      font-size: .95rem;
-      font-weight: 600;
-      color: rgba(255,255,255,.85);
-      margin-bottom: .25rem;
-    }
-    .program-desc {
-      font-size: .78rem;
-      color: rgba(255,255,255,.4);
-      line-height: 1.45;
-    }
-
     @media (max-width: 600px) {
       .radio-big-play { width: 112px; height: 112px; }
       .radio-station-name { font-size: clamp(1.8rem, 8vw, 2.5rem); }

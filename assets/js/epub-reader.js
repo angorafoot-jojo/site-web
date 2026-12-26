@@ -415,17 +415,7 @@
 
     /* Focus trap */
     overlay.addEventListener('keydown', function(e) {
-      if (e.key !== 'Tab') return;
-      var focusable = Array.from(overlay.querySelectorAll(
-        'button:not([disabled]), a[href], select, input, [tabindex]:not([tabindex="-1"])'
-      ));
-      if (!focusable.length) return;
-      var first = focusable[0], last = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-      } else {
-        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
-      }
+      if (e.key === 'Tab') window.EduRoyaume.trapFocus(overlay, e);
     });
 
     /* Swipe sur le conteneur (fallback) */

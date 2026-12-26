@@ -37,11 +37,11 @@
   min-height: 420px;
 }
 /* Une classe par image : une diapositive ajoutée = une ligne ici */
-.vslide-img--agneau { background-image: url("../../images/carousel/slide1-agneau.png"); }
+.vslide-img--agneau { background-image: url("../../images/carousel/slide1-agneau.webp"); }
 .vslide-img--epoux  { background-image: url("../../images/carousel/slide2-epoux.jpg"); }
 .vslide-img--sortez { background-image: url("../../images/carousel/slide3-sortez.jpg"); }
 .vslide-img--ble    { background-image: url("../../images/carousel/slide4-ble.jpg"); }
-.vslide-img--sunset { background-image: url("../../images/carousel/slide5-sunset.jpg"); }
+.vslide-img--sunset { background-image: url("../../images/carousel/slide5-sunset.webp"); }
 .vslide-content {
   display: flex;
   flex-direction: column;

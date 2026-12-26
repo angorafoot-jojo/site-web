@@ -197,7 +197,7 @@
     var dl = (currentIdx >= 0 && currentIdx < allRows.length)
       ? allRows[currentIdx].querySelector('.ar-dl') : null;
     var dlHtml = dl
-      ? ' — <a href="' + dl.href + '" target="_blank" rel="noopener noreferrer">Télécharger</a>'
+      ? ' — <a href="' + esc(dl.href) + '" target="_blank" rel="noopener noreferrer">Télécharger</a>'
       : '';
     setStatus('error', '⚠️ Fichier indisponible' + dlHtml);
     setPlayingRow(-1);

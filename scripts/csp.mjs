@@ -51,7 +51,7 @@ export const DIRECTIVES = [
      o<id>.ingest.us.sentry.io — le label « us » s'intercale, et le motif
      plus étroit ne correspond pas. Ne pas resserrer sans vérifier la
      console sur une page réelle. */
-  ['connect-src', "'self'", 'parole-prophetique-fm.levangileduroyaume.com', 'api.rss2json.com', '*.sentry.io'],
+  ['connect-src', "'self'", 'parole-prophetique-fm.levangileduroyaume.com', '*.sentry.io'],
   ['object-src',  "'none'"],
   ['base-uri',    "'self'"],
   ['form-action', "'none'"],

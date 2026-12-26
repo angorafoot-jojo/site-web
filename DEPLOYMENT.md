@@ -184,7 +184,7 @@ Le site ne contient aucune variable d'environnement secrète. Toutes les URLs so
 | Ce qui peut changer | Où modifier |
 |---------------------|-------------|
 | URL audio Backblaze | `assets/data/audios.json` et `assets/data/podcasts.json` |
-| URL stream radio | `assets/data/radio-schedule.json` et `assets/js/nav.js` |
+| URL stream radio | `index.html` et `radio.html` (`listen/evangile_du_royaume/radio.mp3`) |
 | Système radio (blocs, scripts, API) | voir [`Radio/README.md`](Radio/README.md) |
 | Version cache des assets (`?v=`) | `<link>`/`<script>` dans les `*.html` (voir section 4) |
 | Contenu (livres, articles…) | `assets/data/*.json` |
