@@ -338,6 +338,8 @@ Aucune modification ne doit augmenter la complexité globale sans justification 
 
 La migration issue de l'audit de juin 2026 est **terminée** (68 tâches soldées — voir `tasks.json`, se fier au `status` de chaque tâche, pas au bloc `summary` périmé) : données en JSON, header/footer injectés par `nav.js`, lazy-load EPUB, player audio mutualisé, CDN Backblaze B2, CI/CD GitHub Actions, schema.org, OpenGraph complet. Le formulaire Formspree a été **supprimé** (contact = email direct `nousecrire@levangileduroyaume.com`). **Ne pas re-signaler ces anciens problèmes.**
 
+**Travaux des 21 et 22/12/2026 : `RELECTURE_2026-12-22.md`.** Tout le code est fusionné et en ligne depuis le 26/12/2026, vérifié sous Chrome après chaque fusion : les mentions « vérifié en local seulement » datées des 21 et 22/12 ci-dessous sont donc levées pour Chrome. Safari et iPhone restent à tester.
+
 **Audit du site (hors Radio) du 28/11/2026 : `AUDIT_SITE_2026-11-28.md`** — 3 bloquants, 7 importants, 5 moyens, 14 mineurs, chiffres reproductibles. Les entrées ci-dessous n'en reprennent que les lignes déjà suivies ici.
 
 ### Dette technique connue — à traiter dans l'ordre

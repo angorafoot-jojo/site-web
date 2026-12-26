@@ -4,11 +4,15 @@ Ce document décrit les étapes pour mettre le site en production, configurer le
 
 ---
 
-## 1. Configuration DNS (déjà fait — référence)
+## 1. Configuration DNS (à faire)
 
-> ✅ Le domaine custom `levangileduroyaume.com` est **déjà configuré et en HTTPS**. Cette section sert de référence en cas de migration de registrar ou de réinstallation.
+> ⚠️ **Pas encore fait.** Au 22/12/2026, `levangileduroyaume.com` affiche l'ancien site WordPress et
+> aucun domaine n'est saisi dans GitHub Pages. Le nouveau site est à l'adresse
+> `angorafoot-jojo.github.io/site-web/`. Vérifier : `gh api repos/angorafoot-jojo/site-web/pages -q .cname`
+> (vide = pas fait). Suivre la « Checklist avant bascule du domaine » de `CLAUDE.md` §18, et
+> **ne pas toucher au sous-domaine de la radio**.
 
-Le fichier `CNAME` est présent dans le repo (`levangileduroyaume.com`). Les enregistrements DNS chez le registrar :
+Le fichier `CNAME` est présent dans le repo (`levangileduroyaume.com`). Les enregistrements DNS à créer chez le registrar :
 
 ### Enregistrements à ajouter
 
@@ -118,7 +122,7 @@ l'ancienne version. Sans changement d'URL, une partie des visiteurs verrait l'an
 - [ ] Lecteur audio testé sur iOS Safari (si modifié)
 
 ### Production
-- [ ] HTTPS actif (domaine custom déjà configuré)
+- [ ] HTTPS actif, une fois le domaine basculé
 - [ ] `sync-assets` et `generate-pages` relancés si CSS/JS modifié (voir section 4)
 - [ ] Radio joue correctement
 - [ ] Un EPUB s'ouvre dans le lecteur

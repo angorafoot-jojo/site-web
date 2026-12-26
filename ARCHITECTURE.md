@@ -174,6 +174,9 @@ EPUB.js et JSZip sont **lazy-loadés** : ils ne sont téléchargés que lorsque 
 
 ### Lecteur EPUB — Compatibilité navigateurs (T66)
 
+⚠️ Relevé fait à la main mi-2026. Le lecteur a été retravaillé en décembre 2026 et n'a été
+revérifié **que sous Chromium** (73 livres et articles). Safari et Firefox restent à retester.
+
 | Navigateur | Statut | Notes |
 |------------|--------|-------|
 | Chrome desktop | ✅ Fonctionnel | Référence de développement |
@@ -184,7 +187,7 @@ EPUB.js et JSZip sont **lazy-loadés** : ils ne sont téléchargés que lorsque 
 
 **Mitigation sur Safari iOS** :
 - epub.js 0.3.93 est la version la plus stable disponible sur CDN jsDelivr.
-- L'auto-recovery (T47) efface la position sauvegardée si l'ouverture échoue, évitant les boucles d'erreur.
+- Si la position enregistrée est invalide, elle est effacée et le livre s'ouvre au début (T47). Un EPUB introuvable, lui, ne l'efface pas.
 - Le lien PDF de secours (`btn-reader-dl`) reste toujours accessible en cas d'échec EPUB.
 
 ### Autres limitations
