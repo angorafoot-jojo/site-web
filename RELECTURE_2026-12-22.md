@@ -1,9 +1,9 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Dix PR attendent ta décision** : neuf sur le site, et la 42, une correction de texte sur la radio. Quatre autres PR de la radio
-sont fusionnées : la 41 (jingles de minuit) le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12,
-la 43 (le rapport prévient quand il échoue) le 26/12.
+**Neuf PR attendent ta décision, toutes sur le site.** Les cinq PR de la radio sont fusionnées : la 41 (jingles de minuit)
+le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
+et la 42 (texte) le 26/12.
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
@@ -54,6 +54,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 24/12 | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | — |
 | ✅ fusionnée le 24/12 | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | — |
 | ✅ fusionnée le 26/12 | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | — |
+| ✅ fusionnée le 26/12 | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | — |
 | 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
 | 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
 | 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
@@ -62,7 +63,6 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
-| libre | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | aucun |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
