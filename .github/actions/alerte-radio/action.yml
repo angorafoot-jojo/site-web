@@ -1,0 +1,54 @@
+name: Alerte radio
+description: >
+  Ouvre une issue quand une tâche de la radio échoue, ou commente celle qui est
+  déjà ouverte sur le même sujet. Le rappel compte : une issue ouverte et muette
+  a déjà caché 32 nuits de panne (AUDIT_2026-11-17.md §3.4).
+
+inputs:
+  github-token:
+    description: Token pour créer l'issue (permission `issues` en écriture)
+    required: true
+  sujet:
+    description: Label propre à cette tâche. Ne jamais le partager, sinon une alerte en cache une autre
+    required: true
+  titre:
+    description: Titre de l'issue, sans date
+    required: true
+  message:
+    description: Ce qui a échoué, la conséquence et quoi faire (Markdown)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/github-script@v7
+      env:
+        SUJET: ${{ inputs.sujet }}
+        TITRE: ${{ inputs.titre }}
+        MESSAGE: ${{ inputs.message }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const { SUJET, TITRE, MESSAGE } = process.env;
+          const depot = { owner: context.repo.owner, repo: context.repo.repo };
+          const labels = ['radio', 'alerte', SUJET];
+          const jour = new Date().toISOString().slice(0, 10);
+          const lien = `👉 [Log du run](${context.serverUrl}/${depot.owner}/${depot.repo}/actions/runs/${context.runId})`;
+
+          const ouvertes = await github.rest.issues.listForRepo({
+            ...depot, state: 'open', labels: labels.join(','),
+          });
+          if (ouvertes.data.length > 0) {
+            const numero = ouvertes.data[0].number;
+            await github.rest.issues.createComment({
+              ...depot, issue_number: numero,
+              body: `⚠️ **${jour} — nouvel échec**\n\n${MESSAGE}\n\n${lien}`,
+            });
+            console.log(`Alerte déjà ouverte (issue ${numero}) : échec ajouté en commentaire.`);
+            return;
+          }
+          await github.rest.issues.create({
+            ...depot, labels,
+            title: `⚠️ ${TITRE} (${jour})`,
+            body: `${MESSAGE}\n\n${lien}\n\n---\n\n**Fermer cette issue une fois le problème réglé.**`,
+          });

@@ -1,13 +1,15 @@
 """Tests de la section « réel vs prévu » du rapport de diffusion.
 Fonctions pures uniquement (aucun appel réseau)."""
 import os
+import subprocess
 import sys
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 
 import pytest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+import playback_report
 from playback_report import (norm_title, build_plan_section, build_health_section,
                              build_report, _window_bounds,
                              classify_server_line, parse_server_events,
@@ -959,3 +961,40 @@ def test_transition_interrompue_par_le_redemarrage():
 def test_un_autre_titre_non_journalise_ne_passe_pas_pour_une_transition():
     texte = JOURNAL_MINUIT.replace("jingles_de_transition_", "psaumes_02")
     assert transition_intervals(texte) == []
+
+
+# ── Un rapport impossible doit se voir ──────────────────────────────────────
+# Jusqu'au 24/12/2026, le script finissait par `sys.exit(0)` quoi qu'il arrive :
+# sans clé d'API, la tâche s'affichait en vert et aucun rapport n'était écrit.
+
+# Une date récente : le script supprime les rapports de plus de 90 jours.
+HIER = datetime.now(timezone.utc).date() - timedelta(days=1)
+
+
+def lancer_main(monkeypatch, tmp_path, historique):
+    monkeypatch.setenv("AZURACAST_API_KEY", "cle")
+    monkeypatch.setattr(playback_report, "fetch_history", lambda *a: historique)
+    monkeypatch.setattr(sys, "argv", [
+        "playback_report.py", "--date", HIER.isoformat(),
+        "--output-dir", str(tmp_path / "logs"), "--plans-dir", str(tmp_path)])
+    return playback_report.main()
+
+
+def test_sans_cle_api_le_script_sort_en_erreur():
+    script = os.path.join(os.path.dirname(__file__), "playback_report.py")
+    env = {k: v for k, v in os.environ.items() if k != "AZURACAST_API_KEY"}
+    assert subprocess.run([sys.executable, script], env=env,
+                          capture_output=True).returncode == 2
+
+
+def test_historique_vide_est_un_echec_et_n_ecrit_rien(monkeypatch, tmp_path):
+    assert lancer_main(monkeypatch, tmp_path, []) == 1
+    assert not (tmp_path / "logs").exists()
+
+
+def test_rapport_genere_est_un_succes(monkeypatch, tmp_path):
+    debut = datetime.combine(HIER, time(10), tzinfo=timezone.utc).timestamp()
+    historique = [{"played_at": debut, "duration": 60, "playlist": "BLOC_B_SERIE_DU_JOUR",
+                   "song": {"title": "un titre"}}]
+    assert lancer_main(monkeypatch, tmp_path, historique) == 0
+    assert (tmp_path / "logs" / f"diffusion_{HIER}.log").exists()

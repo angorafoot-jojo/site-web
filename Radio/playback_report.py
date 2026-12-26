@@ -1396,8 +1396,10 @@ def main() -> int:
 
     history = fetch_history(api_key, day)
     if not history:
-        print(f"Aucune diffusion trouvée pour le {day.isoformat()}.")
-        return 0
+        # Une radio en marche a toujours un historique. S'il est vide, l'antenne
+        # était muette ou AzuraCast a purgé ce jour : aucun rapport ne sera écrit.
+        print(f"ERREUR: aucune diffusion trouvée pour le {day.isoformat()}, rapport non écrit.")
+        return 1
 
     plan = load_plan(day, args.plans_dir)
     # Plan du lendemain : il date la rotation du soir, dont la rafale réseau
@@ -1426,5 +1428,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    main()
-    sys.exit(0)
+    sys.exit(main())

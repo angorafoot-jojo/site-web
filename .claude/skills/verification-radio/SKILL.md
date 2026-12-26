@@ -160,7 +160,7 @@ sans rien créer si une issue ouverte porte **ses** labels. Une issue laissée o
 donc la radio aveugle sur son sujet : `#16` a bâillonné cinq workflows pendant **68 jours**,
 `#18` a tenu 11 occurrences. Sortie vide = alertes réarmées. Sinon : traiter, **puis fermer**.
 
-Sujets en usage : `flux`, `garde`, `remplissage`, `fondus`, `capture` (avec `radio`+`alerte`),
+Sujets en usage : `flux`, `garde`, `remplissage`, `fondus`, `capture`, `rapport` (avec `radio`+`alerte`),
 plus `declencheur`, `validation` et `urgent` (avec `radio`).
 
 ### F. JINGLES — ce n'est pas un indicateur de santé
