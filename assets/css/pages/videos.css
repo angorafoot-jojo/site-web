@@ -141,5 +141,6 @@
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 640px) {
       .yt-live-pill { align-self: flex-start; }
+      .series-hd    { flex-wrap: wrap; }
       .yt-cta { flex-direction: column; align-items: flex-start; }
     }

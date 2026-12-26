@@ -151,7 +151,10 @@
 
     /* ══ Responsive ════════════════════════════════════════ */
     @media (max-width: 860px) {
-      .legal-layout { grid-template-columns: 1fr; }
+      /* minmax(0, …) et non 1fr : le sommaire tient sur une seule ligne et
+         défile, mais « 1fr » s'élargit jusqu'à la contenir. La page faisait
+         1 328 px de large sur un téléphone de 375. */
+      .legal-layout { grid-template-columns: minmax(0, 1fr); }
 
       /* Sur mobile le TOC devient un bandeau de liens défilables horizontalement,
          évitant de pousser le contenu trop bas. */

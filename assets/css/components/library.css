@@ -146,7 +146,6 @@
   border-bottom: 1px solid rgba(255,255,255,.07);
   position: sticky; top: 82px; z-index: 90;
 }
-.type-tabs-inner { overflow-x: visible; }
 .type-tab { color: rgba(255,255,255,.5); }
 
 .lib-stat-pills {
