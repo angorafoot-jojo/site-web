@@ -158,10 +158,10 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       max-width: 200px;
     }
-    .pb-series { font-size: .68rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+    .pb-series { font-size: .68rem; color: var(--color-on-dark); margin-top: .1rem; }
     .pb-status { font-size: .65rem; margin-top: .15rem; display: none; }
     .pb-status.is-error   { color: #ff8a80; display: block; }
-    .pb-status.is-loading { color: rgba(255,255,255,.5); display: block; }
+    .pb-status.is-loading { color: var(--color-on-dark); display: block; }
     .pb-status a { color: inherit; text-decoration: underline; }
 
     /* Controls */
@@ -194,7 +194,7 @@
       display: flex; align-items: center; gap: .75rem;
       width: 100%; max-width: 500px;
     }
-    .pb-time { font-size: .68rem; color: rgba(255,255,255,.4); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pb-time { font-size: .68rem; color: var(--color-on-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .pb-bar-wrap {
       flex: 1; height: 4px; background: rgba(255,255,255,.15);
       border-radius: 2px; cursor: pointer; position: relative;
@@ -231,7 +231,7 @@
     .pb-close {
       flex-shrink: 0;
       background: none; border: none; cursor: pointer;
-      color: rgba(255,255,255,.35);
+      color: rgba(255,255,255,.65);
       width: 32px; height: 32px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       transition: color .15s, background .15s;
@@ -255,8 +255,8 @@
     }
 
     /* ── Ligne audio en erreur ───────────────────────────────── */
-    .audio-row.is-error .ar-title { color: #ff8a80; }
-    .audio-row.is-error .ar-play-btn { background: #ff8a80; }
+    .audio-row.is-error .ar-title { color: #B3261E; }
+    .audio-row.is-error .ar-play-btn { background: #B3261E; }
 
     /* ── Bannière "Reprendre depuis..." ─────────────────────── */
     .mp-resume-banner {
@@ -277,9 +277,9 @@
       padding: .35rem .8rem; font-size: .8rem; font-weight: 600;
       cursor: pointer; transition: background .15s, color .15s;
     }
-    .mp-resume-yes { background: var(--gold, #C4892E); color: #fff; }
+    .mp-resume-yes { background: var(--gold-deep); color: #fff; }
     .mp-resume-yes:hover { opacity: .85; }
-    .mp-resume-no:hover { background: var(--gold, #C4892E); color: #fff; }
+    .mp-resume-no:hover { background: var(--gold-deep); color: #fff; }
 
     /* ── Bouton retry dans la barre de statut ────────────────── */
     .pb-retry-btn {

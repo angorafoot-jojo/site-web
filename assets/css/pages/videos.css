@@ -131,7 +131,7 @@
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(196,137,46,.18);
     }
-    .vr-search-input::placeholder { color: rgba(28,28,40,.35); }
+    .vr-search-input::placeholder { color: var(--warm-grey); }
     .vr-count {
       font-size: .8rem;
       color: var(--warm-grey, #888);

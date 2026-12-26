@@ -51,7 +51,7 @@
 
 .yt-cta span {
   font-size: .78rem;
-  color: rgba(255, 255, 255, .45);
+  color: var(--color-on-dark);
 }
 
 /* Bouton du bandeau (podcasts, louange). Il s'appelait .btn-primary, comme

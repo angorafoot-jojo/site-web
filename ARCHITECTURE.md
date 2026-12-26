@@ -62,6 +62,7 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   ├── validate-links.mjs      → Validation liens internes HTML
 │   ├── validate-pages.mjs      → Contenu obligatoire de chaque page
 │   ├── validate-css.mjs        → Variables, animations et images du CSS
+│   ├── mesure-*.js             → Mesures à lancer dans le navigateur (rendu, contraste, débordement)
 │   ├── generate-pages.mjs      → Génération pages individuelles
 │   └── generate-rss.mjs        → Génération flux RSS podcasts
 ├── Radio/                      → Système radio AzuraCast (voir Radio/README.md)

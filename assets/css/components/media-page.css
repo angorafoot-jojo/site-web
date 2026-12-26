@@ -53,7 +53,7 @@
 
 .media-hero-sub {
   font-size: .93rem;
-  color: rgba(255, 255, 255, .55);
+  color: var(--color-on-dark);
   max-width: 420px;
   line-height: 1.6;
 }
