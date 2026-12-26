@@ -21,9 +21,11 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 /
 ├── assets/
 │   ├── css/
-│   │   ├── style.css           → Variables, reset, typographie, layout, navigation, lecteur EPUB (monolithique ~1600 lignes — découpage par responsabilité planifié)
+│   │   ├── style.css           → Socle : polices, variables, reset, typographie, boutons, focus
+│   │   ├── navigation.css      → Ce que nav.js écrit : en-tête, menus, pied de page
 │   │   ├── media-player.css    → Player audio sticky
-│   │   └── pages/              → Styles spécifiques par page (index, livres, audios, radio, nouveau…)
+│   │   ├── components/         → Blocs partagés par plusieurs pages (bibliothèque, lecteur EPUB, onglets…)
+│   │   └── pages/              → Styles d'une seule page
 │   ├── js/
 │   │   ├── main.js             → Navigation, menu mobile, comportements globaux
 │   │   ├── nav.js              → Injection du header/footer (composant partagé)
