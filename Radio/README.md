@@ -19,7 +19,7 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > | Reset (prévu 00h00), mêmes nuits | **28 sur 28**, succès, entre 00:01:07 et 00:01:18 |
 > | Garde de frontière | **81 sur 81** (3 par jour), succès, aucun doublon retiré |
 > | Doubles messages, rapports du 25/11 au 20/12 | **0** en 25 jours |
-> | Rapport manquant | le **02/12** (voir plus bas) |
+> | Rapport manquant | aucun depuis le 24/12 : celui du **02/12** a été récupéré (voir plus bas) |
 >
 > Reproduire : `gh run list --workflow radio-rotation.yml --event workflow_dispatch --created ">=2026-11-24T23:15:00Z" --limit 200`
 >
@@ -37,10 +37,12 @@ Documentation du système de radio automatisée **Parole Prophétique FM** de L'
 > 🟠 **Deux ratés, dus au retard des crons GitHub** (jusqu'à 22 h 43) :
 > - le **03/12**, le cron de secours *de la veille* est arrivé à 22h13. Il a fait la rotation du
 >   lendemain 77 min trop tôt et ouvert l'issue 30, qui accuse cron-job.org à tort ;
-> - le rapport du **02/12** n'a jamais été écrit : le job, parti après minuit le surlendemain,
+> - le rapport du **02/12** n'avait pas été écrit : le job, parti après minuit le surlendemain,
 >   visait déjà un autre jour.
 >
-> Correctif des deux : branche `fix/radio-crons-en-retard`.
+> Corrigé le 24/12/2026 (PR 32), et le rapport du 02/12 régénéré le même jour : 271 titres,
+> 4 messages sur 4, aucun doublon. Il garde un « TROU » de 221 s à 00:01:38, **ni confirmé ni
+> écarté** : aucune capture du journal serveur entre 19h20 le 01/12 et 01h24 le 02/12.
 
 ### État au 29/11/2026 (historique)
 
