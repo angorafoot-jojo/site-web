@@ -261,6 +261,7 @@ l'annulation. Annule toujours en partant de la dernière PR fusionnée.
 | Un audit d'accessibilité complet | L'outil prévu (axe-core) a été refusé par le mode automatique. J'ai mesuré les contrastes, le clavier et les débordements autrement. Un lecteur d'écran n'a pas été essayé |
 | Mesurer le temps de chargement | Mon navigateur de test est ralenti, le chiffre aurait été faux |
 | La fin de la louange de nuit parfois coupée (23h5x) | Connue, peu gênante : le titre suivant enchaîne |
+| Les titres des messages audio sont coupés sur téléphone | Vu le 26/12, ancien : à 375 px, 40 titres sur 42 (Messages audio) et 22 sur 23 (Podcasts) finissent par « … ». Les laisser passer sur deux lignes change l'aspect des listes : à décider |
 
 ---
 
