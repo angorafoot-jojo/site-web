@@ -1,9 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire ce qui a été fait et à savoir ce qui reste.
-**Tout le code est fusionné et en ligne depuis le 26/12.** Une seule PR reste ouverte, la 40, qui ne contient que des
-documents : celui-ci et trois guides mis à jour. Côté site, la 29 et les 33 à 39 sont fusionnées. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
-le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
+**Toutes les PR sont fusionnées depuis le 26/12, et tout le code est en ligne.** Côté site : la 29 et les 33 à 39, puis la 40,
+qui ne contient que des documents (celui-ci et trois guides). Côté radio : la 41 (jingles de minuit) le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
 
 Sauf autre date indiquée, les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
@@ -31,7 +30,9 @@ publication simulée donne 387 fichiers, 0 fichier interne exposé, 0 page manqu
 
 ---
 
-## 2. Comment fusionner
+## 2. Comment les PR ont été fusionnées
+
+Plus rien à fusionner. La méthode reste utile si d'autres PR sont empilées un jour.
 
 ⚠️ **Utilise toujours « Create a merge commit », jamais « Squash and merge ».**
 
@@ -63,7 +64,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | — |
 | ✅ fusionnée le 26/12 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | — |
 | ✅ fusionnée le 26/12 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | — |
-| 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document et trois guides | aucun |
+| ✅ fusionnée en dernier | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document et trois guides | — |
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
