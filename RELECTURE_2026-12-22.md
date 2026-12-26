@@ -191,7 +191,7 @@ sur les très petits téléphones.
 
 **Vérifié en ligne le 26/12** (Chrome) : 18 pages à 320, 375, 768 et 1 280 px, soit 72 relevés, 0 débordement et 0 erreur, contre
 7 débordements juste avant (mesurés en local, sur les deux versions exactes). Rien ne bouge sur ordinateur. Sur téléphone, le
-lien « YouTube » des séries de vidéos passe sous le titre, et l'adresse e-mail de « Qui sommes-nous » tient sur deux lignes.
+lien « YouTube » des séries de vidéos passe sous le titre, et l'adresse e-mail de « Qui sommes-nous » passe sur deux lignes si l'écran est trop étroit.
 
 ### PR 39 — Les textes trop pâles
 
