@@ -103,53 +103,9 @@ Chaque module vérifie la présence de ses dépendances avant de s'activer.
 
 ### Champs spécifiques par type
 
-**books.json / articles.json**
-```json
-{
-  "id": "livre-001",
-  "title": "Titre du livre",
-  "slug": "titre-du-livre",
-  "author": "Auteur",
-  "year": 2023,
-  "type": "book",
-  "source": "local",
-  "epub": "assets/books/titre-du-livre.epub",
-  "pdf": "https://...",
-  "series": "Série",
-  "tags": ["tag1", "tag2"],
-  "summary": "Résumé court (optionnel)"
-}
-```
-
-**audios.json / podcasts.json**
-```json
-{
-  "id": "audio-001",
-  "title": "Titre du message",
-  "slug": "titre-du-message",
-  "date": "2024-01-15",
-  "type": "audio",
-  "source": "backblaze",
-  "url": "https://f005.backblazeb2.com/...",
-  "series": "Série",
-  "duration": "45:30"
-}
-```
-
-**videos.json**
-```json
-{
-  "id": "video-001",
-  "title": "Titre de la vidéo",
-  "slug": "titre-de-la-video",
-  "date": "2024-01-15",
-  "type": "video",
-  "source": "youtube",
-  "youtube_id": "dQw4w9WgXcQ",
-  "series": "Série",
-  "meta": "Mots-clés supplémentaires pour la recherche"
-}
-```
+Un exemple exact par fichier, avec les champs obligatoires, se trouve dans
+[CONTENT_GUIDE.md](CONTENT_GUIDE.md). Les règles appliquées par la CI sont dans la constante
+`SCHEMAS` de `scripts/validate-data.mjs`, qui fait foi.
 
 ---
 

@@ -51,7 +51,7 @@
     })
     .catch(function (e) {
       var grid = document.getElementById('cantique-grid');
-      if (grid) grid.innerHTML = '<p style="padding:2rem;text-align:center;color:rgba(255,255,255,.5)">Impossible de charger les cantiques.</p>';
+      if (grid) grid.innerHTML = '<p class="etat-vide">Impossible de charger les cantiques.</p>';
       console.error('louange.json load error:', e);
     });
 })();

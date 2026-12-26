@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: img.youtube.com; frame-src www.youtube.com www.youtube-nocookie.com drive.google.com; media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com; connect-src 'self' parole-prophetique-fm.levangileduroyaume.com api.rss2json.com *.sentry.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bibliothèque — Livres | L'Évangile du Royaume</title>
   <meta name="description" content="57 livres d'enseignements bibliques à lire directement sur le site. Prophétie, eschatologie, vie chrétienne, ministère et plus.">
@@ -12,8 +13,10 @@
   <meta property="og:description" content="57 livres d'enseignements bibliques à lire directement sur le site. Prophétie, eschatologie, vie chrétienne, ministère et plus.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png" href="assets/images/favicon.png" sizes="32x32">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/pages/livres.css?v=contrast-aa-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=90784990">
+  <link rel="stylesheet" href="assets/css/components/library.css?v=cecd4308">
+  <link rel="stylesheet" href="assets/css/components/epub-reader.css?v=f41075f0">
+  <link rel="stylesheet" href="assets/css/pages/livres.css?v=a74efee6">
   <meta property="og:image" content="https://levangileduroyaume.com/assets/images/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -33,7 +36,7 @@
   </script>
 </head>
 <body data-page="livres">
-<script src="assets/js/nav.js"></script>
+<script src="assets/js/nav.js?v=2dd0d1b0"></script>
 
 <!-- ════════════════════ MAIN ════════════════════ -->
 <main id="main-content">
@@ -51,7 +54,7 @@
               <svg width="14" height="14"><use href="#icon-book-open"/></svg>
               57 livres disponibles
             </span>
-            <span class="lib-stat-pill" style="background:rgba(196,137,46,.2);border-color:rgba(196,137,46,.35);color:#E4A84A">
+            <span class="lib-stat-pill lib-stat-pill--gratuit">
               Gratuit · Accès libre
             </span>
           </div>
@@ -64,7 +67,7 @@
   <!-- LIRE TABS (sticky) -->
   <div class="lire-tabs-bar">
     <div class="container">
-      <div style="display:flex;gap:0">
+      <div class="lire-tabs-inner">
         <a href="articles.html" class="lire-tab">
           <svg width="15" height="15"><use href="#icon-article"/></svg>
           Articles & Méditations
@@ -204,7 +207,7 @@
       <h3>Aperçu non disponible en local</h3>
       <p>Ce livre est hébergé sur le serveur du ministère. Il sera pleinement lisible une fois le site mis en ligne.</p>
       <div class="reader-error-actions">
-        <a id="error-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none">
+        <a id="error-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <svg width="15" height="15"><use href="#icon-external"/></svg>
           Ouvrir le PDF
         </a>
@@ -216,10 +219,10 @@
 
 </div>
 
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/utils.js"></script>
-<script src="assets/js/book-catalogue.js"></script>
-<script src="assets/js/epub-reader.js"></script>
-<script src="assets/js/pages/livres-init.js"></script>
+<script src="assets/js/main.js?v=16adf52a" defer></script>
+<script src="assets/js/utils.js?v=6147c9ea"></script>
+<script src="assets/js/book-catalogue.js?v=0a0cbb66"></script>
+<script src="assets/js/epub-reader.js?v=821445a8"></script>
+<script src="assets/js/pages/livres-init.js?v=4273a9e5"></script>
 </body>
 </html>

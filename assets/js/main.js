@@ -14,10 +14,23 @@ onScroll();
 const hamburger   = document.querySelector('.hamburger');
 const mobileMenu  = document.querySelector('.mobile-menu');
 
+/* Un SEUL point de bascule pour le menu mobile.
+   Avant, trois endroits modifiaient les classes (clic, clic extérieur,
+   et rien pour le clavier) et AUCUN ne touchait aria-expanded : le
+   lecteur d'écran lisait « replié » sur un menu ouvert (WCAG 4.1.2).
+   Tout passe désormais par cette fonction, l'attribut ne peut plus
+   diverger de l'état réel. */
+function setMenuMobile(ouvert) {
+  if (!hamburger) return;
+  hamburger.classList.toggle('open', ouvert);
+  mobileMenu?.classList.toggle('open', ouvert);
+  hamburger.setAttribute('aria-expanded', String(ouvert));
+  hamburger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  document.body.style.overflow = ouvert ? 'hidden' : '';
+}
+
 hamburger?.addEventListener('click', () => {
-  const open = hamburger.classList.toggle('open');
-  mobileMenu?.classList.toggle('open', open);
-  document.body.style.overflow = open ? 'hidden' : '';
+  setMenuMobile(!hamburger.classList.contains('open'));
 });
 
 // Mobile sub-menus
@@ -27,6 +40,10 @@ document.querySelectorAll('.mobile-nav-link[data-sub]').forEach(link => {
     const sub   = document.getElementById(subId);
     if (!sub) return;
     const isOpen = sub.classList.toggle('open');
+    /* Ce sont de vrais <button> : Entrée et Espace déclenchent ce clic
+       sans code supplémentaire. En <div role="button">, ils ne faisaient
+       rien et les sous-menus étaient inatteignables au clavier. */
+    link.setAttribute('aria-expanded', String(isOpen));
     const chevron = link.querySelector('.m-chevron');
     if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
   });
@@ -37,10 +54,22 @@ document.addEventListener('click', e => {
   if (mobileMenu?.classList.contains('open') &&
       !mobileMenu.contains(e.target) &&
       !hamburger.contains(e.target)) {
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-    document.body.style.overflow = '';
+    setMenuMobile(false);
   }
+});
+
+/* Escape ferme ce qui est ouvert (CLAUDE.md §8).
+   Pour les menus déroulants du bureau, l'ouverture tient au :focus-within :
+   retirer le focus les referme, sans état JS à maintenir. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (mobileMenu?.classList.contains('open')) {
+    setMenuMobile(false);
+    hamburger.focus();
+    return;
+  }
+  const actif = document.activeElement;
+  if (actif && actif.closest('.nav-item')) actif.blur();
 });
 
 // ── Scroll animations (IntersectionObserver) ─────────────────
@@ -155,6 +184,13 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       e.preventDefault();
       const offset = header ? header.offsetHeight + 24 : 0;
       window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      /* « Aller au contenu » doit déplacer le FOCUS, pas seulement l'écran :
+         preventDefault ayant annulé le saut natif, la tabulation repartait
+         sinon du menu — le lien ne servait à rien au clavier. */
+      if (link.classList.contains('skip-link')) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
       // Close mobile menu if open
       hamburger?.classList.remove('open');
       mobileMenu?.classList.remove('open');

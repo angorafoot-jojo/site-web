@@ -2,37 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: img.youtube.com; frame-src www.youtube.com www.youtube-nocookie.com drive.google.com; media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com; connect-src 'self' parole-prophetique-fm.levangileduroyaume.com api.rss2json.com *.sentry.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- base href résout tous les assets (CSS/JS/images) depuis la racine -->
-  <base href="/">
-  <title>Comprendre les temps et les saisons | L'Évangile du Royaume</title>
-  <meta name="description" content="Lire &quot;Comprendre les temps et les saisons&quot; — eschatologie sur L&#39;Évangile du Royaume.">
+  <!-- Ramène tous les chemins à la racine du site. « ../ » et non « / » :
+       fonctionne aussi quand le site n'est pas à la racine du domaine. -->
+  <base href="../">
+  <title>Comprendre les temps et les saisons | L&#39;Évangile du Royaume</title>
+  <meta name="description" content="Nous parlerons de la Seconde Venue du Christ et de la plénitude des bénédictions du salut qui l’accompagnent. Nous aborderons toutes ces choses qui, selon…">
   <link rel="canonical" href="https://levangileduroyaume.com/livres/1708.html">
-  <meta property="og:type"        content="website">
+  <meta property="og:type"        content="book">
   <meta property="og:url"         content="https://levangileduroyaume.com/livres/1708.html">
-  <meta property="og:title"       content="Comprendre les temps et les saisons | L'Évangile du Royaume">
-  <meta property="og:description" content="Lire &quot;Comprendre les temps et les saisons&quot; — eschatologie sur L&#39;Évangile du Royaume.">
+  <meta property="og:title"       content="Comprendre les temps et les saisons | L&#39;Évangile du Royaume">
+  <meta property="og:description" content="Nous parlerons de la Seconde Venue du Christ et de la plénitude des bénédictions du salut qui l’accompagnent. Nous aborderons toutes ces choses qui, selon…">
   <meta property="og:image"       content="https://levangileduroyaume.com/assets/images/og-default.png">
   <meta name="twitter:card"       content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="icon" type="image/png"     href="assets/images/favicon.png" sizes="32x32">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/pages/detail.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=90784990">
+  <link rel="stylesheet" href="assets/css/components/media-page.css?v=c9cd3f20">
+  <link rel="stylesheet" href="assets/css/pages/detail.css?v=7a93a113">
   <script type="application/ld+json">
   [
   {
     "@context": "https://schema.org",
-    "@type": "Book",
     "name": "Comprendre les temps et les saisons",
     "url": "https://levangileduroyaume.com/livres/1708.html",
-    "inLanguage": "fr",
-    "publisher": {
+    "@type": "Book",
+    "bookFormat": "https://schema.org/EBook",
+    "provider": {
       "@type": "Organization",
       "name": "L'Évangile du Royaume",
       "url": "https://levangileduroyaume.com"
     },
-    "sameAs": "https://f005.backblazeb2.com/file/Livres-site-web/livres_1708_Comprendre-les-temps-et-les-saisons.pdf",
-    "keywords": "eschatologie"
+    "inLanguage": "fr",
+    "description": "Nous parlerons de la Seconde Venue du Christ et de la plénitude des bénédictions du salut qui l’accompagnent. Nous aborderons toutes ces choses qui, selon les Écritures, sont des événements de la dernière heure. Mais il y aura quelques considérations introductives.",
+    "keywords": "Eschatologie",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://f005.backblazeb2.com/file/Livres-site-web/livres_1708_Comprendre-les-temps-et-les-saisons.pdf",
+      "encodingFormat": "application/pdf"
+    }
   },
   {
     "@context": "https://schema.org",
@@ -61,34 +70,53 @@
 ]
   </script>
 </head>
-<body data-page="livres">
-<script src="assets/js/nav.js"></script>
+<body data-page="livres" data-detail>
+<script src="assets/js/nav.js?v=2dd0d1b0"></script>
 
 <main id="main-content">
-  <div class="detail-page">
-    <nav class="detail-breadcrumb" aria-label="Fil d'ariane">
-      <a href="livres.html">Bibliothèque</a>
-      <span class="detail-breadcrumb__sep" aria-hidden="true">›</span>
-      <span aria-current="page">Comprendre les temps et les saisons</span>
-    </nav>
-    <div class="detail-header">
-      <span class="detail-header__type">Livre</span>
-      <h1 class="detail-header__title">Comprendre les temps et les saisons</h1>
-      <div class="detail-tags"><span class="detail-tag">eschatologie</span></div>
+  <div class="media-hero detail-hero">
+    <div class="container detail-container">
+      <nav class="detail-breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a> <span aria-hidden="true">›</span>
+        <a href="livres.html">Bibliothèque</a>
+      </nav>
+      <p class="media-hero-eyebrow">Livre</p>
+      <h1 class="media-hero-title">Comprendre les temps et les saisons</h1>
+      <ul class="detail-meta"><li>Thème : Eschatologie</li></ul>
     </div>
-    <div class="detail-actions">
-      <a class="detail-btn detail-btn--primary" href="livres.html#lire-1708">
-        <svg width="18" height="18" aria-hidden="true"><use href="#icon-livre"/></svg>
-        Lire en ligne
-      </a>
-      <a class="detail-btn detail-btn--secondary"
-        href="https://f005.backblazeb2.com/file/Livres-site-web/livres_1708_Comprendre-les-temps-et-les-saisons.pdf" target="_blank" rel="noopener noreferrer">
-        Télécharger le PDF
-      </a>
+  </div>
+
+  <div class="media-body">
+    <div class="container detail-container">
+      
+      <div class="detail-actions">
+        <a class="detail-btn detail-btn--primary" href="livres.html#lire-1708">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-livre"/></svg>Lire en ligne
+        </a>
+        <a class="detail-btn detail-btn--secondary" href="https://f005.backblazeb2.com/file/Livres-site-web/livres_1708_Comprendre-les-temps-et-les-saisons.pdf" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-download"/></svg>Télécharger le PDF
+        </a>
+      </div>
+      <section class="detail-section" aria-labelledby="detail-extrait">
+        <h2 class="detail-section__title" id="detail-extrait">Extrait</h2>
+        <blockquote class="detail-extrait">Nous parlerons de la Seconde Venue du Christ et de la plénitude des bénédictions du salut qui l’accompagnent. Nous aborderons toutes ces choses qui, selon les Écritures, sont des événements de la dernière heure. Mais il y aura quelques considérations introductives.</blockquote>
+      </section>
+      <nav class="detail-section" aria-labelledby="detail-suite">
+        <h2 class="detail-section__title" id="detail-suite">À lire aussi</h2>
+        <ul class="detail-suite">
+          <li><a href="livres/1670.html">Deux types d&#39;agneaux</a></li>
+          <li><a href="livres/1665.html">Deux places de ville</a></li>
+          <li><a href="livres/1661.html">Deux types de villes</a></li>
+          <li><a href="livres/1553.html">Vaincre les deux niveaux de prostitution de Babylone</a></li>
+          <li><a href="livres/1534.html">Les axes sataniques</a></li>
+          <li><a href="livres/1517.html">Antichrists, systèmes d&#39;antichrist : leur origine et leur ascension prévisible</a></li>
+        </ul>
+      </nav>
+      <a class="detail-back" href="livres.html">← Tous les livres</a>
     </div>
-    <a class="detail-back" href="livres.html">← Tous les livres</a>
   </div>
 </main>
 
+<script src="assets/js/main.js?v=16adf52a"></script>
 </body>
 </html>

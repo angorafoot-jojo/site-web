@@ -1,68 +1,12 @@
-/* videos.css */
-/* ══════════════════════════════════════════════════════
-       PAGE MÉDIAS — styles communs
-    ══════════════════════════════════════════════════════ */
+/* videos.css *//* ══════════════════════════════════════════════════════ PAGE MÉDIAS — styles communs ══════════════════════════════════════════════════════ */
+/* videos.css — spécifique à la page videos.html
 
-    .media-hero {
-      background: linear-gradient(160deg, var(--brand-blue-dk) 0%, #162854 55%, var(--brand-blue) 100%);
-      padding: 7rem 0 3rem;
-    }
-    .media-hero-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .media-hero-eyebrow {
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: .6rem;
-    }
-    .media-hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.1;
-      margin-bottom: .65rem;
-    }
-    .media-hero-sub {
-      font-size: .93rem;
-      color: rgba(255,255,255,.55);
-      max-width: 400px;
-      line-height: 1.6;
-    }
-
-    /* ── Type tabs (Vidéos / Messages audio / Séries podcast) ─── */
-    .type-tabs {
-      background: rgba(0,0,0,.25);
-      border-top: 1px solid rgba(255,255,255,.1);
-    }
-    .type-tabs-inner {
-      display: flex;
-      gap: 0;
-    }
-    .type-tab {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .95rem 1.5rem;
-      font-size: .83rem;
-      font-weight: 700;
-      color: rgba(255,255,255,.5);
-      text-decoration: none;
-      border-bottom: 3px solid transparent;
-      transition: color .2s, border-color .2s;
-      white-space: nowrap;
-    }
-    .type-tab:hover { color: rgba(255,255,255,.85); }
-    .type-tab.active { color: #fff; border-bottom-color: var(--gold-light); }
-    .type-tab svg { opacity: .7; }
-    .type-tab.active svg { opacity: 1; }
+   La coquille de page, les onglets de type et le bandeau d'abonnement
+   sont dans assets/css/components/, liés AVANT ce fichier. Ne restent
+   ici que les écarts de cette page, et ses composants propres
+   (grille de vidéos, modale, recherche). */
+.media-hero-sub { max-width: 400px; }/* ── Type tabs (Vidéos / Messages audio / Séries podcast) ─── */
+.type-tabs { background: rgba(0,0,0,.25); }.type-tabs-inner { overflow-x: visible; }.type-tab { color: rgba(255,255,255,.5); }
 
     /* ── YouTube Live button ────────────────────────────── */
     .yt-live-pill {
@@ -81,13 +25,8 @@
       flex-shrink: 0;
     }
     .yt-live-pill:hover { background: #cc0000; transform: scale(1.04); }
-    .yt-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: live-pulse 1.5s ease-in-out infinite; }
-
-    /* ── Page body ──────────────────────────────────────── */
-    .media-body {
-      background: var(--ivory);
-      padding: 2.5rem 0 5rem;
-    }
+    .yt-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: live-pulse 1.5s ease-in-out infinite; }/* ── Page body ──────────────────────────────────────── */
+.media-body { padding: 2.5rem 0 5rem; }
 
     /* ── Section head ───────────────────────────────────── */
     .vsec-head {
@@ -363,26 +302,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: .85rem;
-    }
-
-    /* ── YouTube CTA ─────────────────────────────────── */
-    .yt-cta {
-      margin-top: 3rem;
-      background: linear-gradient(135deg, #0d0d0d 0%, #1c1c1c 100%);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.75rem;
-      display: flex; align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem; flex-wrap: wrap;
-    }
-    .yt-cta-left { display: flex; align-items: center; gap: 1rem; }
-    .yt-cta-icon {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #E00000;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .yt-cta strong { display: block; font-family: var(--font-serif); font-size: 1.1rem; color: #fff; margin-bottom: .2rem; }
-    .yt-cta span { font-size: .78rem; color: rgba(255,255,255,.45); }
+    }.yt-cta-icon { background: #E00000; }
     .btn-yt {
       display: inline-flex; align-items: center; gap: .5rem;
       background: #E00000; color: #fff;
@@ -412,7 +332,6 @@
       transition: border-color .15s, box-shadow .15s;
     }
     .vr-search-input:focus {
-      outline: none;
       border-color: var(--brand-gold, #C4892E);
       box-shadow: 0 0 0 3px rgba(196,137,46,.18);
     }
@@ -432,7 +351,7 @@
     }
     @media (max-width: 640px) {
       .vgrid { grid-template-columns: 1fr; }
-      .media-hero-inner { flex-direction: column; align-items: flex-start; }
+     
       .yt-live-pill { align-self: flex-start; }
       .yt-cta { flex-direction: column; align-items: flex-start; }
     }

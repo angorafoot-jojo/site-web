@@ -107,6 +107,14 @@
     rendition.themes.fontSize(fontSizePct + '%');
   }
 
+  /* ── Tourner la page (flèches, clavier, glissement) ─────── */
+  function tournerPage(sens) {
+    /* Tant que le premier chapitre n'est pas affiché, epub.js n'a pas de
+       `manager` et next()/prev() lèvent une exception au lieu de rejeter. */
+    if (!rendition || !rendition.manager) return;
+    rendition[sens]().catch(function() {});
+  }
+
   /* ── Progress bar + flèches ─────────────────────────────── */
   function handleRelocated(location) {
     pageLoading.style.display = 'none';
@@ -216,6 +224,18 @@
 
     try {
       epubBook  = ePub(item.epub);  /* global ePub fourni par epub.js */
+
+      /* Feuilles de style liées par le livre : retirées AVANT le rendu.
+         57 EPUB sur 73 réclament un clean.css absent de leur manifeste, d'où
+         un 404 par chapitre. Le déclarer au manifeste ne suffirait pas :
+         epub.js le servirait en blob:, que la CSP refuse (style-src). Le
+         thème 'site' (applyEpubTheme) reste donc l'unique source du style. */
+      epubBook.spine.hooks.content.register(function(doc) {
+        doc.querySelectorAll('link[rel~="stylesheet"]').forEach(function(lien) {
+          lien.parentNode.removeChild(lien);
+        });
+      });
+
       var flowMode = currentMode === 'page' ? 'paginated' : 'scrolled-continuous';
       rendition = epubBook.renderTo('epub-viewer', {
         flow: flowMode, width: '100%', height: '100%', spread: 'none'
@@ -232,7 +252,7 @@
         doc.addEventListener('touchend', function(e) {
           var dx = e.changedTouches[0].clientX - tx;
           if (Math.abs(dx) > 50 && rendition && currentMode === 'page') {
-            dx < 0 ? rendition.next().catch(function(){}) : rendition.prev().catch(function(){});
+            tournerPage(dx < 0 ? 'next' : 'prev');
           }
         });
       });
@@ -316,8 +336,8 @@
     }
 
     /* Navigation */
-    arrowPrev.addEventListener('click', function() { if (rendition) rendition.prev().catch(function(){}); });
-    arrowNext.addEventListener('click', function() { if (rendition) rendition.next().catch(function(){}); });
+    arrowPrev.addEventListener('click', function() { tournerPage('prev'); });
+    arrowNext.addEventListener('click', function() { tournerPage('next'); });
 
     /* Mode lecture */
     btnPageMode.addEventListener('click',   function() { switchMode('page');   });
@@ -338,8 +358,8 @@
       if (!overlay.classList.contains('open')) return;
       if (e.key === 'Escape') { closeReader(); return; }
       if (!rendition || currentMode !== 'page') return;
-      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); rendition.prev().catch(function(){}); }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); rendition.next().catch(function(){}); }
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); tournerPage('prev'); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); tournerPage('next'); }
     });
 
     /* Focus trap */
@@ -365,7 +385,7 @@
     epubViewerEl.addEventListener('touchend', function(e) {
       var dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 50 && rendition && currentMode === 'page') {
-        dx < 0 ? rendition.next().catch(function(){}) : rendition.prev().catch(function(){});
+        tournerPage(dx < 0 ? 'next' : 'prev');
       }
     });
 

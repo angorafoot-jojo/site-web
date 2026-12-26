@@ -59,6 +59,32 @@ function logWarn(msg) { counts.warnings++; console.warn(`  ${C.warn}  ${msg}`); 
 function logInfo(msg) {                    console.log(`  ${C.info}  ${C.dim}${msg}${C.reset}`); }
 function section(title) { console.log(`\n${C.bold}── ${title}${C.reset}`); }
 
+/* ── Règles des champs repris par les pages de détail ──────────── */
+const enSecondes = (duree) => String(duree).split(':').reverse().reduce((t, n, i) => t + n * 60 ** i, 0);
+const RE_DUREE   = /^\d+(:[0-5]\d){1,2}$/;
+
+/* Sans extrait, la page se réduit à un titre et deux boutons. */
+const REGLE_EXTRAIT = {
+  name: 'summary : extrait du texte, de 60 à 400 signes',
+  fn: item => typeof item.summary === 'string' && item.summary.length >= 60 && item.summary.length <= 400,
+};
+const REGLE_DUREE = { name: 'duration au format M:SS ou H:MM:SS', fn: item => RE_DUREE.test(item.duration) };
+
+/* Un audio lié à une vidéo est sa bande-son : les durées doivent coïncider.
+   Elles le font à 1 s près sur les 39 liens posés le 22/12/2026. Un écart
+   signale un lien faux, ou un MP3 qui n'est pas le bon message — ce qui est
+   arrivé à audios_007 (voir CLAUDE.md §18). */
+const REGLE_VIDEO_LIEE = {
+  name: 'video_id désigne une vidéo existante, de même durée (±2 s)',
+  strict: true,
+  fn: item => {
+    if (item.video_id === undefined) return true;
+    const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'data', 'videos.json'), 'utf8'));
+    const video  = videos.find(v => v.id === item.video_id);
+    return !!video && Math.abs(enSecondes(video.duration) - enSecondes(item.duration)) <= 2;
+  },
+};
+
 /* ═══════════════════════════════════════════════════════════════
    1. SCHÉMAS — champs requis par type de fichier
    ═══════════════════════════════════════════════════════════════ */
@@ -69,6 +95,7 @@ const SCHEMAS = {
       { name: 'tags doit être un tableau',        fn: item => Array.isArray(item.tags) },
       { name: 'epub doit être une chaîne',        fn: item => typeof item.epub === 'string' },
       { name: 'color doit être un entier 1-8',    fn: item => Number.isInteger(item.color) && item.color >= 1 && item.color <= 8 },
+      REGLE_EXTRAIT,
     ],
     mediaFields: [
       { field: 'epub', kind: 'local' },
@@ -76,27 +103,34 @@ const SCHEMAS = {
     ],
   },
   'audios.json': {
-    required: ['id', 'title', 'slug', 'type', 'source', 'series', 'sectionName', 'src'],
+    required: ['id', 'title', 'slug', 'type', 'source', 'series', 'sectionName', 'src', 'duration'],
     rules: [
       { name: 'src doit être une URL',            fn: item => typeof item.src === 'string' && item.src.startsWith('http') },
+      REGLE_DUREE,
+      REGLE_VIDEO_LIEE,
     ],
     mediaFields: [
       { field: 'src', kind: 'remote' },
     ],
   },
   'podcasts.json': {
-    required: ['id', 'title', 'slug', 'type', 'source', 'series', 'sectionName', 'src'],
+    required: ['id', 'title', 'slug', 'type', 'source', 'series', 'sectionName', 'src', 'duration'],
     rules: [
       { name: 'src doit être une URL',            fn: item => typeof item.src === 'string' && item.src.startsWith('http') },
+      REGLE_DUREE,
     ],
     mediaFields: [
       { field: 'src', kind: 'remote' },
     ],
   },
   'videos.json': {
-    required: ['id', 'title', 'slug', 'type', 'source', 'youtube_id', 'series'],
+    /* date : jour de mise en ligne sur YouTube. Google l'exige (uploadDate)
+       pour proposer la vidéo dans ses résultats. */
+    required: ['id', 'title', 'slug', 'type', 'source', 'youtube_id', 'series', 'date', 'duration'],
     rules: [
       { name: 'youtube_id doit être 11 caractères', fn: item => /^[a-zA-Z0-9_-]{11}$/.test(item.youtube_id) },
+      { name: 'date au format AAAA-MM-JJ', strict: true, fn: item => /^\d{4}-\d{2}-\d{2}$/.test(item.date) && !isNaN(new Date(item.date)) },
+      REGLE_DUREE,
     ],
     /* kind 'youtube' → vérification via oEmbed (hors --quick) */
     mediaFields: [
@@ -107,6 +141,7 @@ const SCHEMAS = {
     required: ['id', 'title', 'slug', 'type', 'source', 'color', 'cat', 'year'],
     rules: [
       { name: 'year doit être un entier', fn: item => Number.isInteger(item.year) },
+      REGLE_EXTRAIT,
     ],
     mediaFields: [
       { field: 'epub', kind: 'local',  optional: true },
@@ -297,17 +332,18 @@ async function validateFile(filename) {
     logOk(`Champs requis présents sur ${data.length} éléments`);
   }
 
-  /* 3d. Règles métier ────────────────────────────────────────── */
+  /* 3d. Règles métier — avertissement, ou erreur si la règle est `strict` */
   schema.rules.forEach(rule => {
+    const signaler = rule.strict ? logErr : logWarn;
     let ruleErrors = 0;
     data.forEach(item => {
       try {
         if (!rule.fn(item)) {
-          logWarn(`[id:${item.id}] règle non respectée : ${rule.name}`);
+          signaler(`[id:${item.id}] règle non respectée : ${rule.name}`);
           ruleErrors++;
         }
       } catch (e) {
-        logWarn(`[id:${item.id}] erreur lors de la règle "${rule.name}" : ${e.message}`);
+        signaler(`[id:${item.id}] erreur lors de la règle "${rule.name}" : ${e.message}`);
         ruleErrors++;
       }
     });

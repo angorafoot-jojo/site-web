@@ -58,9 +58,9 @@
       if (countEl) {
         if (q) {
           countEl.textContent = results.length + ' résultat' + (results.length !== 1 ? 's' : '');
-          countEl.style.display = '';
+          countEl.hidden = false;
         } else {
-          countEl.style.display = 'none';
+          countEl.hidden = true;
         }
       }
 

@@ -1,201 +1,201 @@
 /* ============================================================
-   assets/css/pages/detail.css — Styles communs aux pages détail
-   Utilisé par : livres/[slug].html, audios/[slug].html,
-                 articles/[slug].html, videos/[slug].html,
-                 podcasts/[slug].html
+   assets/css/pages/detail.css — Pages de détail générées
+   Utilisé par : livres/, audios/, articles/, videos/, podcasts/
+   Gabarit : scripts/generate-pages.mjs
+
+   Bandeau et corps viennent de components/media-page.css ; ce fichier
+   ne contient que ce qui est propre à une page de détail.
+
+   ⚠️ N'employer que des variables définies dans style.css. La version
+   précédente en citait 8 qui n'existaient pas (--space-*, --color-text,
+   --color-surface-2…) : les marges valaient 0 et le titre prenait sa
+   valeur de repli, #eee sur ivoire, soit un contraste de 1,08:1.
    ============================================================ */
 
-/* ── Conteneur principal ────────────────────────────────────── */
-.detail-page {
+/* Colonne de lecture, plus étroite que les pages de listing. */
+.detail-container {
   max-width: 860px;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
 }
 
-/* ── Fil d'ariane ───────────────────────────────────────────── */
+/* ── Bandeau ────────────────────────────────────────────────── */
 .detail-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-text-muted, #888);
-  margin-bottom: var(--space-lg);
-  flex-wrap: wrap;
+  font-size: .85rem;
+  color: var(--color-on-dark);
+  margin-bottom: 1.5rem;
 }
 
 .detail-breadcrumb a {
-  color: var(--color-accent, #C4892E);
-  text-decoration: none;
-}
-
-.detail-breadcrumb a:hover,
-.detail-breadcrumb a:focus {
+  color: inherit;
   text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
-.detail-breadcrumb__sep {
-  color: var(--color-text-muted, #888);
-  user-select: none;
+.detail-breadcrumb a:hover {
+  color: #fff;
 }
 
-/* ── En-tête ────────────────────────────────────────────────── */
-.detail-header {
-  margin-bottom: var(--space-xl);
+.detail-hero .media-hero-title {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.2;
 }
 
-.detail-header__type {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent, #C4892E);
-  margin-bottom: var(--space-sm);
-}
-
-.detail-header__title {
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--color-text, #eee);
-  margin: 0 0 var(--space-sm);
-}
-
-.detail-header__meta {
-  font-size: 0.9rem;
-  color: var(--color-text-muted, #888);
+.detail-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: .35rem 1.25rem;
+  list-style: none;
+  font-size: .9rem;
+  color: var(--color-on-dark);
 }
 
-.detail-header__meta span {
+/* ── Lecteurs ───────────────────────────────────────────────── */
+.detail-audio {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+/* La même classe habille la miniature puis l'iframe qui la remplace :
+   la page ne bouge pas au clic. */
+.detail-video {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 1.5rem;
+}
+
+/* hqdefault est en 4:3 avec des bandes noires : cover les rogne. */
+.detail-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-video__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: .6rem;
+  padding: .8rem 1.4rem;
+  border-radius: var(--radius-xl);
+  background: rgba(15, 31, 61, .92);
+  color: #fff;
+  font-weight: 600;
 }
 
-/* ── Tags ───────────────────────────────────────────────────── */
-.detail-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: var(--space-lg);
+.detail-video:hover .detail-video__play {
+  background: var(--gold-deep);
 }
 
-.detail-tag {
-  font-size: 0.8rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background: var(--color-surface-2, #2a2a3a);
-  color: var(--color-text-muted, #aaa);
-  border: 1px solid var(--color-border, #333);
-}
-
-/* ── Actions ────────────────────────────────────────────────── */
+/* ── Boutons ────────────────────────────────────────────────── */
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xl);
+  gap: .75rem;
 }
 
 .detail-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .6rem 1.25rem;
+  border: 1px solid var(--gold-deep);
+  border-radius: var(--radius-md);
+  font-size: .95rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.15s;
-  cursor: pointer;
-  border: none;
-}
-
-.detail-btn:hover,
-.detail-btn:focus {
-  opacity: 0.85;
   text-decoration: none;
 }
 
 .detail-btn--primary {
-  background: var(--color-accent, #C4892E);
+  background: var(--gold-deep);
   color: #fff;
 }
 
 .detail-btn--secondary {
-  background: var(--color-surface-2, #2a2a3a);
-  color: var(--color-text, #eee);
-  border: 1px solid var(--color-border, #444);
+  background: #fff;
+  color: var(--charcoal);
 }
 
-/* ── Lecteur vidéo intégré ──────────────────────────────────── */
-.detail-video-wrapper {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%; /* 16:9 */
-  background: #000;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  margin-bottom: var(--space-xl);
+.detail-btn:hover {
+  background: var(--brand-blue-dk);
+  border-color: var(--brand-blue-dk);
+  color: #fff;
 }
 
-.detail-video-wrapper iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
+/* ── Extrait, présentation, suite ───────────────────────────── */
+.detail-section {
+  margin-top: 2.5rem;
 }
 
-/* ── Bloc description ───────────────────────────────────────── */
-.detail-description {
-  color: var(--color-text-muted, #aaa);
-  line-height: 1.7;
-  margin-bottom: var(--space-xl);
+.detail-section__title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--charcoal);
+  margin-bottom: .75rem;
 }
 
-/* ── Résumé / transcription (SEO + accessibilité) ──────────── */
-.detail-summary {
-  color: var(--color-text-muted, #aaa);
+.detail-extrait {
+  border-left: 3px solid var(--gold);
+  padding-left: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
   line-height: 1.75;
-  font-size: 0.95rem;
-  margin: var(--space-lg) 0 var(--space-xl);
-  padding: var(--space-md) var(--space-lg);
-  border-left: 3px solid var(--color-accent, #C4892E);
-  background: var(--color-surface-2, rgba(196,137,46,.06));
-  border-radius: 0 0.5rem 0.5rem 0;
 }
 
-/* ── Lien retour ────────────────────────────────────────────── */
-.detail-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--color-accent, #C4892E);
-  font-size: 0.9rem;
-  text-decoration: none;
-  margin-top: var(--space-xl);
+.detail-suite {
+  list-style: none;
+  border-top: 1px solid var(--ivory-dark);
 }
 
-.detail-back:hover,
-.detail-back:focus {
+.detail-suite li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ivory-dark);
+}
+
+.detail-suite a {
+  flex: 1;
+  padding: .7rem 0;
+  color: var(--brand-blue);
+}
+
+.detail-suite a:hover {
   text-decoration: underline;
 }
 
-/* ── Responsive ─────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .detail-page {
-    padding: var(--space-lg) var(--space-sm);
-  }
+.detail-suite__duree {
+  font-size: .85rem;
+  color: var(--warm-grey);
+}
 
-  .detail-actions {
-    flex-direction: column;
-  }
+.detail-back {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: .5rem 0;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
 
+.detail-back:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
   .detail-btn {
-    justify-content: center;
+    width: 100%;
   }
 }

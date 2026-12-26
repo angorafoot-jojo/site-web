@@ -134,7 +134,23 @@
     var script   = document.createElement('script');
     script.src   = 'https://browser.sentry-cdn.com/8.45.1/bundle.min.js';
     script.async = true;
+    /* SRI — le seul des 3 scripts tiers qui n'en avait pas ; epub-reader.js
+       en pose depuis toujours sur jszip et epub.js. Empreinte relevée sur
+       le fichier servi le 21/12/2026 (74 117 octets).
+       Recalculer après TOUT changement de version :
+         curl -sS <url> | openssl dgst -sha384 -binary | openssl base64 -A */
+    script.integrity = 'sha384-btQdAzzFgZJ2ssPYuttYgxa/y0oPB67mTACBJu8Z0Dallqht3QDHN20wG9h9kPtT';
     script.setAttribute('crossorigin', 'anonymous');
+    /* Si le SRI refuse le fichier, onload ne part jamais : sans ce
+       gestionnaire, la surveillance d'erreurs retomberait en panne
+       SILENCIEUSE — exactement ce qui s'est produit des mois durant quand
+       la CSP bloquait les envois pendant que la console disait « initialisé ».
+       On le dit donc tout haut. */
+    script.onerror = function() {
+      console.error('[EduRoyaume] SDK Sentry non chargé (réseau, CSP ou SRI '
+        + 'refusé) — les erreurs ne seront PAS remontées. Si la version du '
+        + 'SDK a changé, recalculer script.integrity dans error-monitor.js.');
+    };
     script.onload = function() {
       if (!global.Sentry) return;
       global.Sentry.init({

@@ -366,7 +366,13 @@ La migration issue de l'audit de juin 2026 est **terminée** (68 tâches soldée
 
 ### Convention cache-busting (IMPORTANT)
 
-Les CSS (`style.css` **et** `assets/css/pages/*.css`) sont liés avec `?v=<version>` dans les 13 pages HTML. **À chaque modification d'un fichier CSS ou JS, incrémenter cette version** dans les `<link>`/`<script>` concernés — sinon GitHub Pages (~10 min de cache) sert l'ancien fichier et Lighthouse mesure du CSS périmé.
+La version `?v=` d'un CSS ou d'un JS est **l'empreinte de son contenu** : ne jamais l'écrire ni
+l'incrémenter à la main. Après toute modification d'un `.css` ou d'un `.js`, lancer
+`node scripts/sync-assets.mjs && node scripts/generate-pages.mjs` — la CI refuse une page
+désynchronisée.
+
+⚠️ Ce fichier est une copie de `CLAUDE.md` qui a cessé d'être tenue à jour. En cas de désaccord,
+`CLAUDE.md` fait foi : y lire notamment les conventions CSP et messages de commit.
 
 ### Checklist avant bascule du domaine
 

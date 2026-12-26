@@ -4,7 +4,9 @@
  * Vérifie que tous les liens internes HTML des pages du site pointent vers des fichiers existants.
  *
  * Contrôles effectués :
- *   1. Parcourt tous les fichiers *.html à la racine du projet
+ *   1. Parcourt les fichiers *.html de la racine ET les pages générées
+ *      (livres/, articles/, videos/, audios/, podcasts/). Leur <base href="../">
+ *      ramène tous leurs chemins à la racine : la résolution est la même.
  *   2. Extrait chaque href="*.html" et href="assets/..." (CSS, JS, JSON, images)
  *   3. Vérifie que le fichier cible existe sur disque
  *   4. Signale les liens cassés avec le fichier source et la cible manquante
@@ -44,8 +46,8 @@ const counts = { ok: 0, broken: 0, skipped: 0 };
 function extractInternalLinks(html, sourceFile) {
   const links = [];
 
-  /* href="*.html" — liens vers d'autres pages */
-  const hrefHtml = /href="([^"#?]+\.html)"/g;
+  /* href="*.html" — liens vers d'autres pages, ancre éventuelle comprise */
+  const hrefHtml = /href="([^"#?]+\.html)(?:[?#][^"]*)?"/g;
   let m;
   while ((m = hrefHtml.exec(html)) !== null) {
     const target = m[1];
@@ -54,24 +56,16 @@ function extractInternalLinks(html, sourceFile) {
     links.push({ type: 'page', target });
   }
 
-  /* href="assets/css/...", href="assets/js/...", src="assets/..." */
-  const assetRe = /(href|src)="(assets\/[^"?#]+)"/g;
+  /* href="assets/css/...", href="assets/js/...", src="assets/..."
+     Le « ?v=<empreinte> » final est toléré : sans cela, tous les CSS et JS
+     versionnés échappaient au contrôle en silence (21/12/2026). */
+  const assetRe = /(href|src)="(assets\/[^"?#]+)(?:[?#][^"]*)?"/g;
   while ((m = assetRe.exec(html)) !== null) {
     const target = m[2];
     links.push({ type: 'asset', target });
   }
 
   /* <link rel="canonical" href="..."> — ignorer (URL absolue) */
-  /* <script src="assets/..."> */
-  const scriptRe = /src="(assets\/[^"?#]+)"/g;
-  while ((m = scriptRe.exec(html)) !== null) {
-    const target = m[1];
-    /* Éviter les doublons avec assetRe */
-    if (!links.find(l => l.target === target)) {
-      links.push({ type: 'asset', target });
-    }
-  }
-
   return links;
 }
 
@@ -100,11 +94,10 @@ function main() {
   console.log(`${C.bold}║  validate-links.mjs — Liens internes du site    ║${C.reset}`);
   console.log(`${C.bold}╚══════════════════════════════════════════════════╝${C.reset}`);
 
-  /* Récupérer tous les fichiers HTML à la racine */
-  const htmlFiles = fs.readdirSync(ROOT)
-    .filter(f => f.endsWith('.html'))
-    .map(f => path.join(ROOT, f))
-    .sort();
+  const htmlFiles = ['.', 'livres', 'articles', 'videos', 'audios', 'podcasts']
+    .map(dir => path.join(ROOT, dir))
+    .filter(dir => fs.existsSync(dir))
+    .flatMap(dir => fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort().map(f => path.join(dir, f)));
 
   console.log(`\n${C.info}  ${htmlFiles.length} page(s) HTML détectée(s)\n`);
 

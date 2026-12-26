@@ -231,7 +231,7 @@
     .pb-vol-slider {
       flex: 1; -webkit-appearance: none; appearance: none;
       height: 4px; background: rgba(255,255,255,.2);
-      border-radius: 2px; outline: none; cursor: pointer;
+      border-radius: 2px; cursor: pointer;
     }
     .pb-vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none; width: 12px; height: 12px;

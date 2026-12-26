@@ -15,7 +15,7 @@
       if (!grid) return;
       grid.innerHTML = data.map(function (p) {
         return '<div class="partner-card">'
-          + '<div class="partner-icon" style="background:linear-gradient(135deg,' + esc(p.color_start) + ',' + esc(p.color_end) + ')">' + esc(p.initial) + '</div>'
+          + '<div class="partner-icon">' + esc(p.initial) + '</div>'
           + '<div>'
             + '<div class="partner-type">' + esc(p.type) + '</div>'
             + '<h2 class="partner-name">' + esc(p.name) + '</h2>'
@@ -26,10 +26,17 @@
           + '</a>'
         + '</div>';
       }).join('');
+
+      /* Couleurs propres à chaque partenaire : posées par l'API style, car la
+         CSP interdit les attributs style="…" dans le HTML généré. */
+      grid.querySelectorAll('.partner-icon').forEach(function (icone, i) {
+        icone.style.setProperty('--partner-start', data[i].color_start);
+        icone.style.setProperty('--partner-end',   data[i].color_end);
+      });
     })
     .catch(function (e) {
       var grid = document.getElementById('partners-grid');
-      if (grid) grid.innerHTML = '<p style="padding:2rem;text-align:center;color:rgba(28,28,40,.45)">Impossible de charger les partenaires.</p>';
+      if (grid) grid.innerHTML = '<p class="etat-vide">Impossible de charger les partenaires.</p>';
       console.error('partners.json load error:', e);
     });
 })();

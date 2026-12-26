@@ -23,32 +23,30 @@ Ce guide explique comment ajouter ou modifier du contenu sur le site sans touche
 
 **Fichier** : `assets/data/books.json`
 
-1. Ajouter le fichier EPUB dans `assets/books/` (format `titre-slug.epub`)
+1. Ajouter le fichier EPUB dans `assets/books/`
 2. Ajouter une entrée dans `books.json` :
 
 ```json
 {
-  "id": "livre-[numéro]",
+  "id": 1900,
   "title": "Titre du livre",
-  "slug": "titre-du-livre",
-  "author": "Prénom Nom",
-  "year": 2024,
-  "type": "book",
-  "source": "local",
-  "epub": "assets/books/titre-du-livre.epub",
-  "pdf": "",
-  "series": "Nom de la série (ou vide)",
-  "tags": ["tag1", "tag2"],
-  "summary": "Une ou deux phrases de présentation (optionnel)"
+  "slug": "1900",
+  "type": "livre",
+  "source": "levangileduroyaume.com",
+  "color": 3,
+  "tags": ["royaume"],
+  "pdf": "https://f005.backblazeb2.com/file/Livres-site-web/nom-du-fichier.pdf",
+  "epub": "assets/books/1900.epub",
+  "summary": "Une à trois phrases recopiées du livre, entre 60 et 400 signes."
 }
 ```
 
-**Champs obligatoires** : `id`, `title`, `slug`, `type`, `source`
-
-**Vérifier** :
-- L'`id` est unique dans le fichier
-- Le `slug` ne contient que des lettres minuscules, chiffres et tirets
-- Le fichier EPUB est bien présent dans `assets/books/`
+- **Obligatoires** : `id`, `title`, `slug`, `type`, `source`, `color`, `tags`, `epub`
+- `id` est un **nombre**, unique dans le fichier ; `slug` reprend ce nombre
+- `color` : de 1 à 8 (couverture affichée dans la bibliothèque)
+- `tags` : `royaume`, `vie`, `ministere`, `eschatologie`, et `en` pour un livre en anglais
+- `summary` : affiché comme **extrait** sur la page du livre et dans les résultats Google. Recopier
+  une phrase du livre, ne pas l'inventer. S'il manque, la validation affiche un avertissement.
 
 ---
 
@@ -56,31 +54,35 @@ Ce guide explique comment ajouter ou modifier du contenu sur le site sans touche
 
 **Fichier** : `assets/data/audios.json`
 
-L'audio doit être hébergé sur **Backblaze B2** (ne pas utiliser Google Drive comme source principale).
+L'audio doit être hébergé sur **Backblaze B2** (jamais Google Drive comme source principale).
 
 ```json
 {
-  "id": "audio-[numéro]",
+  "id": 43,
   "title": "Titre du message",
-  "slug": "titre-du-message",
-  "date": "2024-06-15",
+  "slug": "audios_043_titre-du-message",
   "type": "audio",
   "source": "backblaze",
-  "url": "https://f005.backblazeb2.com/file/audio-site-web/nom-du-fichier.mp3",
-  "series": "Nom de la série",
-  "speaker": "Nom du prédicateur",
-  "duration": "45:30",
-  "summary": "Résumé court (optionnel)"
+  "series": "Enseignement",
+  "sectionName": "Messages individuels",
+  "src": "https://f005.backblazeb2.com/file/audio-site-web/audios_043_titre-du-message.mp3",
+  "duration": "23:45",
+  "video_id": 87
 }
 ```
 
-**Format de la date** : `YYYY-MM-DD`
+- **Obligatoires** : tous, sauf `video_id`
+- `slug` est **le nom du fichier MP3** sur Backblaze, sans `.mp3`
+- `sectionName` : le groupe sous lequel le message apparaît ; `series` : l'étiquette courte
+- `duration` : `MM:SS` ou `H:MM:SS`
+- `video_id` : l'`id` de la même prédication dans `videos.json`, si elle existe en vidéo. Les deux
+  durées doivent être identiques à 2 secondes près, sinon la validation refuse
 
 **Uploader sur Backblaze B2** :
 1. Se connecter sur [backblaze.com](https://www.backblaze.com)
 2. Aller dans le bucket `audio-site-web`
 3. Uploader le fichier MP3
-4. Copier l'URL publique dans le champ `url`
+4. Copier l'URL publique dans le champ `src`
 
 ---
 
@@ -88,20 +90,19 @@ L'audio doit être hébergé sur **Backblaze B2** (ne pas utiliser Google Drive 
 
 **Fichier** : `assets/data/podcasts.json`
 
-Même format que les audios. Le flux RSS est généré automatiquement depuis ce fichier lors du déploiement.
+Même format que les audios, sans `video_id`. Le flux RSS est généré automatiquement depuis ce fichier lors du déploiement.
 
 ```json
 {
-  "id": "podcast-[numéro]",
+  "id": 25,
   "title": "Titre de l'épisode",
-  "slug": "titre-de-lepisode",
-  "date": "2024-06-15",
-  "type": "podcast",
+  "slug": "podcasts_025_titre-de-l-episode",
+  "type": "audio",
   "source": "backblaze",
-  "url": "https://f005.backblazeb2.com/file/audio-site-web/nom-fichier.mp3",
-  "series": "Nom du podcast",
-  "duration": "32:10",
-  "description": "Description de l'épisode pour le flux RSS"
+  "series": "Fondements",
+  "sectionName": "Nom de la série",
+  "src": "https://f005.backblazeb2.com/file/audio-site-web/podcasts_025_titre-de-l-episode.mp3",
+  "duration": "32:10"
 }
 ```
 
@@ -116,18 +117,24 @@ Récupérer l'ID YouTube depuis l'URL de la vidéo :
 
 ```json
 {
-  "id": "video-[numéro]",
+  "id": 96,
   "title": "Titre de la vidéo",
   "slug": "titre-de-la-video",
-  "date": "2024-06-15",
   "type": "video",
   "source": "youtube",
   "youtube_id": "dQw4w9WgXcQ",
-  "series": "Nom de la série",
-  "meta": "Mots-clés supplémentaires pour la recherche interne",
-  "summary": "Résumé court (optionnel)"
+  "series": "Messages individuels",
+  "meta": "Enseignement",
+  "date": "2024-06-15",
+  "duration": "45:30",
+  "summary": "Description de la vidéo (facultatif)"
 }
 ```
+
+- **Obligatoires** : tous, sauf `meta` et `summary`
+- `date` : jour de **mise en ligne sur YouTube**, au format `AAAA-MM-JJ`. Google l'exige pour
+  proposer la vidéo dans ses résultats ; une date absente ou mal écrite est refusée
+- `duration` : celle affichée par YouTube, `MM:SS` ou `H:MM:SS`
 
 Les vidéos sont regroupées par `series` sur la page Vidéos.
 
@@ -141,20 +148,24 @@ Un article peut avoir un EPUB, un PDF, ou les deux.
 
 ```json
 {
-  "id": "article-[numéro]",
+  "id": 17,
   "title": "Titre de l'article",
-  "slug": "titre-de-larticle",
-  "author": "Prénom Nom",
-  "date": "2024-06-15",
+  "slug": "17",
   "type": "article",
-  "source": "local",
-  "epub": "assets/books/titre-de-larticle.epub",
-  "pdf": "",
-  "series": "Série ou catégorie",
-  "tags": ["tag1"],
-  "summary": "Résumé court"
+  "source": "levangileduroyaume.com",
+  "color": 5,
+  "cat": "vie",
+  "year": 2024,
+  "en": false,
+  "pdf": "https://f005.backblazeb2.com/file/Livres-site-web/nom-du-fichier.pdf",
+  "epub": "assets/articles/17.epub",
+  "summary": "Une à trois phrases recopiées de l'article, entre 60 et 400 signes."
 }
 ```
+
+- **Obligatoires** : `id`, `title`, `slug`, `type`, `source`, `color`, `cat`, `year`
+- `cat` : `vie`, `meditation`, `royaume` ou `eschatologie`
+- `en` : `true` pour un article en anglais
 
 ---
 
@@ -164,17 +175,15 @@ Un article peut avoir un EPUB, un PDF, ou les deux.
 
 ```json
 {
-  "id": "cantique-[numéro]",
+  "id": 15,
   "title": "Titre du cantique",
-  "slug": "titre-du-cantique",
-  "type": "louange",
-  "source": "youtube",
-  "youtube_id": "ID_YOUTUBE",
-  "duration": "4:25",
-  "album": "Nom de l'album",
-  "artist": "Artiste"
+  "type": "yt",
+  "source": "dQw4w9WgXcQ"
 }
 ```
+
+- `type` : `yt` (YouTube) ou `drive` (Google Drive)
+- `source` : l'**identifiant** YouTube ou Drive, pas l'URL entière
 
 ---
 
@@ -184,16 +193,19 @@ Un article peut avoir un EPUB, un PDF, ou les deux.
 
 ```json
 {
-  "id": "partner-[numéro]",
+  "id": 9,
   "name": "Nom de l'organisation",
-  "url": "https://...",
-  "logo": "assets/images/partners/nom-logo.png",
-  "description": "Courte description",
-  "category": "Ministère"
+  "type": "Site web",
+  "url": "https://exemple.org/",
+  "label": "Visiter le site",
+  "color_start": "#1a3060",
+  "color_end": "#2e5090",
+  "initial": "N"
 }
 ```
 
-Le logo doit être placé dans `assets/images/partners/` (format PNG ou SVG, max 100 KB).
+- **Tous obligatoires** ; `url` commence par `https://`
+- `initial` : la lettre affichée sur la pastille, dont `color_start` et `color_end` font le dégradé
 
 ---
 
@@ -208,10 +220,11 @@ node scripts/validate-data.mjs --quick
 Cette commande vérifie :
 - ✅ Syntaxe JSON correcte
 - ✅ Champs obligatoires présents
-- ✅ IDs uniques dans chaque fichier
+- ✅ `id`, `slug` et fichier média uniques dans chaque fichier
 - ✅ Fichiers EPUB locaux présents
+- ✅ Dates et durées bien écrites, `video_id` cohérent avec la vidéo
 
-En cas d'erreur, le message indique le fichier et la ligne concernés.
+En cas d'erreur, le message indique le fichier et l'`id` de l'élément concerné.
 
 ---
 
@@ -223,4 +236,4 @@ En cas d'erreur, le message indique le fichier et la ligne concernés.
 - **Tout nouvel audio va sur Backblaze B2** (plus de Google Drive)
 - **Texte brut dans les JSON, jamais d'entités HTML.** Écrire `Temps & Saisons`, `l'Église`, `"citation"` — et **non** `Temps &amp; Saisons` ni `&#39;`. L'échappement est fait automatiquement au rendu (`escapeHtml`) ; mettre une entité dans la donnée produit un double-échappement (le visiteur verrait littéralement `&amp;`).
 
-> 💡 Ajouter ou modifier du **contenu** (JSON) ne nécessite aucun cache-busting. En revanche, si tu touches un fichier **CSS ou JS**, voir la règle de versionnage `?v=` dans [DEPLOYMENT.md](DEPLOYMENT.md#4--cache-busting-après-modification-css--js).
+> 💡 Ajouter ou modifier du **contenu** (JSON) ne demande rien de plus. En revanche, si tu touches un fichier **CSS ou JS**, une commande est à lancer : voir [DEPLOYMENT.md](DEPLOYMENT.md#4--cache-busting-après-modification-css--js).

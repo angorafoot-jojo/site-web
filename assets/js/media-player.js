@@ -420,7 +420,7 @@
         var container = document.getElementById(opts.containerId);
         if (container) {
           container.innerHTML =
-            '<p style="padding:2rem;color:rgba(255,255,255,.5)">' +
+            '<p class="etat-vide">' +
             'Impossible de charger les audios. Veuillez réessayer.</p>';
         }
         console.error(opts.dataUrl + ' load error:', e);

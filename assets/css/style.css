@@ -4,7 +4,112 @@
    Skills appliqués: ui-ux-pro-max · redesign-skill · brand · frontend-design
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+/* ── Polices auto-hébergées ─────────────────────────────────────
+   Remplace l'@import vers fonts.googleapis.com, qui coûtait deux
+   connexions supplémentaires (googleapis pour la feuille, gstatic
+   pour les fichiers) AVANT que le premier octet de police n'arrive,
+   et faisait connaître l'adresse IP de chaque visiteur à Google.
+
+   Les fichiers sont ceux que Google sert, repris tels quels : ce
+   sont des polices VARIABLES, si bien qu'un seul fichier couvre
+   toute une plage de graisses. D'où 10 règles ici pour les 30
+   @font-face de la feuille Google, qui épinglait chaque graisse
+   séparément en pointant le même fichier.
+
+   Les quatre sous-ensembles sont conservés, y compris cyrillique et
+   vietnamien, inutilisés aujourd'hui : `unicode-range` fait qu'un
+   sous-ensemble n'est téléchargé que si un caractère l'exige, donc
+   les garder ne coûte rien à l'exécution et évite d'avoir à parier
+   sur le contenu futur.
+
+   ⚠️ Mettre à jour une police = remplacer le .woff2 ET vérifier que
+   la plage `font-weight` couvre toujours ce que le CSS demande. Les
+   fichiers ne portent pas de version dans leur nom : leur contenu
+   est stable, c'est la convention de cache-busting (CLAUDE.md).
+
+   Licences SIL OFL : assets/fonts/LICENSE-*.txt
+   ──────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/outfit-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/outfit-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
 
 /* ── Variables ─────────────────────────────────────────────── */
 :root {
@@ -296,7 +401,22 @@ h1, h2, h3, h4 {
   height: 14px;
   transition: transform var(--transition);
 }
-.nav-item:hover .chevron { transform: rotate(180deg); }
+.nav-item:hover .chevron,
+.nav-item:focus-within .chevron { transform: rotate(180deg); }
+
+/* ── Indicateur de focus clavier (WCAG 1.4.11) ──────────────────
+   Anneau à DEUX tons, et non une seule couleur : le site a un en-tête
+   sombre et des pages claires, et aucune teinte unique n'atteint 3:1
+   sur les deux. L'or suggéré par l'audit tombe à ~1,9:1 sur blanc.
+   Ici la bande or porte sur fond sombre, le liseré anthracite sur fond
+   clair — il y a donc toujours un contraste suffisant.
+   :focus-visible et non :focus : pas d'anneau au clic à la souris. */
+:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--gold-light);
+  border-radius: 2px;
+}
 
 /* Dropdown */
 .dropdown {
@@ -312,12 +432,23 @@ h1, h2, h3, h4 {
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-8px);
-  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+  /* visibility bascule SANS délai à l'ouverture, et attend la fin du fondu
+     à la fermeture. Avec visibility dans la transition, les liens restent
+     non focusables pendant 0,28 s : une tabulation rapide saute le
+     sous-menu — mesuré, 14 tabulations d'affilée le manquaient. */
+  transition: opacity var(--transition), transform var(--transition), visibility 0s .28s;
 }
-.nav-item:hover .dropdown {
+/* :focus-within — sans lui, les sous-menus restent en visibility:hidden,
+   donc hors de l'ordre de tabulation : 5 destinations de l'en-tête étaient
+   inatteignables au clavier. Le déclencheur est DANS le .nav-item, c'est
+   lui qui ouvre le menu en recevant le focus, et les liens deviennent
+   alors tabulables à leur tour. */
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s;
 }
 .dropdown-link {
   display: flex;
@@ -328,8 +459,16 @@ h1, h2, h3, h4 {
   font-size: .88rem;
   font-weight: 500;
   color: var(--charcoal);
-  transition: var(--transition);
+  /* Surtout PAS `transition: var(--transition)` : la forme courte vaut
+     transition-property: all, donc la visibility HÉRITÉE du menu est
+     transitionnée ici aussi. Le lien restait alors non focusable bien
+     après l'ouverture — mesuré : hidden à 500 ms, visible à 2 500 ms —
+     et la tabulation sautait le sous-menu malgré :focus-within.
+     On ne transitionne que ce que :hover change réellement. */
+  transition: background var(--transition), color var(--transition);
 }
+.dropdown-link strong { display: block; font-size: .9rem; }
+.dropdown-link small  { opacity: .6; }
 .dropdown-link:hover {
   background: var(--brand-blue-pale);
   color: var(--brand-blue);
@@ -378,9 +517,17 @@ h1, h2, h3, h4 {
 .hamburger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  /* Sans ces deux lignes, le navigateur applique son bouton par défaut :
+     fond #efefef sous des barres blanches, l'icône disparaît. */
+  background: none;
+  border: 0;
   cursor: pointer;
   padding: .5rem;
+  min-width: 44px;   /* cible tactile */
+  min-height: 44px;
 }
 .hamburger span {
   display: block;
@@ -411,6 +558,15 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Les entrées à sous-menu sont de vrais <button> (Entrée et Espace les
+     activent, ce qu'un <div role="button"> ne fait pas). Un bouton n'hérite
+     ni de la police ni de la largeur : on les réaligne sur les <a> voisins. */
+  width: 100%;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
   font-size: 1.1rem;
@@ -419,6 +575,15 @@ h1, h2, h3, h4 {
   transition: var(--transition);
 }
 .mobile-nav-link:hover { background: rgba(255,255,255,.08); }
+.m-chevron { width: 18px; height: 18px; transition: .3s; }
+.mobile-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.mobile-cta .btn { justify-content: center; }
+.mobile-cta .status-dot { width: 7px; height: 7px; }
 .mobile-sub {
   display: none;
   flex-direction: column;
@@ -457,6 +622,16 @@ h1, h2, h3, h4 {
     radial-gradient(ellipse 70% 55% at 75% 35%, rgba(53,113,200,.6) 0%, transparent 60%),
     radial-gradient(ellipse 55% 70% at 8% 85%, rgba(196,137,46,.25) 0%, transparent 50%),
     linear-gradient(155deg, #071529 0%, #0F2D6B 45%, #1E4FA3 100%);
+}
+
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .15;
+  mix-blend-mode: luminosity;
 }
 
 /* Grain texture overlay — breaks digital flatness */
@@ -872,15 +1047,102 @@ h1, h2, h3, h4 {
 .icon-bg-6 { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); color: #6A1B9A; }
 .resource-icon svg { width: 26px; height: 26px; }
 
-/* Couleurs de couverture d'articles (partagées avec articles.html, livres.html) */
-.gc-1 { background: linear-gradient(145deg, #07122a 0%, #1a3f8e 100%); }
-.gc-2 { background: linear-gradient(145deg, #150a30 0%, #4a1a96 100%); }
-.gc-3 { background: linear-gradient(145deg, #0a2010 0%, #1a6040 100%); }
-.gc-4 { background: linear-gradient(145deg, #261408 0%, #7a4010 100%); }
-.gc-5 { background: linear-gradient(145deg, #250808 0%, #7a1818 100%); }
-.gc-6 { background: linear-gradient(145deg, #082020 0%, #186060 100%); }
-.gc-7 { background: linear-gradient(145deg, #08082a 0%, #18186e 100%); }
-.gc-8 { background: linear-gradient(145deg, #260a18 0%, #7a1848 100%); }
+/* ═══════════════════════════════════════════════════════════
+   COUVERTURES DE BIBLIOTHÈQUE — livres.html, articles.html
+   Deux textures partagées (39 Ko au total) + superposition CSS
+   = 6 variantes. Définition UNIQUE : les copies identiques qui
+   se trouvaient dans livres.css et articles.css ont été
+   supprimées le 02/12/2026 (CLAUDE.md §12).
+   `color` vaut 1..8 dans books.json / articles.json ;
+   gc-7 et gc-8 reprennent Nuit et Royal.
+═══════════════════════════════════════════════════════════ */
+.gc-1, .gc-2, .gc-3, .gc-4, .gc-5, .gc-6, .gc-7, .gc-8 {
+  background-color: var(--brand-blue-dk);   /* repli si la texture ne charge pas */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* ── Variantes sombres — encre ivoire (défaut du composant) ── */
+.gc-1, .gc-7 {                                   /* Nuit */
+  background-image: url('../images/covers/cover-dark.webp');
+}
+.gc-2, .gc-8 {                                   /* Royal */
+  background-image:
+    linear-gradient(175deg, rgba(42,104,205,.62), rgba(18,56,132,.22)),
+    url('../images/covers/cover-dark.webp');
+  background-blend-mode: screen, normal;
+}
+.gc-3 {                                          /* Braise */
+  background-image:
+    linear-gradient(175deg, rgba(176,122,40,.46), rgba(76,44,12,.34)),
+    url('../images/covers/cover-dark.webp');
+  background-blend-mode: screen, normal;
+}
+
+/* ── Variantes claires — encre bleu nuit ── */
+.gc-4, .gc-5, .gc-6 { background-color: var(--ivory); }
+.gc-4 {                                          /* Ivoire */
+  background-image: url('../images/covers/cover-light.webp');
+}
+.gc-5 {                                          /* Parchemin */
+  background-image:
+    linear-gradient(175deg, rgba(237,232,216,.96), rgba(196,137,46,.34)),
+    url('../images/covers/cover-light.webp');
+  background-blend-mode: multiply, normal;
+}
+.gc-6 {                                          /* Azur */
+  background-image:
+    linear-gradient(175deg, rgba(226,236,250,.96), rgba(30,79,163,.3)),
+    url('../images/covers/cover-light.webp');
+  background-blend-mode: multiply, normal;
+}
+
+/* Badges : fond propre quasi opaque, donc lisibles quelle que soit
+   la couverture. Les sélecteurs sont en 0-2-0 pour l'emporter sur les
+   règles de composant des CSS de page (0-1-0), qui se chargent après ;
+   livres.css et articles.css n'ont donc pas à être touchés. */
+.book-cover .book-cover-badge {
+  background: rgba(11,23,51,.88);
+  border: 1px solid rgba(255,255,255,.22);
+}
+/* Deux badges (EN + EPUB) se superposaient exactement : même top/right.
+   Le second passe à gauche. Le sélecteur de frère adjacent ne s'applique
+   que s'il y a bien deux badges, donc un livre sans EN ne bouge pas. */
+.book-cover .book-cover-badge + .book-cover-badge {
+  right: auto;
+  left: .75rem;
+}
+.book-cover .badge-pdf  { color: #8FE09A; }
+.book-cover .badge-soon { color: #C9C4BA; }
+.book-cover .badge-en   { color: #8FC4F5; }
+
+/* Déclinaison claire — même spécificité que les règles ci-dessus,
+   placée après pour l'emporter par l'ordre de la source. */
+.gc-4 .book-cover-title,
+.gc-5 .book-cover-title,
+.gc-6 .book-cover-title {
+  color: var(--brand-blue-dk);
+  text-shadow: 0 1px 2px rgba(253,252,250,.75);
+}
+.gc-4 .book-cover-deco,
+.gc-5 .book-cover-deco,
+.gc-6 .book-cover-deco {
+  opacity: .045;   /* du bleu nuit sur de l'ivoire lit bien plus fort que
+                      du blanc sur du bleu nuit : moitié moins d'opacité */
+  background-image:
+    linear-gradient(rgba(15,45,107,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,45,107,1) 1px, transparent 1px);
+}
+.gc-4 .book-cover-badge,
+.gc-5 .book-cover-badge,
+.gc-6 .book-cover-badge {
+  background: rgba(253,252,250,.90);
+  border: 1px solid rgba(15,45,107,.22);
+}
+.gc-4 .badge-pdf,  .gc-5 .badge-pdf,  .gc-6 .badge-pdf  { color: #14521A; }
+.gc-4 .badge-soon, .gc-5 .badge-soon, .gc-6 .badge-soon { color: #43434C; }
+.gc-4 .badge-en,   .gc-5 .badge-en,   .gc-6 .badge-en   { color: #0F2D6B; }
 
 /* ═══════════════════════════════════════════════════════════
    RADIO LIVE BANNER
@@ -916,6 +1178,15 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 0 3px rgba(76,175,80,.3);
   animation: live-pulse 1.5s ease-in-out infinite;
 }
+/* Pastille verte simple : même teinte que .live-dot, sans halo */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4CAF50;
+  flex-shrink: 0;
+}
+.status-dot--pulse { animation: live-pulse 1.5s ease-in-out infinite; }
 @keyframes live-pulse {
   0%, 100% { box-shadow: 0 0 0 3px rgba(76,175,80,.3); }
   50%       { box-shadow: 0 0 0 6px rgba(76,175,80,.15); }
@@ -1144,7 +1415,6 @@ h1, h2, h3, h4 {
   color: var(--white);
   font-size: .9rem;
   font-family: var(--font-sans);
-  outline: none;
   transition: var(--transition);
 }
 .newsletter-input::placeholder { color: rgba(255,255,255,.65); }
@@ -1206,6 +1476,10 @@ h1, h2, h3, h4 {
   color: var(--white);
 }
 
+/* Couleurs de marque, conservées au survol */
+.social-btn--youtube, .social-btn--youtube:hover { color: #FF0000; }
+.social-btn--radio,   .social-btn--radio:hover   { color: #4CAF50; }
+
 .footer-grid h4 {
   font-family: var(--font-serif);
   font-size: 1rem;
@@ -1236,6 +1510,8 @@ h1, h2, h3, h4 {
   color: rgba(255,255,255,.55);
   margin-bottom: .85rem;
 }
+.footer-contact-item a { color: inherit; }
+.footer-live { color: #4CAF50; }
 .contact-icon {
   width: 32px; height: 32px;
   border-radius: var(--radius-sm);
@@ -1385,7 +1661,25 @@ h1, h2, h3, h4 {
   text-decoration: none;
   transition: background .25s, border-color .25s;
 }
+.nav-live-badge .live-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+}
 .nav-live-badge:hover { background: rgba(76,175,80,.18); border-color: rgba(76,175,80,.4); }
+
+/* ── Utilitaires posés par le JavaScript ─────────────────────────── */
+/* Planche d'icônes de nav.js : jamais affichée, seulement référencée */
+.svg-sprite { display: none; }
+
+/* « Aucun résultat » et « Impossible de charger », toutes collections.
+   Remplace 5 styles inline dont 3 illisibles sur fond ivoire. */
+.etat-vide {
+  grid-column: 1 / -1;   /* sans effet hors d'une grille */
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--warm-grey);
+}
 
 /* ── Accessibilité : réduction des animations (T32) ────────────
    Couvre toutes les animations du site en un seul bloc global.
