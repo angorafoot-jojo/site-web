@@ -17,8 +17,8 @@ name: CI — Validation & Déploiement
 on:
   push:
     branches: [main, dev]     # CI s'exécute sur main ET dev
-  pull_request:
-    branches: [main]          # Valide chaque PR avant merge dans main
+  pull_request:               # Valide chaque PR, y compris celles empilées
+                              # sur une autre branche que main
   workflow_dispatch:          # Lancement manuel depuis l'onglet Actions
 
 # Permissions minimales nécessaires

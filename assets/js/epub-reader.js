@@ -26,7 +26,6 @@
   /* ── Chargement dynamique de script avec SRI ────────────────── */
   function loadScript(url, integrity) {
     return new Promise(function(resolve, reject) {
-      if (document.querySelector('script[src="' + url + '"]')) return resolve();
       var s = document.createElement('script');
       s.src = url;
       if (integrity) {
@@ -34,19 +33,22 @@
         s.crossOrigin = 'anonymous';
       }
       s.onload  = resolve;
-      s.onerror = function() { reject(new Error('Failed to load ' + url)); };
+      /* Retirée du document : « Réessayer » doit pouvoir la redemander. */
+      s.onerror = function() { s.remove(); reject(new Error('Failed to load ' + url)); };
       document.head.appendChild(s);
     });
   }
 
-  var epubJsLoaded = false;
+  /* Un seul chargement, partagé si deux ouvertures se suivent de près. */
+  var chargementEpubJs = null;
 
-  async function ensureEpubJs() {
-    if (epubJsLoaded || global.ePub) { epubJsLoaded = true; return; }
-    for (var i = 0; i < CDN_SCRIPTS.length; i++) {
-      await loadScript(CDN_SCRIPTS[i].url, CDN_SCRIPTS[i].integrity);
+  function ensureEpubJs() {
+    if (!chargementEpubJs) {
+      chargementEpubJs = loadScript(CDN_SCRIPTS[0].url, CDN_SCRIPTS[0].integrity)
+        .then(function() { return loadScript(CDN_SCRIPTS[1].url, CDN_SCRIPTS[1].integrity); })
+        .catch(function(err) { chargementEpubJs = null; throw err; });
     }
-    epubJsLoaded = true;
+    return chargementEpubJs;
   }
 
   /* ── Refs DOM (résolues à l'init) ──────────────────────── */
@@ -58,11 +60,13 @@
   /* ── État ─────────────────────────────────────────────── */
   var epubBook      = null;
   var rendition     = null;
+  var cadre         = null;   /* élément qui porte le rendu du livre ouvert */
+  var travail       = null;   /* affichage ou indexation en cours (promesse) */
   var currentMode   = 'page';
   var fontSizePct   = 100;
   var currentBookId = null;
-  var currentItem   = null;   /* item courant pour le bouton Réessayer */
-  var isLoading     = false;
+  var currentItem   = null;   /* livre ouvert : Réessayer, changement de mode */
+  var ouverture     = 0;      /* numéro de l'ouverture en cours (voir openItem) */
   var lastFocused   = null;
   var bound         = false;
 
@@ -118,25 +122,59 @@
   /* ── Progress bar + flèches ─────────────────────────────── */
   function handleRelocated(location) {
     pageLoading.style.display = 'none';
-    if (location.start && location.start.percentage !== undefined) {
-      var pct = Math.round(location.start.percentage * 100);
-      pageInfo.textContent     = pct + '%';
-      progressFill.style.width = pct + '%';
-      if (currentBookId && location.start.cfi) savePos(currentBookId, location.start.cfi);
+    if (location.start && location.start.cfi) {
+      if (currentBookId) savePos(currentBookId, location.start.cfi);
+      /* Tant que l'index des positions n'est pas complet, epub.js renvoie 0 :
+         on n'affiche rien plutôt qu'un « 0 % » faux (voir indexerPositions). */
+      if (indexParLivre[currentBookId]) {
+        var pct = location.atEnd ? 100 : Math.round(location.start.percentage * 100);
+        pageInfo.textContent     = pct + ' %';
+        progressFill.style.width = pct + '%';
+      }
     }
     arrowPrev.classList.toggle('disabled', !!location.atStart);
     arrowNext.classList.toggle('disabled', !!location.atEnd);
   }
 
+  /* ── Index des positions ────────────────────────────────────
+     Nécessaire au pourcentage de lecture. Calculé après l'affichage de la
+     première page, une seule fois par livre et par visite. */
+  var indexParLivre = {};
+
+  function indexerPositions(numero) {
+    var livre = epubBook, id = currentBookId;
+    livre.locations.pause = 10;   /* ms entre deux chapitres ; 100 par défaut */
+    var pret  = indexParLivre[id]
+      ? Promise.resolve(livre.locations.load(indexParLivre[id]))
+      : livre.locations.generate(1000).then(function() {
+          indexParLivre[id] = livre.locations.save();
+        });
+    travail = pret;
+    pret.then(function() {
+      if (numero === ouverture && rendition) rendition.reportLocation();
+    }).catch(function() { /* le livre reste lisible, sans pourcentage */ });
+  }
+
   /* ── Nettoyage ──────────────────────────────────────────── */
+  /* Le livre quitte l'écran tout de suite, mais n'est détruit qu'une fois son
+     travail en cours terminé : epub.js lève des exceptions si on le détruit
+     pendant qu'il charge un chapitre. */
   function destroyReader() {
-    if (rendition) { try { rendition.destroy(); } catch(e){} rendition = null; }
-    if (epubBook)  { try { epubBook.destroy();  } catch(e){} epubBook  = null; }
-    epubViewerEl.innerHTML = '';
+    var livre = epubBook, rendu = rendition;
+    if (cadre) cadre.remove();
+    cadre = epubBook = rendition = null;
+    if (!livre) return;
+    var detruire = function() {
+      try { if (rendu) rendu.destroy(); } catch(e) {}
+      try { livre.destroy(); } catch(e) {}
+    };
+    Promise.resolve(travail).then(detruire, detruire);
+    travail = null;
   }
 
   /* ── Fermer le lecteur ──────────────────────────────────── */
   function closeReader() {
+    ouverture++;              /* abandonne un chargement encore en cours */
     overlay.classList.remove('open');
     document.body.style.overflow = '';
     readerError.classList.remove('visible');
@@ -145,8 +183,8 @@
   }
 
   /* ── Changement de mode lecture ─────────────────────────── */
-  async function switchMode(newMode) {
-    if (currentMode === newMode || !currentBookId || isLoading) return;
+  function switchMode(newMode) {
+    if (currentMode === newMode || !currentItem) return;
     savePref(PREF_MODE, newMode);    /* mémoriser le choix explicite de l'utilisateur */
     var cfi = null;
     if (rendition) {
@@ -155,15 +193,8 @@
         if (loc && loc.start) cfi = loc.start.cfi;
       } catch(e) {}
     }
-    var prevMode = currentMode;
-    currentMode  = newMode;
-    try {
-      await openItem({ id: currentBookId, _resume: cfi });
-    } catch(e) {
-      currentMode = prevMode;
-      btnPageMode.classList.toggle('active',   prevMode === 'page');
-      btnScrollMode.classList.toggle('active', prevMode === 'scroll');
-    }
+    currentMode = newMode;
+    openItem(currentItem, { cfi: cfi });
   }
 
   /* ── Zoom ───────────────────────────────────────────────── */
@@ -173,25 +204,24 @@
   }
 
   /* ── Ouverture principale ───────────────────────────────── */
-  async function openItem(item) {
-    if (isLoading) return;
+  /* item    : { id, title, epub, pdf }
+     options : { cfi } position à reprendre · { sansReprise: true } repartir du
+               début parce que la position enregistrée est invalide
 
-    var restoreCfi = item._resume || null;
+     Une ouverture remplace la précédente. Chacune prend un numéro : si le
+     lecteur est fermé, ou un autre livre ouvert, pendant un `await`, la suite
+     de l'ancienne ouverture ne touche plus à l'écran. */
+  async function openItem(item, options) {
+    var reprise = (options && options.cfi) || null;
+    var numero  = ++ouverture;
     /* Premier appel : résoudre DOM + lier événements */
     if (!bound) bindEvents();
 
-    /* Lazy-load epub.js si pas encore chargé */
-    try {
-      await ensureEpubJs();
-    } catch(err) {
-      console.error('epub-reader: impossible de charger epub.js', err);
-      return;
-    }
-
-    isLoading     = true;
-    currentBookId = item.id;
-    currentItem   = item;
-    lastFocused   = document.activeElement;
+    var dejaOuvert = overlay.classList.contains('open');
+    currentBookId  = item.id;
+    currentItem    = item;
+    /* Pas lors d'un changement de mode : le bouton actif est dans le lecteur. */
+    if (!dejaOuvert) lastFocused = document.activeElement;
     /* Restaurer la taille de police depuis la préférence sauvegardée */
     var savedFont = parseInt(getPref(PREF_FONT), 10);
     fontSizePct   = (!isNaN(savedFont) && savedFont >= 70 && savedFont <= 200) ? savedFont : 100;
@@ -207,7 +237,10 @@
     progressFill.style.width  = '0%';
     pageLoading.style.display = 'flex';
     readerError.classList.remove('visible');
-    if (errorLink) errorLink.href = item.pdf || '#';
+    if (errorLink) {
+      errorLink.href = item.pdf || '#';
+      errorLink.classList.toggle('hidden', !item.pdf);
+    }
     if (zoomLevel) zoomLevel.textContent = fontSizePct + '%';
 
     if (item.pdf) { btnReaderDl.href = item.pdf; btnReaderDl.classList.remove('hidden'); }
@@ -220,10 +253,23 @@
     btnScrollMode.classList.toggle('active', currentMode === 'scroll');
     readerBody.classList.toggle('scroll-mode', currentMode === 'scroll');
 
-    setTimeout(function() { if (btnBack) btnBack.focus(); }, 80);
+    if (!dejaOuvert) setTimeout(function() { if (btnBack) btnBack.focus(); }, 80);
+
+    var cfiEnregistre = null;
+    var introuvable   = false;
 
     try {
+      await ensureEpubJs();
+      if (numero !== ouverture) return;
+
       epubBook  = ePub(item.epub);  /* global ePub fourni par epub.js */
+
+      /* Fichier absent ou réseau coupé : epub.js l'annonce par cet événement et
+         laisse display() en attente. Sans cette écoute, l'erreur ne s'affichait
+         qu'au bout du délai de 15 s. */
+      var echecOuverture = new Promise(function(_, rej) {
+        epubBook.on('openFailed', function(err) { introuvable = true; rej(err); });
+      });
 
       /* Feuilles de style liées par le livre : retirées AVANT le rendu.
          57 EPUB sur 73 réclament un clean.css absent de leur manifeste, d'où
@@ -237,7 +283,10 @@
       });
 
       var flowMode = currentMode === 'page' ? 'paginated' : 'scrolled-continuous';
-      rendition = epubBook.renderTo('epub-viewer', {
+      cadre = document.createElement('div');
+      cadre.className = 'epub-cadre';
+      epubViewerEl.appendChild(cadre);
+      rendition = epubBook.renderTo(cadre, {
         flow: flowMode, width: '100%', height: '100%', spread: 'none'
       });
 
@@ -257,33 +306,37 @@
         });
       });
 
-      rendition.on('relocated', handleRelocated);
+      rendition.on('relocated', function(location) {
+        if (numero === ouverture) handleRelocated(location);
+      });
 
-      var cfi = restoreCfi || getPos(item.id) || undefined;
-      /* On note si le CFI vient du localStorage (pas d'un _resume) */
-      var cfiFromStorage = !restoreCfi && !!cfi;
+      if (!reprise && !(options && options.sansReprise)) cfiEnregistre = getPos(item.id);
 
+      travail = rendition.display(reprise || cfiEnregistre || undefined);
       await Promise.race([
-        rendition.display(cfi),
+        travail,
+        echecOuverture,
         new Promise(function(_, rej) { setTimeout(function() { rej(new Error('timeout')); }, 15000); })
       ]);
 
+      if (numero !== ouverture) return;
       applyEpubTheme();
       pageLoading.style.display = 'none';
+      indexerPositions(numero);
 
     } catch(err) {
+      if (numero !== ouverture) return;
       console.warn('EPUB load error:', err.message || err);
       pageLoading.style.display = 'none';
-      /* Auto-recovery : CFI localStorage invalide → on efface et réessaie depuis le début */
-      if (!item._retrying && cfiFromStorage) {
+      /* Position enregistrée invalide → on réessaie depuis le début. Pas si le
+         livre lui-même est introuvable : la position n'y est pour rien, et
+         l'effacer ferait perdre sa page au lecteur. */
+      if (cfiEnregistre && !introuvable) {
         try { localStorage.removeItem(posKey(item.id)); } catch(e) {}
-        isLoading = false;
-        openItem({ id: item.id, title: item.title, epub: item.epub, pdf: item.pdf, _retrying: true });
+        openItem(item, { sansReprise: true });
         return;
       }
       readerError.classList.add('visible');
-    } finally {
-      isLoading = false;
     }
   }
 
@@ -329,9 +382,7 @@
     var btnErrRetry = document.getElementById('btn-error-retry');
     if (btnErrRetry) {
       btnErrRetry.addEventListener('click', function() {
-        if (!currentItem) return;
-        readerError.classList.remove('visible');
-        openItem({ id: currentItem.id, title: currentItem.title, epub: currentItem.epub, pdf: currentItem.pdf });
+        if (currentItem) openItem(currentItem);
       });
     }
 

@@ -76,7 +76,8 @@
   color: #E4A84A;
 }
 
-.reader-dl-btn.hidden { display: none; }
+.reader-dl-btn.hidden,
+.reader-error-actions .hidden { display: none; }
 
 /* ══════════════════════════════════════════ READER — full-page overlay ══════════════════════════════════════════ */
 #reader-overlay {
@@ -211,6 +212,8 @@
   overflow: hidden;
   background: #FFFDF7;
 }
+
+.epub-cadre { height: 100%; }
 
 #epub-viewer iframe {
   border: none !important;
