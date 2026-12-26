@@ -1,8 +1,9 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Onze PR attendent ta décision** : neuf sur le site, et deux sur la radio (42 et 43). Trois autres PR de la radio sont fusionnées : la 41
-(jingles de minuit, le 22/12), la 31 (faux trou de minuit) et la 32 (crons en retard), le 24/12.
+**Dix PR attendent ta décision** : neuf sur le site, et la 42, une correction de texte sur la radio. Quatre autres PR de la radio
+sont fusionnées : la 41 (jingles de minuit) le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12,
+la 43 (le rapport prévient quand il échoue) le 26/12.
 
 Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
@@ -52,6 +53,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 22/12 | [41](https://github.com/angorafoot-jojo/site-web/pull/41) | Radio : jingles de minuit à 2 minutes | — |
 | ✅ fusionnée le 24/12 | [31](https://github.com/angorafoot-jojo/site-web/pull/31) | Radio : faux trou de minuit | — |
 | ✅ fusionnée le 24/12 | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | — |
+| ✅ fusionnée le 26/12 | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | — |
 | 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
 | 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
 | 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
@@ -61,7 +63,6 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
 | libre | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | aucun |
-| libre | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | faible ; alerte essayée pour de vrai le 24/12 |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
@@ -187,7 +188,7 @@ et 00:07 UTC lèverait le dernier doute.
 **Ce qui change** : le contrôle quotidien attend de nouveau 2 minutes de jingles, comme AzuraCast.
 Fusionnée le 22/12 à 16h38 UTC ; le contrôle, relancé sur `main` juste après, réussit.
 
-**À vérifier** : le premier message devrait recommencer vers 00:03:30. Première nuit, le 23/12 : 00:03:40.
+**À vérifier** : le premier message devrait recommencer vers 00:03:30. Deux premières nuits : 00:03:40 le 23/12, 00:03:43 le 24/12.
 Attendre 14 nuits avant de conclure, car le 19/12 affichait déjà 00:03:20 avec l'ancien réglage.
 
 ### PR 32 — Radio, les tâches en retard
