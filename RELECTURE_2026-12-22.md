@@ -261,7 +261,7 @@ l'annulation. Annule toujours en partant de la dernière PR fusionnée.
 | Un audit d'accessibilité complet | L'outil prévu (axe-core) a été refusé par le mode automatique. J'ai mesuré les contrastes, le clavier et les débordements autrement. Un lecteur d'écran n'a pas été essayé |
 | Mesurer le temps de chargement | Mon navigateur de test est ralenti, le chiffre aurait été faux |
 | La fin de la louange de nuit parfois coupée (23h5x) | Connue, peu gênante : le titre suivant enchaîne |
-| Le gros bouton du lecteur audio montre toujours « lecture », même pendant la lecture | Trouvé le 26/12, ancien (au moins le 08/06). Il marche, seule l'icône est fausse : `media-player.js` change l'icône sur la balise `<svg>` au lieu de `<use>`. Pas encore corrigé, demande sa propre PR |
+| Trois petits défauts du lecteur audio, vus le 26/12 | Anciens, à corriger ensemble : la page Podcasts annonce 24 enseignements, il y en a 23 ; la durée d'un message de plus d'une heure passe de « 3:16:38 » à « 196:37 » quand on le lance ; les boutons ronds de la liste ont une bordure grise, celle du navigateur |
 
 ---
 

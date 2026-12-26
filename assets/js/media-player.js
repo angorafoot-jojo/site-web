@@ -368,6 +368,8 @@
       clearSavedState();
       clearStatus();
       audio.pause(); audio.src = '';
+      /* Vider src annule l'événement « pause » : remettre l'icône à la main. */
+      ppIcon.setAttribute('href', '#icon-play');
       playerBar.classList.remove('visible');
       allRows.forEach(function(r) {
         r.classList.remove('playing', 'is-error');
@@ -444,7 +446,7 @@
       '<div class="pb-controls">' +
         '<div class="pb-btns">' +
           '<button class="pb-btn pb-skip" id="btnPrev" aria-label="Précédent"><svg width="20" height="20"><use href="#icon-skip-prev"/></svg></button>' +
-          '<button class="pb-btn-main" id="btnPlayPause" aria-label="Lecture / Pause"><svg width="18" height="18" id="ppIcon"><use href="#icon-play"/></svg></button>' +
+          '<button class="pb-btn-main" id="btnPlayPause" aria-label="Lecture / Pause"><svg width="18" height="18"><use id="ppIcon" href="#icon-play"/></svg></button>' +
           '<button class="pb-btn pb-skip" id="btnNext" aria-label="Suivant"><svg width="20" height="20"><use href="#icon-skip-next"/></svg></button>' +
         '</div>' +
         '<div class="pb-progress">' +
