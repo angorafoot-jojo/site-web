@@ -1,8 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Sept PR attendent ta décision, toutes sur le site** : de la 34 à la 40, dans l'ordre. La 29 et la 33 sont fusionnées et en
-ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
+**Six PR attendent ta décision, toutes sur le site** : de la 35 à la 40, dans l'ordre. La 29, la 33 et la 34 sont fusionnées
+et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
 
@@ -58,7 +58,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | — |
 | ✅ fusionnée le 26/12 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | — |
 | ✅ fusionnée le 26/12 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | — |
-| 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
+| ✅ fusionnée le 26/12 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | — |
 | 4 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | moyen, 141 sélecteurs retirés |
 | 5 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | moyen |
 | 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
@@ -67,7 +67,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : continue par la 34, les points mineurs.
+Mon conseil : continue par la 35, puis la 36 : elles rangent le CSS et se suivent.
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
@@ -146,6 +146,10 @@ Sur le livre : 8 pages tournées, 23 % affichés, page retrouvée après fermetu
 **Ce qui change** : l'accueil charge 195 Ko d'images au lieu de 481. Le lien « Aller au contenu »
 fonctionne sur la page radio. Des fichiers que rien n'utilisait sont supprimés, dont l'ancienne
 grille horaire de la radio.
+
+**Vérifié en ligne le 26/12** (Chrome) : 313 fichiers sur 313 identiques à la version testée, les 7 fichiers supprimés
+répondent 404 et plus rien ne les appelle, 23 pages en 375 et 1 280 px avec 0 erreur. Au clavier, « Aller au contenu »
+fonctionne sur la page radio.
 
 ### PR 35 et 36 — Le rangement du CSS
 
