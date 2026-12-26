@@ -106,6 +106,23 @@ for (const page of pages) {
 }
 for (const page of plan) if (!pages.includes(page)) refuser('sitemap.xml', `annonce ${page}, qui n'existe pas`);
 
+/* Nombres écrits à la main dans les pages. Simple avertissement : ajouter un
+   contenu ne doit pas bloquer un contributeur. */
+const COMPTES = [
+  ['articles.html', 'articles', /(\d+) articles/g],
+  ['audios.html',   'audios',   /(\d+) (?:messages audio|enseignements)/g],
+  ['index.html',    'louange',  /(\d+) cantiques/g],
+  ['livres.html',   'books',    /(\d+) livres/g],
+  ['louange.html',  'louange',  /(\d+) cantiques/g],
+  ['podcasts.html', 'podcasts', /(\d+) (?:podcasts|enseignements)/g],
+];
+for (const [page, donnees, motif] of COMPTES) {
+  const total = JSON.parse(lire(`assets/data/${donnees}.json`)).length;
+  for (const [texte, nombre] of lire(page).matchAll(motif)) {
+    if (Number(nombre) !== total) avertir(page, `annonce « ${texte} », il y en a ${total} dans ${donnees}.json`);
+  }
+}
+
 if (avertissements.length) console.warn(avertissements.map(a => `⚠ ${a}`).join('\n'));
 if (erreurs.length) {
   console.error(erreurs.map(e => `✗ ${e}`).join('\n'));

@@ -24,11 +24,9 @@
       : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   };
 
-  var fmt = function(s) {
-    return (global.EduRoyaume && global.EduRoyaume.formatDuration)
-      ? global.EduRoyaume.formatDuration(s)
-      : ((!s || isNaN(s)) ? '0:00' : Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'));
-  };
+  var fmt = function(s) { return global.EduRoyaume.formatDuration(s); };
+  /* Durée totale arrondie, comme dans les fichiers JSON (fetch-durations.mjs). */
+  var fmtTotal = function(s) { return fmt(Math.round(s)); };
 
   /* ── DOM refs ─────────────────────────────────────────── */
   var audio, playerBar, pbTitle, pbSeries, btnPP, ppIcon;
@@ -84,9 +82,7 @@
 
       var row   = allRows[idx];
       var title = row.dataset.title || (row.querySelector('.ar-title') || {}).textContent || '—';
-      var mins  = Math.floor(time / 60);
-      var secs  = String(time % 60).padStart(2, '0');
-      var label = mins + ':' + secs;
+      var label = fmt(time);
 
       var banner = document.createElement('div');
       banner.className = 'mp-resume-banner';
@@ -174,7 +170,7 @@
   function setRowDuration(row, seconds) {
     if (!row || !seconds || isNaN(seconds)) return;
     var durEl = row.querySelector('.ar-dur');
-    if (durEl) durEl.textContent = fmt(seconds);
+    if (durEl) durEl.textContent = fmtTotal(seconds);
   }
 
   /* ── État de lecture ──────────────────────────────────── */
@@ -325,7 +321,7 @@
     audio.addEventListener('canplay',  function() { clearTimeout(stallRetryId); clearStatus(); });
     audio.addEventListener('waiting',  function() { setStatus('loading', 'Mise en mémoire tampon…'); });
     audio.addEventListener('loadedmetadata', function() {
-      pbDuration.textContent = fmt(audio.duration);
+      pbDuration.textContent = fmtTotal(audio.duration);
       setRowDuration(allRows[currentIdx], audio.duration);
       /* Reprendre depuis la position sauvegardée si demandé */
       if (pendingResumeTime > 0) {
@@ -338,7 +334,7 @@
       var pct = (audio.currentTime / audio.duration) * 100;
       pbBarFill.style.width    = pct + '%';
       pbCurrent.textContent    = fmt(audio.currentTime);
-      pbDuration.textContent   = fmt(audio.duration);
+      pbDuration.textContent   = fmtTotal(audio.duration);
       setRowDuration(allRows[currentIdx], audio.duration);
       /* Sauvegarder position en localStorage (throttlé, toutes les 10s) */
       if (!saveThrottleId) {

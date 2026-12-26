@@ -58,9 +58,11 @@
       background: var(--brand-blue);
       display: flex; align-items: center; justify-content: center;
       color: #fff; flex-shrink: 0;
+      border: none; cursor: pointer;
       opacity: 0;
       transition: opacity .15s, transform .15s, background .15s;
     }
+    .ar-play-btn:focus-visible,
     .audio-row:hover .ar-play-btn,
     .audio-row.playing .ar-play-btn { opacity: 1; }
     .audio-row.playing .ar-play-btn { background: var(--gold); }
@@ -121,6 +123,7 @@
       color: var(--warm-grey); opacity: 0; transition: opacity .15s, background .15s;
       text-decoration: none; flex-shrink: 0;
     }
+    .ar-dl:focus-visible,
     .audio-row:hover .ar-dl { opacity: 1; }
     .ar-dl:hover { background: var(--ivory-dark); color: var(--brand-blue); }
 
@@ -252,6 +255,16 @@
     }
     @media (max-width: 480px) {
       .pb-btn.pb-skip { display: none; }
+      /* Progression sur sa propre ligne : à côté du titre et du bouton,
+         il ne lui restait que 23 px sur un écran de 375 px. */
+      .player-bar {
+        height: auto; min-height: 84px; padding: .5rem 1rem; gap: .35rem .85rem;
+        flex-wrap: wrap; align-content: center;
+      }
+      .pb-controls { display: contents; }
+      .pb-progress { order: 1; max-width: none; }
+      .pb-track { flex: 1 1 0; max-width: none; }
+      .pb-title { max-width: none; }
     }
 
     /* ── Ligne audio en erreur ───────────────────────────────── */

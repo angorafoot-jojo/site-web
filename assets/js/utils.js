@@ -21,15 +21,16 @@
   }
 
   /**
-   * Formate une durée en secondes en "M:SS".
+   * Formate une durée en secondes : "M:SS", ou "H:MM:SS" à partir d'une heure.
    * @param {number} seconds
    * @returns {string}
    */
   function formatDuration(seconds) {
     if (!seconds || isNaN(seconds)) return '0:00';
-    const m   = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
-    return m + ':' + String(sec).padStart(2, '0');
+    const h   = Math.floor(seconds / 3600);
+    const m   = Math.floor((seconds % 3600) / 60);
+    const sec = String(Math.floor(seconds % 60)).padStart(2, '0');
+    return h ? h + ':' + String(m).padStart(2, '0') + ':' + sec : m + ':' + sec;
   }
 
   /**
