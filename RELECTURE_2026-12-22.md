@@ -1,7 +1,7 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Trois PR attendent ta décision, toutes sur le site** : de la 38 à la 40, dans l'ordre. La 29 et les 33 à 37 sont
+**Deux PR attendent ta décision, toutes sur le site** : la 39, puis la 40. La 29 et les 33 à 38 sont
 fusionnées et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
@@ -17,7 +17,7 @@ Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est d
 | Défaut | Où le voir aujourd'hui | PR |
 |---|---|---|
 | Changer de mode dans un livre le fait disparaître | un livre → « Défilement » | 33 |
-| La page Confidentialité déborde sur téléphone (1 328 px au lieu de 375) | en ligne, sur téléphone | 38 |
+| La page Confidentialité débordait sur téléphone (1 328 px au lieu de 375) | corrigé en ligne le 26/12 | 38 |
 | Les 227 pages de détail sont presque illisibles, menu mobile inerte | n'importe quelle page de livre ou de vidéo | 29 |
 | Le menu ne s'utilise pas au clavier ; sur mobile, son bouton est mal visible | toutes les pages | 29 |
 | Le titre de la page 404 est noir sur noir | une adresse inexistante | 39 |
@@ -62,12 +62,12 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | — |
 | ✅ fusionnée le 26/12 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | — |
 | ✅ fusionnée le 26/12 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | — |
-| 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
+| ✅ fusionnée le 26/12 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | — |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : continue par les 38 et 39, qui corrigent les deux défauts visibles dont le correctif est déjà prêt.
+Mon conseil : regarde les nouvelles teintes de la 39 avant de la fusionner. La 40 ne contient que ce document.
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
@@ -188,6 +188,10 @@ nouveau, 8 refusés. En ligne (Chrome) : 311 fichiers sur 311 identiques à la v
 sur les très petits téléphones.
 
 **Vérifié** : 17 pages à 3 largeurs, 0 débordement.
+
+**Vérifié en ligne le 26/12** (Chrome) : 18 pages à 320, 375, 768 et 1 280 px, soit 72 relevés, 0 débordement et 0 erreur, contre
+7 débordements juste avant (mesurés en local, sur les deux versions exactes). Rien ne bouge sur ordinateur. Sur téléphone, le
+lien « YouTube » des séries de vidéos passe sous le titre, et l'adresse e-mail de « Qui sommes-nous » tient sur deux lignes.
 
 ### PR 39 — Les textes trop pâles
 
