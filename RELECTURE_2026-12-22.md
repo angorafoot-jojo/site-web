@@ -1,7 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Neuf PR attendent ta décision, toutes sur le site.** Les cinq PR de la radio sont fusionnées : la 41 (jingles de minuit)
+**Huit PR attendent ta décision, toutes sur le site** : de la 33 à la 40, dans l'ordre. La 29 est fusionnée et en ligne depuis le
+26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
 
@@ -55,7 +56,7 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 24/12 | [32](https://github.com/angorafoot-jojo/site-web/pull/32) | Radio : crons en retard | — |
 | ✅ fusionnée le 26/12 | [43](https://github.com/angorafoot-jojo/site-web/pull/43) | Radio : le rapport prévient quand il échoue | — |
 | ✅ fusionnée le 26/12 | [42](https://github.com/angorafoot-jojo/site-web/pull/42) | Radio : texte sur le rapport du 2 décembre | — |
-| 1 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | **moyen**, c'est la plus grosse |
+| ✅ fusionnée le 26/12 | [29](https://github.com/angorafoot-jojo/site-web/pull/29) | Site : gros défauts de l'audit | — |
 | 2 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | faible |
 | 3 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | faible |
 | 4 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | moyen, 141 sélecteurs retirés |
@@ -66,7 +67,12 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : fusionne la 29, regarde le site en ligne, puis continue.
+Mon conseil : continue par la 33, qui répare le lecteur de livres.
+
+**La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
+identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
+0 erreur, 0 appel à Google, un seul débordement (Confidentialité, réglé par la 38). Un livre s'ouvre, une vidéo se lance.
+Pour un audio, seule la durée a été lue. ⚠️ Safari et iPhone : toujours pas testés.
 
 ---
 
