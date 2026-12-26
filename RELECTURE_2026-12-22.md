@@ -1,12 +1,12 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
-Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Deux PR attendent ta décision, toutes sur le site** : la 39, puis la 40. La 29 et les 33 à 38 sont
-fusionnées et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
+Ce document te sert à relire ce qui a été fait et à savoir ce qui reste.
+**Tout le code est fusionné et en ligne depuis le 26/12.** Une seule PR reste ouverte, la 40, qui ne contient que des
+documents : celui-ci et trois guides mis à jour. Côté site, la 29 et les 33 à 39 sont fusionnées. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
 
-Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
+Sauf autre date indiquée, les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est donné à chaque fois.
 
 ---
 
@@ -14,7 +14,7 @@ Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est d
 
 **Ce qui était cassé pour les visiteurs, et qui est réparé**
 
-| Défaut | Où le voir aujourd'hui | PR |
+| Défaut (corrigé) | Où le vérifier | PR |
 |---|---|---|
 | Changer de mode dans un livre le fait disparaître | un livre → « Défilement » | 33 |
 | La page Confidentialité débordait sur téléphone (1 328 px au lieu de 375) | corrigé en ligne le 26/12 | 38 |
@@ -27,8 +27,7 @@ Tous les chiffres ont été relevés le 22/12/2026. La commande ou l'outil est d
 `main`. Résultat : 0 conflit, les 6 contrôles du site passent, 191 tests radio passent, et la
 publication simulée donne 387 fichiers, 0 fichier interne exposé, 0 page manquante.
 
-**Ce qui n'a pas été vérifié** : Safari, iPhone, et le site en ligne. Tout a été testé en local,
-sous Chromium.
+**Vérifié en ligne le 26/12**, dans Chrome, après chaque fusion. **Jamais vérifié** : Safari et un vrai iPhone.
 
 ---
 
@@ -63,16 +62,13 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | — |
 | ✅ fusionnée le 26/12 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | — |
 | ✅ fusionnée le 26/12 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | — |
-| 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
-| 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
-
-Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : regarde les nouvelles teintes de la 39 avant de la fusionner. La 40 ne contient que ce document.
+| ✅ fusionnée le 26/12 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | — |
+| 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document et trois guides | aucun |
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
 0 erreur, 0 appel à Google, un seul débordement (Confidentialité, réglé par la 38). Un livre s'ouvre, une vidéo se lance.
-Pour un audio, seule la durée a été lue. ⚠️ Safari et iPhone : toujours pas testés.
+Pour un audio, seule la durée avait été lue ; la lecture et la pause ont été vérifiées avec la 37. ⚠️ Safari et iPhone : toujours pas testés.
 
 ---
 
@@ -202,6 +198,11 @@ sommes-nous » et de « Louange » sont un peu plus foncés : c'est la teinte qu
 
 **À regarder** : l'accueil et « Nos partenaires ». Si une teinte ne te plaît pas, dis-le-moi : elle se
 change à un seul endroit, dans `style.css`.
+
+**Vérifié le 26/12** : contrastes remesurés avant la fusion, en local, sur 18 pages et 2 largeurs : 25 styles de texte trop pâles
+avant, 0 après (3 689 textes). Rien ne se déplace, sauf 2 pixels sur l'accueil : l'étiquette « Cantiques » retrouve sa bordure.
+En ligne (Chrome) : 311 fichiers sur 311 identiques à la version testée, 36 relevés, 0 erreur, 0 débordement. Couleurs montrées à
+Jonathan avant la fusion, et acceptées, y compris les petits textes de l'accueil passés de l'or au crème.
 
 ### PR 31 — Radio, le faux trou de minuit
 
