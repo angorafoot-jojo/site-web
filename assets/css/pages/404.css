@@ -14,7 +14,7 @@
 }
 .error-code {
   font-size: clamp(5rem, 20vw, 10rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   color: var(--gold, #D4A84B);
   opacity: .3;

@@ -8,14 +8,6 @@
 
    ⚠️ ORDRE DE CHARGEMENT : à lier AVANT le CSS de la page.
 
-   ⚠️ `.btn-primary` n'est VOLONTAIREMENT pas ici. Le nom désigne deux
-   boutons différents dans ce projet : une pilule dorée définie dans
-   style.css, et une pilule bleue redéfinie dans audios.css et
-   podcasts.css (dorée dans louange.css). videos.css, lui, n'en
-   redéfinit aucun et reçoit donc la version de style.css. Mettre la
-   pilule bleue ici changerait le bouton de videos. Conflit de nom
-   consigné comme dette dans CLAUDE.md, pas traité en même temps que
-   cette extraction.
    ══════════════════════════════════════════════════════════════════ */
 
 .yt-cta {
@@ -61,3 +53,14 @@
   font-size: .78rem;
   color: rgba(255, 255, 255, .45);
 }
+
+/* Bouton du bandeau (podcasts, louange). Il s'appelait .btn-primary, comme
+   la pilule dorée de style.css dont il héritait par accident. */
+.yt-cta-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--brand-blue); color: #fff;
+  padding: .75rem 1.5rem; border-radius: 99px;
+  font-size: .86rem; font-weight: 700; text-decoration: none;
+  transition: background .2s, transform .15s; white-space: nowrap;
+}
+.yt-cta-btn:hover { background: var(--brand-blue-dk); transform: scale(1.04); }

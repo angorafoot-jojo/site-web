@@ -586,8 +586,8 @@ autre entrée ne pointe un fichier absent.
 |---|---|---|
 | m1 | ✅ **Retiré le 22/12/2026.** `api.rss2json.com` autorisé dans `connect-src` — **jamais appelé** nulle part | `grep -rn rss2json --include='*.js' --include='*.html' .` → seulement la ligne CSP |
 | m2 | ✅ **Supprimé le 22/12/2026.** `assets/data/pages-meta.json` n'est référencé par aucun code | `grep -rn 'pages-meta' .` → 0 hors le fichier lui-même |
-| m3 | CSS mort : `.newsletter-form`, `.newsletter-input` (7 règles) — reliquat du formulaire supprimé, alors qu'aucun HTML ne les utilise | `grep -rn newsletter --include='*.html' .` → 0 |
-| m4 | ~105 classes CSS sur 481 ne sont référencées nulle part (chiffre indicatif : les classes construites dynamiquement, type `gc-N`, gonflent le total) | script d'analyse, §CSS |
+| m3 | ✅ **Supprimé le 22/12/2026.** CSS mort : `.newsletter-form`, `.newsletter-input` (7 règles) — reliquat du formulaire supprimé, alors qu'aucun HTML ne les utilise | `grep -rn newsletter --include='*.html' .` → 0 |
+| m4 | ✅ **Supprimé le 22/12/2026** : 82 classes, 141 sélecteurs. ~105 classes CSS sur 481 ne sont référencées nulle part (chiffre indicatif : les classes construites dynamiquement, type `gc-N`, gonflent le total) | script d'analyse, §CSS |
 | m5 | ➖ **Laissé tel quel, volontairement** (22/12/2026) : X lit les balises `og:` à défaut ; les ajouter recopierait 3 lignes sur 240 pages sans effet. Twitter Card réduite à `twitter:card` — pas de `twitter:title/description/image` (le repli sur `og:` fonctionne, mais ce n'est pas ce qu'annonce le §10) | 1 balise `twitter:` par page |
 | m6 | ✅ **Ajoutés le 22/12/2026** (12 pages et 227 générées). `og:image:width/height/alt`, `og:locale`, `og:site_name` absents partout | `grep -rn 'og:image:width' *.html` → 0 |
 | m7 | ✅ **Corrigé le 22/12/2026**, plus un vrai `<main>`. `404.html` sans `<meta name="robots" content="noindex">` ni `description` | lecture |

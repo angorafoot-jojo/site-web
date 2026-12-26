@@ -114,10 +114,6 @@
     }
 
     /* Unavailable tracks (file missing) */
-    .audio-row.unavailable-track { opacity: .45; pointer-events: none; }
-    .audio-row.unavailable-track .ar-play-btn { cursor: default; }
-    .ar-soon { font-size: .72rem; font-weight: 600; color: var(--warm-grey); font-style: italic; white-space: nowrap; }
-
     /* Download / External link */
     .ar-dl {
       width: 30px; height: 30px; border-radius: 50%;
@@ -129,13 +125,6 @@
     .ar-dl:hover { background: var(--ivory-dark); color: var(--brand-blue); }
 
     /* Google Drive badge */
-    .ar-gdrive-badge {
-      font-size: .63rem; font-weight: 700; letter-spacing: .04em;
-      color: rgba(30,79,163,.5); background: rgba(30,79,163,.07);
-      padding: .12rem .45rem; border-radius: 99px;
-      white-space: nowrap; flex-shrink: 0;
-    }
-
     /* ══════════════════════════════════════════════════════
        STICKY PLAYER BAR
     ══════════════════════════════════════════════════════ */

@@ -52,7 +52,7 @@
 .vslide-title {
   font-family: var(--font-serif, Georgia, serif);
   font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 800;
+  font-weight: 700;
   color: #111;
   margin-bottom: 1.25rem;
   line-height: 1.2;
@@ -147,7 +147,7 @@
 }
 .theme-ref {
   font-size: .68rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--gold);
@@ -195,7 +195,7 @@
   align-items: center;
   gap: .45rem;
   font-size: .68rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .1em;
   color: #4CAF50;
   background: rgba(76, 175, 80, .12);

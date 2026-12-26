@@ -17,7 +17,7 @@
    Le comportement, lui, est dans assets/js/epub-reader.js.
    ══════════════════════════════════════════════════════════════════ */
 
-/* livres.css *//* ── Variables ─────────────────────────────────────── */
+/* ── Variables ─────────────────────────────────────── */
 :root {
   --reader-bg:     #0d1117;
   --reader-bar:    #161b27;
