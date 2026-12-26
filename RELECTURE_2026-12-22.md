@@ -1,8 +1,8 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Cinq PR attendent ta décision, toutes sur le site** : de la 36 à la 40, dans l'ordre. Les 29, 33, 34 et 35 sont fusionnées
-et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
+**Quatre PR attendent ta décision, toutes sur le site** : de la 37 à la 40, dans l'ordre. Les 29, 33, 34, 35 et 36 sont
+fusionnées et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
 
@@ -60,14 +60,14 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [33](https://github.com/angorafoot-jojo/site-web/pull/33) | Lecteur de livres | — |
 | ✅ fusionnée le 26/12 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | — |
 | ✅ fusionnée le 26/12 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | — |
-| 5 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | moyen |
+| ✅ fusionnée le 26/12 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | — |
 | 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : continue par la 36, la suite du rangement du CSS.
+Mon conseil : continue par la 37, puis les 38 et 39, qui corrigent les deux derniers défauts visibles.
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
@@ -166,6 +166,10 @@ perdu leur animation.
 **La 35, vérifiée en ligne le 26/12** (Chrome) : affichage relevé avant et après la fusion sur 18 pages, en 375 et 1 280 px,
 soit 17 126 éléments et 274 016 valeurs. Aucun élément du site déplacé ni redimensionné, 0 erreur. Seuls changements : les
 titres passés au bleu nuit, et la graisse 800 devenue 700 (sans effet visible : aucun fichier de police 800 n'existe).
+
+**La 36, vérifiée le 26/12** : en ligne (Chrome), 311 fichiers sur 311 identiques à la version testée et 23 pages en 375 et
+1 280 px, 0 erreur. Avant/après comparé en local, sur les deux versions exactes : 451 325 valeurs, animations, menu mobile et
+menus déroulants ouverts compris. Un seul changement : au clavier, les liens du menu ont des coins de 4 px au lieu de 2.
 
 ### PR 37 — Les contrôles automatiques
 
