@@ -1,7 +1,7 @@
 # Relecture — travaux du 21 et 22 décembre 2026
 
 Ce document te sert à relire, puis à fusionner, dans l'ordre et sans surprise.
-**Quatre PR attendent ta décision, toutes sur le site** : de la 37 à la 40, dans l'ordre. Les 29, 33, 34, 35 et 36 sont
+**Trois PR attendent ta décision, toutes sur le site** : de la 38 à la 40, dans l'ordre. La 29 et les 33 à 37 sont
 fusionnées et en ligne depuis le 26/12. Les cinq PR de la radio sont fusionnées aussi : la 41 (jingles de minuit)
 le 22/12, la 31 (faux trou de minuit) et la 32 (crons en retard) le 24/12, la 43 (le rapport prévient quand il échoue)
 et la 42 (texte) le 26/12.
@@ -61,13 +61,13 @@ fusionne la dernière ensuite**. Avec un merge commit : aucun.
 | ✅ fusionnée le 26/12 | [34](https://github.com/angorafoot-jojo/site-web/pull/34) | Points mineurs de l'audit | — |
 | ✅ fusionnée le 26/12 | [35](https://github.com/angorafoot-jojo/site-web/pull/35) | CSS mort et doublons | — |
 | ✅ fusionnée le 26/12 | [36](https://github.com/angorafoot-jojo/site-web/pull/36) | Découpage de `style.css` | — |
-| 6 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | aucun pour les visiteurs |
+| ✅ fusionnée le 26/12 | [37](https://github.com/angorafoot-jojo/site-web/pull/37) | Contrôles automatiques | — |
 | 7 | [38](https://github.com/angorafoot-jojo/site-web/pull/38) | Débordement sur téléphone | faible |
 | 8 | [39](https://github.com/angorafoot-jojo/site-web/pull/39) | Textes trop pâles | faible, mais **visible** |
 | 9 | [40](https://github.com/angorafoot-jojo/site-web/pull/40) | Ce document | aucun |
 
 Tu peux t'arrêter après n'importe quelle étape : le site reste cohérent à chaque niveau.
-Mon conseil : continue par la 37, puis les 38 et 39, qui corrigent les deux derniers défauts visibles.
+Mon conseil : continue par les 38 et 39, qui corrigent les deux défauts visibles dont le correctif est déjà prêt.
 
 **La 29, vérifiée en ligne le 26/12 à 03h37 UTC** (Chrome, sur `angorafoot-jojo.github.io/site-web/`) : 303 fichiers sur 303
 identiques à la version testée (toutes les pages, CSS, JS, polices et données) ; 23 pages ouvertes en 375 et 1 280 px,
@@ -179,6 +179,9 @@ J'ai provoqué 19 défauts différents : les 19 ont été refusés.
 
 Un avertissement restera affiché tant que les deux « Direction Spirituelle » seront identiques.
 
+**Vérifié le 26/12** : les deux contrôles tournent sur GitHub à chaque mise en ligne. Avant la fusion, 8 défauts provoqués de
+nouveau, 8 refusés. En ligne (Chrome) : 311 fichiers sur 311 identiques à la version testée, un message audio lu et mis en pause.
+
 ### PR 38 — Le débordement sur téléphone
 
 **Ce qui change** : la page Confidentialité tient dans l'écran. Quatre autres pages dépassaient un peu
@@ -252,6 +255,7 @@ l'annulation. Annule toujours en partant de la dernière PR fusionnée.
 | Un audit d'accessibilité complet | L'outil prévu (axe-core) a été refusé par le mode automatique. J'ai mesuré les contrastes, le clavier et les débordements autrement. Un lecteur d'écran n'a pas été essayé |
 | Mesurer le temps de chargement | Mon navigateur de test est ralenti, le chiffre aurait été faux |
 | La fin de la louange de nuit parfois coupée (23h5x) | Connue, peu gênante : le titre suivant enchaîne |
+| Le gros bouton du lecteur audio montre toujours « lecture », même pendant la lecture | Trouvé le 26/12, ancien (au moins le 08/06). Il marche, seule l'icône est fausse : `media-player.js` change l'icône sur la balise `<svg>` au lieu de `<use>`. Pas encore corrigé, demande sa propre PR |
 
 ---
 
