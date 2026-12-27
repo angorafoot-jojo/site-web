@@ -1,0 +1,73 @@
+2026/12/27 00:00:06 [clock.main:2] We must catchup 1.10 seconds!
+2026/12/27 00:00:07 [clock.main:2] We must catchup 1.54 seconds!
+2026/12/27 00:00:09 [clock.main:2] We must catchup 2.34 seconds!
+2026/12/27 00:00:10 [clock.main:2] We must catchup 2.47 seconds!
+2026/12/27 00:00:11 [clock.main:2] We must catchup 3.08 seconds!
+2026/12/27 00:00:12 [clock.main:2] We must catchup 3.64 seconds!
+2026/12/27 00:00:13 [clock.main:2] We must catchup 4.10 seconds!
+2026/12/27 00:00:14 [clock.main:2] We must catchup 4.56 seconds!
+2026/12/27 00:00:15 [clock.main:2] We must catchup 5.12 seconds!
+2026/12/27 00:00:16 [clock.main:2] We must catchup 5.66 seconds!
+2026/12/27 00:00:17 [clock.main:2] We must catchup 6.21 seconds!
+2026/12/27 00:00:18 [clock.main:2] We must catchup 6.76 seconds!
+2026/12/27 00:00:20 [clock.main:2] We must catchup 7.38 seconds!
+2026/12/27 00:00:21 [clock.main:2] We must catchup 7.92 seconds!
+2026/12/27 00:00:22 [clock.main:2] We must catchup 8.33 seconds!
+2026/12/27 00:00:23 [clock.main:2] We must catchup 8.91 seconds!
+2026/12/27 00:00:24 [clock.main:2] We must catchup 9.33 seconds!
+2026/12/27 00:00:25 [clock.main:2] We must catchup 9.96 seconds!
+2026/12/27 00:00:26 [clock.main:2] We must catchup 10.47 seconds!
+2026/12/27 00:00:27 [clock.main:2] We must catchup 10.94 seconds!
+2026/12/27 00:00:28 [clock.main:2] We must catchup 11.12 seconds!
+2026/12/27 00:00:29 [clock.main:2] We must catchup 11.80 seconds!
+2026/12/27 00:00:30 [clock.main:2] We must catchup 12.49 seconds!
+2026/12/27 00:00:31 [clock.main:2] We must catchup 12.60 seconds!
+2026/12/27 00:00:32 [clock.main:2] We must catchup 11.77 seconds!
+2026/12/27 00:00:34 [clock.main:2] We must catchup 10.73 seconds!
+2026/12/27 00:00:35 [clock.main:2] We must catchup 8.12 seconds!
+2026/12/27 00:00:36 [clock.main:2] We must catchup 6.01 seconds!
+2026/12/27 00:00:37 [clock.main:2] We must catchup 4.91 seconds!
+2026/12/27 00:00:38 [clock.main:2] We must catchup 3.69 seconds!
+2026/12/27 00:00:39 [clock.main:2] We must catchup 1.73 seconds!
+2026/12/27 00:01:42 [lang.deprecated:2] WARNING: "map_metadata" is deprecated and will be removed in future version. Please use "metadata.map" instead.
+2026/12/27 00:01:42 [lang.deprecated:2] WARNING: "map_metadata" is deprecated and will be removed in future version. Please use "metadata.map" instead.
+2026/12/27 00:01:42 [error_jingle:3] "/usr/local/share/icecast/web/error.mp3" is static, resolving once for all...
+2026/12/27 00:01:42 [error_jingle:3] Prepared "/usr/local/share/icecast/web/error.mp3" (RID 7).
+2026/12/27 00:01:43 [safe_fallback:3] Switch to error_jingle.
+2026/12/27 00:01:43 [playlist_000_transition:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_3.mp3" (RID 12).
+2026/12/27 00:01:43 [safe_fallback:3] Switch to amplify_0 with transition.
+2026/12/27 00:01:43 [live_fallback:3] Switch to cross_0.
+2026/12/27 00:01:43 [interrupting_fallback:3] Switch to requests_fallback.
+2026/12/27 00:01:43 [requests_fallback:3] Switch to autodj_fallback.
+2026/12/27 00:01:43 [autodj_fallback:3] Switch to schedule_switch.
+2026/12/27 00:01:43 [schedule_switch:3] Switch to metadata.map_0.
+2026/12/27 00:01:54 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" (RID 16).
+2026/12/27 00:03:55 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_3.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:03:56 [playlist_bloc_a_serie_du_jour:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_message_05_vous_etes_a_lecoute_de_levangile_du_royaume.mp3" (RID 8).
+2026/12/27 00:03:56 [schedule_switch:3] Switch to cue_playlist_bloc_a_serie_du_jour with forgetful transition.
+2026/12/27 00:03:56 [autodj_fallback:3] Switch to dynamic_startup with forgetful transition.
+2026/12/27 00:03:56 [dynamic_startup:3] Switch to cue_next_song.
+2026/12/27 00:05:24 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/jingles_de_transition_2.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:05:25 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_message_05_vous_etes_a_lecoute_de_levangile_du_royaume.mp3" (RID 17).
+2026/12/27 00:05:36 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_message_05_vous_etes_a_lecoute_de_levangile_du_royaume.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:05:36 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/2020_tian_le_pardon_5.mp3" (RID 18).
+2026/12/27 00:15:15 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/2020_tian_le_pardon_5.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:15:15 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_08_prenons_un_moment_pour_ecouter_la_parole.mp3" (RID 19).
+2026/12/27 00:15:24 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_08_prenons_un_moment_pour_ecouter_la_parole.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:15:25 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_001.mp3" (RID 20).
+2026/12/27 00:19:04 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_001.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:19:04 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_002.mp3" (RID 21).
+2026/12/27 00:23:05 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_002.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:23:06 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_003.mp3" (RID 22).
+2026/12/27 00:26:19 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/2_pierre_003.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:26:20 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_022.mp3" (RID 23).
+2026/12/27 00:30:58 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_022.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:30:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_023.mp3" (RID 24).
+2026/12/27 00:38:20 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_023.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:38:20 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_024.mp3" (RID 25).
+2026/12/27 00:42:26 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_024.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:42:26 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_025.mp3" (RID 26).
+2026/12/27 00:45:23 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_025.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:45:23 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_026.mp3" (RID 27).
+2026/12/27 00:49:06 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_026.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/27 00:49:06 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ézéchiel_027.mp3" (RID 28).

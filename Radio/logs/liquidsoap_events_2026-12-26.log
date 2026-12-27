@@ -574,3 +574,295 @@
 2026/12/26 20:54:01 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/16 - I Will Not Be Silent - Calabar HF.mp3" ended: Ffmpeg_decoder.End_of_file.
 2026/12/26 20:54:02 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/44 - Great is, Ascribe - Ketu HF.mp3" (RID 289).
 2026/12/26 20:54:03 [clock.main:2] We must catchup 1.12 seconds!
+2026/12/26 21:04:59 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/44 - Great is, Ascribe - Ketu HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:05:00 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/07 - There is no Lie (Imah Adegoke & Mary Umoh).mp3" (RID 290).
+2026/12/26 21:11:51 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/07 - There is no Lie (Imah Adegoke & Mary Umoh).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:11:51 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/33 - By the word of the lord - Ketu HF.mp3" (RID 291).
+2026/12/26 21:17:10 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/33 - By the word of the lord - Ketu HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:17:10 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/77 - We Shall Not Fear - Nonso Njoku.mp3" (RID 292).
+2026/12/26 21:22:28 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/77 - We Shall Not Fear - Nonso Njoku.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:22:29 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/58 - Rejoice - PHF.mp3" (RID 293).
+2026/12/26 21:28:28 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/58 - Rejoice - PHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:28:28 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_07_place_a_la_lecture_de_la_bible.mp3" (RID 294).
+2026/12/26 21:28:41 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_bible_07_place_a_la_lecture_de_la_bible.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:28:42 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_018.mp3" (RID 295).
+2026/12/26 21:34:17 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_018.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:34:18 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_019.mp3" (RID 296).
+2026/12/26 21:40:04 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_019.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:40:05 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_020.mp3" (RID 297).
+2026/12/26 21:45:59 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_020.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:45:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_021.mp3" (RID 298).
+2026/12/26 21:50:58 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_021.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:50:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_022.mp3" (RID 299).
+2026/12/26 21:59:59 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_022.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 21:59:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_023.mp3" (RID 300).
+2026/12/26 22:06:54 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_023.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:06:55 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_024.mp3" (RID 301).
+2026/12/26 22:13:10 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/luc_024.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:13:10 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_louange_06_que_la_louange_seleve.mp3" (RID 302).
+2026/12/26 22:13:21 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_avant_louange_06_que_la_louange_seleve.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:13:22 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/12 - As We Worship - Toronto & Winnipeg HF.mp3" (RID 303).
+2026/12/26 22:23:31 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/12 - As We Worship - Toronto & Winnipeg HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:23:31 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique-A jamais, tu seras l_Agneau de Dieu.mp3" (RID 304).
+2026/12/26 22:32:43 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique-A jamais, tu seras l_Agneau de Dieu.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:32:43 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/50 - Jesus is Alpha - PHF.mp3" (RID 305).
+2026/12/26 22:40:52 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/50 - Jesus is Alpha - PHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:40:53 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/81 - As We Worship In Ypur Presence.mp3" (RID 306).
+2026/12/26 22:47:46 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/81 - As We Worship In Ypur Presence.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:47:46 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/01 - Holy is the Lord (Emmanuel Umoh).mp3" (RID 307).
+2026/12/26 22:55:01 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/01 - Holy is the Lord (Emmanuel Umoh).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 22:55:02 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/10 - He Has Given Me & Emmanuel You Joy Over Us (Medley) (Abasiama Timothy & Imah Adegoke).mp3" (RID 308).
+2026/12/26 22:55:03 [clock.main:2] We must catchup 1.27 seconds!
+2026/12/26 22:55:04 [clock.main:2] We must catchup 1.14 seconds!
+2026/12/26 23:03:36 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/SWBN Lead Concert Live Worship/10 - He Has Given Me & Emmanuel You Joy Over Us (Medley) (Abasiama Timothy & Imah Adegoke).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:03:37 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/32 - There is A Mighty River Flowing - Ketu HF.mp3" (RID 309).
+2026/12/26 23:10:42 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/32 - There is A Mighty River Flowing - Ketu HF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:10:43 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_musical_station_fm_parole_prophetique_01.mp3" (RID 310).
+2026/12/26 23:10:52 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Jingle/jingle_musical_station_fm_parole_prophetique_01.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:10:53 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/josué_023.mp3" (RID 311).
+2026/12/26 23:13:58 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/josué_023.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:13:59 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/josué_024.mp3" (RID 312).
+2026/12/26 23:19:46 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/josué_024.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:19:46 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_053.mp3" (RID 313).
+2026/12/26 23:22:14 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_053.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:22:15 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_054.mp3" (RID 314).
+2026/12/26 23:25:24 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_054.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:25:25 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_055.mp3" (RID 315).
+2026/12/26 23:27:54 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_055.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:27:55 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_056.mp3" (RID 316).
+2026/12/26 23:30:16 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/La bible/ésaïe_056.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:30:16 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique sa miséricorde.mp3" (RID 317).
+2026/12/26 23:33:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:37 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique sa miséricorde.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:33:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:37 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/80 - I Will Call Upon The Lord.mp3" (RID 318).
+2026/12/26 23:33:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:33:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:02 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:03 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:04 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:06 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:08 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:13 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:34:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:00 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:02 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:05 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:35:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:11 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:13 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:15 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:28 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:33 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:37 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:42 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:36:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:25 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:26 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:27 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:29 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:30 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:31 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:32 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:34 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:35 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:36 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:38 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:39 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:40 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:41 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:43 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:44 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:45 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:46 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:47 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:48 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:49 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:50 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:51 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:52 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:53 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:54 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:55 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:56 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:57 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:58 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:37:59 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:01 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:02 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:04 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:04 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:06 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:07 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:08 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:09 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:10 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:12 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:13 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:14 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:15 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:16 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:17 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:18 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:19 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:20 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:21 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:22 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:23 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:24 [request.dynamic:3] Fetch failed: retry.
+2026/12/26 23:38:44 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/80 - I Will Call Upon The Lord.mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:38:45 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/WhatsApp Audio 2022-03-15 at 01.33.50 (1)(1).mp3" (RID 425).
+2026/12/26 23:48:12 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/WhatsApp Audio 2022-03-15 at 01.33.50 (1)(1).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:48:13 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique Jahweh, Tu es élevé au dessus de tout (1).mp3" (RID 1160).
+2026/12/26 23:53:02 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/Cantique Jahweh, Tu es élevé au dessus de tout (1).mp3" ended: Ffmpeg_decoder.End_of_file.
+2026/12/26 23:53:03 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/14 - Great & Marvelluos - Toronto HF.mp3" (RID 1161).
