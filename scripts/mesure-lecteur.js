@@ -6,7 +6,10 @@
      · le texte ne saute jamais quand un chapitre arrive ou se vide ;
      · l'écran n'est jamais vide ;
      · la fin est atteinte (100 %), et le début aussi en remontant ;
-     · un livre fermé puis rouvert reprend à moins d'un écran (repriseMax, px).
+     · après un grand saut, la page enregistrée est bien la nouvelle ;
+     · un livre fermé puis rouvert retrouve le même paragraphe. `repriseMax` est
+       le plus grand écart, en px : la reprise se fait au début du paragraphe,
+       d'où 963 px à 375 px de large pour les plus longs (28/12/2026).
 
    Usage : ouvrir livres.html à la largeur voulue (375 px pour un téléphone),
    coller ce fichier dans la console, puis :
@@ -14,6 +17,9 @@
      await mesureLecteur()              les 73 contenus, environ 10 minutes
      await mesureLecteur({ lot: 0, sur: 18 })     un dix-huitième seulement
      await mesureGrosLivre()            un livre fabriqué de 120 chapitres
+
+   Un ordinateur rapide cache les défauts d'attente. Refaire l'essai avec le
+   processeur ralenti 6 fois (outils de développement de Chrome, Performance).
 
    ⚠️ Efface puis réécrit les positions de lecture enregistrées sur ce site.
    ============================================================ */
@@ -106,8 +112,17 @@
       await defiler(1050, bilan);
       if ($('reader-page-info').textContent !== '100 %') note(`fin à ${$('reader-page-info').textContent}`);
 
-      boite().scrollTop = (boite().scrollHeight - boite().clientHeight) * 0.6;
-      await dort(400);
+      /* Un grand saut arrive sur un chapitre vidé. Bouger d'un pixel et revenir
+         oblige epub.js à relever la page : elle doit déjà être la bonne. */
+      const page = () => localStorage.getItem(`epub_pos_v1_${livre.id}`);
+      for (const part of [0.1, 0.6]) {
+        boite().scrollTop = (boite().scrollHeight - boite().clientHeight) * part;
+        await dort(1200);
+        const notee = page();
+        boite().scrollTop += 1; await dort(250);
+        boite().scrollTop -= 1; await dort(400);
+        if (page() !== notee) note(`page enregistrée fausse après un saut à ${part * 100} %`);
+      }
       const avant = repere(), yAvant = position(avant);
       await fermer();
       await ouvrir(livre);

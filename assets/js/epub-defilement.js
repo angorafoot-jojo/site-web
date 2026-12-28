@@ -29,6 +29,7 @@
     var boite      = gestion.container;      /* l'élément qui défile */
     var enRepos    = true;
     var demandee   = false;                  /* une vérification attend déjà */
+    var aRelever   = false;                  /* un chapitre est arrivé à l'écran */
     var attentes   = [];                     /* chargements en cours */
     var pose       = 0;                      /* numéro du dernier passage demandé */
     var minuteurRepos, minuteurCadence;
@@ -62,8 +63,11 @@
     function afficher(vue) {
       vue.vide = false;
       return attendre(vue.display(gestion.request))
-        .then(function(present) { if (present) vue.show(); },
-              function() { vue.illisible = true; })
+        .then(function(present) {
+          if (!present) return;
+          vue.show();
+          if (distance(vue, boite.getBoundingClientRect()) === 0) aRelever = true;
+        }, function() { vue.illisible = true; })
         .then(gestion.check);
     }
 
@@ -115,6 +119,15 @@
         vue.sectionRender = null;
         vue.section.unload();
       });
+
+      /* 5. epub.js relève la page lue dès que le défilement s'arrête. Après un
+         grand saut, l'écran est encore vide à ce moment-là : il ne trouve rien,
+         et le livre rouvrirait à l'ancien endroit. On la lui fait relever de
+         nouveau, maintenant que le texte est là. */
+      if (aRelever && enRepos) {
+        aRelever = false;
+        rendition.reportLocation();
+      }
       return Promise.resolve(false);
     };
 
