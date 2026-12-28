@@ -158,15 +158,18 @@
   /* ── Nettoyage ──────────────────────────────────────────── */
   /* Le livre quitte l'écran tout de suite, mais n'est détruit qu'une fois son
      travail en cours terminé : epub.js lève des exceptions si on le détruit
-     pendant qu'il charge un chapitre. */
+     pendant qu'il charge un chapitre. D'ici là, son cadre est masqué et non
+     retiré : hors de la page, les chapitres ne finiraient jamais de charger et
+     le livre continuerait à tourner en arrière-plan. */
   function destroyReader() {
-    var livre = epubBook, rendu = rendition;
-    if (cadre) cadre.remove();
+    var livre = epubBook, rendu = rendition, ancien = cadre;
+    if (ancien) ancien.classList.add('sortant');
     cadre = epubBook = rendition = null;
-    if (!livre) return;
+    if (!livre) { if (ancien) ancien.remove(); return; }
     var detruire = function() {
       try { if (rendu) rendu.destroy(); } catch(e) {}
       try { livre.destroy(); } catch(e) {}
+      if (ancien) ancien.remove();
     };
     Promise.resolve(travail).then(detruire, detruire);
     travail = null;
@@ -182,25 +185,38 @@
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
+  /* Passage affiché en ce moment, ou null. */
+  function passageActuel() {
+    try { return rendition.currentLocation().start.cfi; } catch(e) { return null; }
+  }
+
   /* ── Changement de mode lecture ─────────────────────────── */
   function switchMode(newMode) {
     if (currentMode === newMode || !currentItem) return;
     savePref(PREF_MODE, newMode);    /* mémoriser le choix explicite de l'utilisateur */
-    var cfi = null;
-    if (rendition) {
-      try {
-        var loc = rendition.currentLocation();
-        if (loc && loc.start) cfi = loc.start.cfi;
-      } catch(e) {}
-    }
+    var cfi = passageActuel();
     currentMode = newMode;
     openItem(currentItem, { cfi: cfi });
   }
 
   /* ── Zoom ───────────────────────────────────────────────── */
+  /* Agrandir le texte allonge les chapitres : sans retour au passage lu, on se
+     retrouve des pages plus haut. Le délai laisse epub.js redimensionner, et
+     regroupe plusieurs clics de suite. */
+  var passageZoom = null, delaiZoom = null;
+
   function applyZoom() {
-    if (rendition) rendition.themes.fontSize(fontSizePct + '%');
     if (zoomLevel) zoomLevel.textContent = fontSizePct + '%';
+    if (!rendition) return;
+    var numero = ouverture;
+    passageZoom = passageZoom || passageActuel();
+    rendition.themes.fontSize(fontSizePct + '%');
+    clearTimeout(delaiZoom);
+    delaiZoom = setTimeout(function() {
+      var cfi = passageZoom;
+      passageZoom = null;
+      if (cfi && rendition && numero === ouverture) rendition.display(cfi).catch(function() {});
+    }, 250);
   }
 
   /* ── Ouverture principale ───────────────────────────────── */
@@ -282,12 +298,20 @@
         });
       });
 
-      var flowMode = currentMode === 'page' ? 'paginated' : 'scrolled-continuous';
+      /* En défilement, le gestionnaire par défaut d'epub.js n'affiche qu'un
+         chapitre à la fois : on restait bloqué sur la page de titre. Seul
+         « continuous » enchaîne les chapitres. `offset` est la distance (px)
+         autour de l'écran où il les garde : très grande, tout le livre reste
+         en place, sans chapitre retiré ou ajouté pendant la lecture. */
+      var enPages = currentMode === 'page';
       cadre = document.createElement('div');
       cadre.className = 'epub-cadre';
       epubViewerEl.appendChild(cadre);
       rendition = epubBook.renderTo(cadre, {
-        flow: flowMode, width: '100%', height: '100%', spread: 'none'
+        manager: enPages ? 'default' : 'continuous',
+        flow:    enPages ? 'paginated' : 'scrolled',
+        offset:  enPages ? 0 : 1e7,
+        width: '100%', height: '100%', spread: 'none'
       });
 
       /* Swipe dans les iframes */
@@ -312,7 +336,16 @@
 
       if (!reprise && !(options && options.sansReprise)) cfiEnregistre = getPos(item.id);
 
-      travail = rendition.display(reprise || cfiEnregistre || undefined);
+      /* Avant l'affichage : appliqué après, le thème agrandit le texte une fois
+         la page reprise en place, et la lecture recule à chaque ouverture. */
+      applyEpubTheme();
+
+      /* Le second appel replace la page : au premier, la mise en forme n'est
+         pas toujours terminée et on arrive une ou deux pages trop haut. */
+      var rendu = rendition, passage = reprise || cfiEnregistre || undefined;
+      travail = rendu.display(passage).then(function() {
+        if (passage && numero === ouverture) return rendu.display(passage);
+      });
       await Promise.race([
         travail,
         echecOuverture,
@@ -320,7 +353,6 @@
       ]);
 
       if (numero !== ouverture) return;
-      applyEpubTheme();
       pageLoading.style.display = 'none';
       indexerPositions(numero);
 
