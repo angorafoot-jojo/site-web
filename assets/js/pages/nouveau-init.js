@@ -2,7 +2,7 @@
    Page « Nouveau » (nouveau.html) — vue d'ensemble des derniers contenus.
    Chaque section se remplit depuis les JSON de assets/data/ et lance
    le contenu DIRECTEMENT (pas de page intermédiaire) :
-     1. Dernière vidéo ajoutée        → videos.json   → lien YouTube
+     1. Vidéo la plus récente         → videos.json   → lien YouTube
      2. Derniers messages audio (×3)  → audios.json   → lecture dans la barre player
      3. Dernières séries podcast (×3) → podcasts.json → lecture dans la barre player
      4. Louange mise en avant         → louange.json  → lien YouTube
@@ -29,7 +29,7 @@
     link.rel    = 'noopener noreferrer';
   }
 
-  /* ── 1. Dernière vidéo ajoutée → YouTube ────────────────────── */
+  /* ── 1. Vidéo la plus récente → YouTube ────────────────────── */
   (function () {
     var thumb = document.getElementById('nv-video-thumb');
     var meta  = document.getElementById('nv-video-meta');
@@ -38,7 +38,8 @@
     if (!title) return;
 
     loadJson('videos.json').then(function (videos) {
-      var v = videos[videos.length - 1];
+      /* La plus récente par sa date : l'ordre du fichier suit les séries. */
+      var v = videos.reduce(function (a, b) { return b.date > a.date ? b : a; }, videos[0]);
       if (!v || !v.title || !v.youtube_id) return;
       if (thumb) { thumb.src = 'https://img.youtube.com/vi/' + encodeURIComponent(v.youtube_id) + '/mqdefault.jpg'; thumb.alt = v.title; }
       if (meta)  meta.innerHTML = '<span>' + esc(v.series || 'Vidéo') + '</span><span>' + esc(v.meta || 'Dernier ajout') + '</span>';
@@ -102,7 +103,7 @@
       var a = fr.filter(function (x) { return x.featured; })[0]
         || fr.sort(function (x, y) { return y.year - x.year || y.id - x.id; })[0];
       if (!a || !a.title) return;
-      if (meta) meta.innerHTML = '<span>' + esc(String(a.year || '')) + '</span><span>Article mis en avant</span>';
+      if (meta) meta.innerHTML = '<span>' + esc(String(a.year || '')) + '</span><span>Article</span>';
       title.textContent = a.title;
       /* #lire-<id> : articles.html ouvre le lecteur EPUB directement (book-catalogue.js) */
       if (link) link.href = 'articles.html#lire-' + encodeURIComponent(a.id);
