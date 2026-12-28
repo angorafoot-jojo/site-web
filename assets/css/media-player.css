@@ -241,6 +241,15 @@
     }
     .pb-close:hover { color: #fff; background: rgba(255,255,255,.1); }
 
+    /* ── Écran tactile ou étroit ─────────────────────────
+       Sans souris, aucun survol ne révèle les boutons : ils restent affichés.
+       La zone à toucher du lien passe de 30 à 44 px sans agrandir la ligne,
+       car un doigt posé à côté lance la lecture. */
+    @media (hover: none), (max-width: 768px) {
+      .ar-play-btn, .ar-dl { opacity: 1; }
+      .ar-dl { width: 44px; height: 44px; margin: -7px; }
+    }
+
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 768px) {
       /* Titre sur toute la largeur, puis série et durée dessous. Côte à côte,
@@ -250,8 +259,6 @@
       .ar-info { display: contents; }
       .ar-title { grid-column: 2 / -1; margin-bottom: 0; }
       .ar-play-btn { grid-row: 1 / span 2; }
-      /* always show play button at mobile (no hover state on touch) */
-      .audio-row .ar-play-btn { opacity: 1; }
       .pb-track { flex: 0 0 auto; max-width: 140px; }
       .pb-vol { display: none; }
       .pb-title { max-width: 120px; }
