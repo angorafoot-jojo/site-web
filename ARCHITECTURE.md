@@ -29,7 +29,7 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   ├── js/
 │   │   ├── main.js             → Navigation, menu mobile, comportements globaux
 │   │   ├── nav.js              → Injection du header/footer (composant partagé)
-│   │   ├── utils.js            → escapeHtml(), formatDuration(), fonctions communes
+│   │   ├── utils.js            → escapeHtml(), formatDuration(), loadJson(), fonctions communes
 │   │   ├── search.js           → Module de recherche/filtrage côté client
 │   │   ├── epub-reader.js      → Lecteur EPUB (epub.js + JSZip, lazy-load)
 │   │   ├── epub-defilement.js  → Chapitres chargés au fil du défilement
@@ -84,6 +84,7 @@ Tous les modules partagés s'attachent à `window.EduRoyaume` :
 window.EduRoyaume = {
   escapeHtml,        // utils.js
   formatDuration,    // utils.js
+  loadJson,          // utils.js — seul moyen de charger assets/data/
   Search: { init },  // search.js
   // ...
 }

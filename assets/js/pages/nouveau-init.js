@@ -18,8 +18,7 @@
     : function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
 
   function loadJson(file) {
-    return fetch('assets/data/' + file)
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    return window.EduRoyaume.loadJson('assets/data/' + file);
   }
 
   /* Ouvre un lien vers YouTube dans un nouvel onglet */

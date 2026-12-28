@@ -67,11 +67,7 @@
   /* ── Chargement depuis JSON + init recherche ──────────── */
   var _allVideos = [];
 
-  fetch('assets/data/videos.json')
-    .then(function(r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
+  global.EduRoyaume.loadJson('assets/data/videos.json')
     .then(function(videos) {
       _allVideos = videos;
       renderVideoSections(videos);

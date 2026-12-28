@@ -246,11 +246,7 @@
     }
 
     /* Chargement JSON */
-    fetch(opts.dataUrl)
-      .then(function(r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
+    window.EduRoyaume.loadJson(opts.dataUrl)
       .then(function(data) {
         DATA = data;
         _stores[opts.gridId] = DATA; /* registre pour find() */
