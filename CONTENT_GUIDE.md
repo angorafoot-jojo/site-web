@@ -178,12 +178,15 @@ Un article peut avoir un EPUB, un PDF, ou les deux.
   "id": 15,
   "title": "Titre du cantique",
   "type": "yt",
-  "source": "dQw4w9WgXcQ"
+  "source": "dQw4w9WgXcQ",
+  "duration": "4:12"
 }
 ```
 
-- `type` : `yt` (YouTube) ou `drive` (Google Drive)
-- `source` : l'**identifiant** YouTube ou Drive, pas l'URL entière
+- `type` : toujours `yt`. Le cantique doit être sur YouTube : c'est de là que vient son image
+- `source` : l'**identifiant** YouTube (11 caractères), pas l'URL entière
+- `duration` : la durée affichée par YouTube, `M:SS`
+- Mettre à jour le nombre de cantiques dans `louange.html` et `index.html` ; la CI prévient s'il est faux
 
 ---
 

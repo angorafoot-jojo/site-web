@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: img.youtube.com; frame-src www.youtube.com www.youtube-nocookie.com drive.google.com; media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com; connect-src 'self' parole-prophetique-fm.levangileduroyaume.com *.sentry.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net browser.sentry-cdn.com; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: img.youtube.com; frame-src www.youtube.com www.youtube-nocookie.com; media-src 'self' f005.backblazeb2.com parole-prophetique-fm.levangileduroyaume.com; connect-src 'self' parole-prophetique-fm.levangileduroyaume.com *.sentry.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Louange | L'Évangile du Royaume</title>
   <meta name="description" content="Cantiques et chants de louange de L'Évangile du Royaume — adorez l'Éternel en ligne.">
@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="assets/css/navigation.css?v=a08152ec">
   <link rel="stylesheet" href="assets/css/components/media-page.css?v=a68a0d6d">
   <link rel="stylesheet" href="assets/css/components/yt-cta.css?v=bd7ba647">
-  <link rel="stylesheet" href="assets/css/pages/louange.css?v=0e9cfc33">
+  <link rel="stylesheet" href="assets/css/components/video-cards.css?v=cbbea583">
+  <link rel="stylesheet" href="assets/css/pages/louange.css?v=f58731fc">
   <meta property="og:image" content="https://levangileduroyaume.com/assets/images/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -53,14 +54,14 @@
       <div>
         <p class="media-hero-eyebrow">Médias · L'Évangile du Royaume</p>
         <h1 class="media-hero-title">Louange</h1>
-        <p class="media-hero-sub">14 cantiques et chants de louange — adorez l'Éternel directement en ligne.</p>
-        <blockquote class="hero-verset">
-          <p class="hero-verset-texte">
-            « Entretenez-vous par des psaumes, des hymnes, et des cantiques spirituels, chantant et célébrant de tout votre cœur les louanges du Seigneur. »
-          </p>
-          <footer class="hero-verset-ref">— Éphésiens 5:19-20</footer>
-        </blockquote>
+        <p class="media-hero-sub">14 cantiques en vidéo — cliquez pour écouter sur place.</p>
       </div>
+      <blockquote class="hero-verset">
+        <p class="hero-verset-texte">
+          « Entretenez-vous par des psaumes, des hymnes, et des cantiques spirituels, chantant et célébrant de tout votre cœur les louanges du Seigneur. »
+        </p>
+        <footer class="hero-verset-ref">— Éphésiens 5:19-20</footer>
+      </blockquote>
     </div>
   </div>
 </div>
@@ -69,31 +70,29 @@
 <main class="media-body" id="main-content">
   <div class="container">
 
-    <div class="cantique-grid" id="cantique-grid" aria-live="polite" aria-label="Cantiques de louange">
+    <div id="cantiques" aria-live="polite" aria-label="Cantiques de louange">
       <!-- Chargé dynamiquement depuis assets/data/louange.json -->
-    </div><!-- /cantique-grid -->
+    </div>
 
-    <!-- CTA -->
+    <!-- YouTube CTA -->
     <div class="yt-cta">
       <div class="yt-cta-left">
-        <div class="yt-cta-icon" aria-hidden="true">
-          <svg width="22" height="22"><use href="#icon-cantique"/></svg>
-        </div>
+        <div class="yt-cta-icon" aria-hidden="true"><svg width="22" height="22"><use href="#icon-youtube"/></svg></div>
         <div>
-          <strong>14 cantiques</strong>
-          <span>Louange & adoration — cliquez pour écouter directement</span>
+          <strong>S'abonner à la chaîne YouTube</strong>
+          <span>Tous nos cantiques et messages vidéo</span>
         </div>
       </div>
-      <a href="audios.html" class="yt-cta-btn">
-        <svg width="15" height="15" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-        Voir les messages audio
+      <a href="https://www.youtube.com/channel/UCycAoa7k7LqyvG_TQWlG5_g" target="_blank" rel="noopener noreferrer" class="btn-yt">
+        <svg width="15" height="15" aria-hidden="true"><use href="#icon-youtube"/></svg>
+        S'abonner
       </a>
     </div>
 
   </div>
 </main>
 
-<!-- ══ MEDIA MODAL (YouTube + GD audio) ═════════════════════ -->
+<!-- ══ LECTEUR (YouTube) ══════════════════════════════════ -->
 <div class="media-modal-overlay" id="mediaModal" role="dialog" aria-modal="true" aria-label="Lecteur">
   <div class="media-modal" id="mediaModalInner">
     <div class="media-modal-header">
@@ -107,14 +106,14 @@
         </svg>
       </button>
     </div>
-    <!-- Content injected by JS: either .media-modal-yt or .media-modal-audio -->
     <div id="modalContent"></div>
   </div>
 </div>
 
 <script src="assets/js/main.js?v=6cca8dc8" defer></script>
 <script src="assets/js/utils.js?v=b1eb91c2"></script>
-<script src="assets/js/modal-player.js?v=b54bf024"></script>
-<script src="assets/js/pages/louange-init.js?v=3e620356"></script>
+<script src="assets/js/video-cards.js?v=f6616cdd"></script>
+<script src="assets/js/modal-player.js?v=9d947ec4"></script>
+<script src="assets/js/pages/louange-init.js?v=4e410fdb"></script>
 </body>
 </html>

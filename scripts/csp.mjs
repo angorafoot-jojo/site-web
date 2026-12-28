@@ -45,7 +45,7 @@ export const DIRECTIVES = [
      sous forme d'URL blob:. Sans cela, couvertures et illustrations des
      livres sont bloquées (I1 de l'audit). */
   ['img-src',     "'self'", 'data:', 'blob:', 'img.youtube.com'],
-  ['frame-src',   'www.youtube.com', 'www.youtube-nocookie.com', 'drive.google.com'],
+  ['frame-src',   'www.youtube.com', 'www.youtube-nocookie.com'],
   ['media-src',   "'self'", 'f005.backblazeb2.com', 'parole-prophetique-fm.levangileduroyaume.com'],
   /* *.sentry.io et NON *.ingest.sentry.io : l'hôte réel du DSN est
      o<id>.ingest.us.sentry.io — le label « us » s'intercale, et le motif
