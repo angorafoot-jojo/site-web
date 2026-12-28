@@ -35,9 +35,12 @@
 }
 .new-section-hd {
   display: flex;
+  /* Le lien passe sous le titre dès que les deux ne tiennent plus côte à côte :
+     il ne se coupe pas, donc c'est le titre qui était écrasé sur téléphone. */
+  flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: .6rem 1rem;
   margin-bottom: 1.15rem;
   border-bottom: 1px solid rgba(28, 28, 40, .08);
   padding-bottom: .9rem;
