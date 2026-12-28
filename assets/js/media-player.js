@@ -404,8 +404,7 @@
     dataKey = opts.dataUrl.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_').slice(-30);
 
     /* Charger les données */
-    fetch(opts.dataUrl)
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    window.EduRoyaume.loadJson(opts.dataUrl)
       .then(function(tracks) {
         var container = document.getElementById(opts.containerId);
         renderAudioSections(tracks, opts);

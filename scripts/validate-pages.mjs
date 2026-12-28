@@ -106,6 +106,20 @@ for (const page of pages) {
 }
 for (const page of plan) if (!pages.includes(page)) refuser('sitemap.xml', `annonce ${page}, qui n'existe pas`);
 
+/* Données : toujours par EduRoyaume.loadJson() (utils.js). Un fetch() direct peut
+   donner d'anciennes données au nouveau code juste après une mise en ligne. */
+const scripts = fs.readdirSync(path.join(ROOT, 'assets/js'), { recursive: true }).filter(f => f.endsWith('.js')).map(f => `assets/js/${f}`);
+for (const js of scripts) {
+  if (/\bfetch\([^)]*(?:assets\/data|dataUrl)/.test(lire(js))) refuser(js, 'charge des données sans EduRoyaume.loadJson()');
+}
+const quiChargent = scripts.filter(js => js !== 'assets/js/utils.js' && /\.loadJson\(/.test(lire(js)));
+for (const page of html('.')) {
+  const ordre  = [...lire(page).matchAll(/<script\b[^>]*\ssrc="([^"?]+)/g)].map(m => m[1]);
+  const utils  = ordre.indexOf('assets/js/utils.js');
+  const fautif = ordre.find((js, i) => quiChargent.includes(js) && (utils < 0 || utils > i));
+  if (fautif) refuser(page, `${fautif} a besoin de utils.js, chargé avant lui`);
+}
+
 /* Nombres écrits à la main dans les pages. Simple avertissement : ajouter un
    contenu ne doit pas bloquer un contributeur. */
 const COMPTES = [

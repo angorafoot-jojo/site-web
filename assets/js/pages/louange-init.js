@@ -9,8 +9,7 @@
   var cartes = window.EduRoyaume.VideoCards;
   var zone   = document.getElementById('cantiques');
 
-  fetch('assets/data/louange.json')
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  window.EduRoyaume.loadJson('assets/data/louange.json')
     .then(function (cantiques) {
       zone.innerHTML = cartes.section({
         nom    : 'Cantiques',

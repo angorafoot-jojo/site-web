@@ -8,8 +8,7 @@
     ? window.EduRoyaume.escapeHtml
     : function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
 
-  fetch('assets/data/partners.json')
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  window.EduRoyaume.loadJson('assets/data/partners.json')
     .then(function (data) {
       var grid = document.getElementById('partners-grid');
       if (!grid) return;

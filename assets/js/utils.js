@@ -61,10 +61,33 @@
     }
   }
 
+  /**
+   * Charge un fichier de assets/data/.
+   *
+   * L'adresse porte les versions (?v=) des scripts de la page : quand le code
+   * change, le navigateur redemande aussi les données. Sans cela, pendant les
+   * 10 minutes de cache de GitHub Pages, il donnerait d'anciennes données au
+   * nouveau code. Forcer la vérification à chaque visite (cache: 'no-cache')
+   * créerait le mélange inverse : ancienne page, nouvelles données.
+   * @param {string} url — ex. 'assets/data/audios.json'
+   * @returns {Promise<Array>}
+   */
+  function loadJson(url) {
+    var versions = Array.from(document.querySelectorAll('script[src*="?v="]'))
+      .filter(function (s) { return !s.async; })   /* scripts ajoutés après coup : ordre d'arrivée variable */
+      .map(function (s) { return s.src.split('?v=')[1]; });
+    return fetch(url + '?code=' + versions.join('-'))
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+  }
+
   /* ── Namespace global ───────────────────────────────────── */
   global.EduRoyaume            = global.EduRoyaume || {};
   global.EduRoyaume.escapeHtml    = escapeHtml;
   global.EduRoyaume.formatDuration = formatDuration;
   global.EduRoyaume.trapFocus      = trapFocus;
+  global.EduRoyaume.loadJson       = loadJson;
 
 })(window);
