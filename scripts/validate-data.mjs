@@ -53,6 +53,9 @@ const C = {
 /* ── Compteurs globaux ─────────────────────────────────────────── */
 const counts = { errors: 0, warnings: 0, ok: 0, skipped: 0 };
 
+/* Au-delà, le contrôle avertit sans bloquer (fichiers EPUB). */
+const EPUB_LOURD_MO = 5;
+
 function logOk(msg)   { counts.ok++;       console.log(`  ${C.ok}  ${msg}`); }
 function logErr(msg)  { counts.errors++;   console.error(`  ${C.err}  ${C.bold}ERREUR${C.reset} ${msg}`); }
 function logWarn(msg) { counts.warnings++; console.warn(`  ${C.warn}  ${msg}`); }
@@ -368,6 +371,11 @@ async function validateFile(filename) {
       logErr(`[id:${m.id}] fichier local introuvable : ${m.val}`);
     } else {
       counts.ok++;
+      /* Un EPUB est téléchargé en entier avant la première page. */
+      const mo = fs.statSync(localPath).size / 1e6;
+      if (mo > EPUB_LOURD_MO) {
+        logWarn(`[id:${m.id}] ${m.val} pèse ${mo.toFixed(1)} Mo : long à ouvrir sur un téléphone. À alléger : python3 scripts/alleger-epub.py ${m.val}`);
+      }
     }
   });
 

@@ -230,7 +230,8 @@ En cas d'erreur, le message indique le fichier et l'`id` de l'élément concern�
 
 ## Règles importantes
 
-- **Ne jamais dépasser 100 MB** pour un fichier EPUB
+- **Un fichier EPUB doit peser moins de 5 Mo.** Il est téléchargé en entier avant la première page. Au-delà, le contrôle avertit ; ce sont presque toujours les photos. Pour les réduire sans toucher au texte : `python3 scripts/alleger-epub.py assets/books/1900.epub`
+- **Découper un livre en chapitres** (un fichier par chapitre dans l'EPUB) : le lecteur les charge au fil de la lecture
 - **Toujours utiliser des slugs uniques** (minuscules, tirets, pas d'accents)
 - **Le champ `id` est permanent** — ne pas le modifier après publication (utilisé par les URL des pages individuelles)
 - **Tout nouvel audio va sur Backblaze B2** (plus de Google Drive)
