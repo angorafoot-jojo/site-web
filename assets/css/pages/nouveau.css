@@ -142,6 +142,7 @@
   font-weight: 700;
 }
 .live-panel {
+  position: relative;       /* repère de la pastille « En direct » */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -151,7 +152,7 @@
     radial-gradient(circle at bottom left, rgba(196, 137, 46, .2), transparent 32%),
     linear-gradient(145deg, #09142f, #15386f);
   color: #fff;
-  padding: 1.4rem;
+  padding: 4rem 1.4rem 1.4rem;     /* en haut : la place de la pastille */
 }
 .live-panel h3 {
   color: #fff;
