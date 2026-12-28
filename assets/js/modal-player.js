@@ -1,19 +1,13 @@
 /* ============================================================
-   assets/js/modal-player.js — Modale vidéo/audio (YouTube + Drive)
+   assets/js/modal-player.js — Lecteur YouTube en surimpression
    Utilisé par : louange.html
 
-   Dépendances : aucune (standalone)
+   S'ouvre au clic sur tout élément portant :
+     data-yt    : identifiant YouTube
+     data-title : titre affiché
 
-   Usage :
-     Les cartes .cantique-card portent des data-attributes :
-       data-type  : "yt" | "drive"
-       data-id    : ID YouTube ou Drive
-       data-title : titre affiché dans la modale
-
-   Sécurité :
-     - Les IDs sont validés par regex avant utilisation
-     - L'iframe est créé via createElement (pas innerHTML)
-     - Tout ID invalide est rejeté silencieusement
+   Sécurité : l'identifiant est validé par regex, et l'iframe créée par
+   createElement (pas innerHTML).
    ============================================================ */
 
 (function () {
@@ -29,37 +23,21 @@
   /* ── Focus restoration ──────────────────────────────────────── */
   var _focusBeforeOpen = null; /* mémorise l'élément actif avant l'ouverture */
 
-  /* ── Validation des IDs ─────────────────────────────────────── */
-  var RE_YT    = /^[a-zA-Z0-9_-]{11}$/;
-  var RE_DRIVE = /^[a-zA-Z0-9_-]{28,}$/;
+  var RE_YT = /^[a-zA-Z0-9_-]{11}$/;
 
-  function isValidId(type, id) {
-    if (typeof id !== 'string') return false;
-    return type === 'yt' ? RE_YT.test(id) : RE_DRIVE.test(id);
-  }
-
-  /* ── Construire l'iframe via createElement ─────────────────── */
-  function buildIframe(type, id) {
+  function buildIframe(id) {
     var iframe = document.createElement('iframe');
-    iframe.setAttribute('loading', 'lazy');
     iframe.setAttribute('allowfullscreen', '');
-
-    if (type === 'yt') {
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    } else {
-      iframe.src = 'https://drive.google.com/file/d/' + id + '/preview';
-      iframe.allow = 'autoplay';
-    }
-
+    iframe.title = 'Lecteur YouTube';
+    iframe.src   = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     return iframe;
   }
 
   /* ── Ouvrir ─────────────────────────────────────────────────── */
-  function openModal(type, id, title) {
-    /* Rejet silencieux si l'ID ne correspond pas au pattern attendu */
-    if (!isValidId(type, id)) {
-      console.warn('modal-player: ID rejeté (pattern invalide) :', type, id);
+  function openModal(id, title) {
+    if (!RE_YT.test(id)) {
+      console.warn('modal-player: identifiant YouTube invalide :', id);
       return;
     }
 
@@ -80,7 +58,7 @@
     spinner.setAttribute('aria-hidden', 'true');
     wrapper.appendChild(spinner);
 
-    var iframe = buildIframe(type, id);
+    var iframe = buildIframe(id);
     iframe.addEventListener('load', function () {
       var loading = wrapper.querySelector('.modal-loading');
       if (loading) loading.parentNode.removeChild(loading);
@@ -89,15 +67,12 @@
     modalContent.appendChild(wrapper);
 
     /* Lien de secours pour les bloqueurs / restrictions régionales */
-    var fallbackUrl = type === 'yt'
-      ? 'https://youtu.be/' + id
-      : 'https://drive.google.com/file/d/' + id + '/view';
     var fallback = document.createElement('a');
     fallback.className    = 'modal-fallback-link';
-    fallback.href         = fallbackUrl;
+    fallback.href         = 'https://youtu.be/' + id;
     fallback.target       = '_blank';
     fallback.rel          = 'noopener noreferrer';
-    fallback.textContent  = type === 'yt' ? 'Ouvrir sur YouTube ↗' : 'Ouvrir sur Drive ↗';
+    fallback.textContent  = 'Ouvrir sur YouTube ↗';
     modalContent.appendChild(fallback);
 
     /* Mémoriser le focus avant ouverture pour le restaurer à la fermeture */
@@ -128,12 +103,9 @@
   /* ── Délégation d'événements sur le conteneur ──────────────────
      Fonctionne avec les cartes injectées dynamiquement (louange.json).  */
   document.addEventListener('click', function(e) {
-    var card = e.target.closest('.cantique-card');
-    if (!card) return;
-    openModal(card.dataset.type, card.dataset.id, card.dataset.title);
+    var carte = e.target.closest('[data-yt]');
+    if (carte) openModal(carte.dataset.yt, carte.dataset.title);
   });
-  /* Note : pas de keydown sur .cantique-card — c'est désormais un <button>,
-     le navigateur déclenche nativement un clic sur Enter et Space. */
 
   /* ── Contrôles modale ───────────────────────────────────────── */
   modalClose.addEventListener('click', closeModal);

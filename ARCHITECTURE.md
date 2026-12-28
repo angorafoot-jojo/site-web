@@ -34,8 +34,9 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   │   ├── epub-reader.js      → Lecteur EPUB (epub.js + JSZip, lazy-load)
 │   │   ├── epub-defilement.js  → Chapitres chargés au fil du défilement
 │   │   ├── media-player.js     → Player audio sticky (audios + podcasts)
-│   │   ├── modal-player.js     → Modale vidéo YouTube / Drive
-│   │   ├── video-renderer.js   → Rendu des sections vidéo depuis videos.json
+│   │   ├── modal-player.js     → Lecteur YouTube en surimpression (Louange)
+│   │   ├── video-cards.js      → Cartes de vidéos partagées (Vidéos, Louange)
+│   │   ├── video-renderer.js   → Rendu de la page Vidéos depuis videos.json
 │   │   ├── book-catalogue.js   → Catalogue livres depuis books.json
 │   │   ├── radio-player.js     → Lecteur radio AzuraCast
 │   │   ├── error-monitor.js    → Surveillance des erreurs JS (console)
@@ -197,6 +198,6 @@ iPhone et Firefox restent à retester.
 
 ### Autres limitations
 
-- **Google Drive** : plus utilisé pour l'audio (tout est sur Backblaze B2) ; reste uniquement autorisé en `frame-src` dans la CSP pour les cantiques de la page louange.
+- **Google Drive** : plus utilisé nulle part. L'audio est sur Backblaze B2, les cantiques sur YouTube ; la CSP ne l'autorise plus.
 - **Header/footer** : injectés via `nav.js` (composant JS) — dépendance à ce fichier sur toutes les pages.
-- **Miniatures YouTube** : `img.youtube.com/vi/[id]/mqdefault.jpg` peut retourner une image noire pour les vidéos privées/supprimées plutôt qu'une erreur 404. Un `onerror` dans `video-renderer.js` affiche un placeholder SVG dans ce cas.
+- **Miniatures YouTube** : `img.youtube.com/vi/[id]/mqdefault.jpg` peut retourner une image noire pour les vidéos privées/supprimées plutôt qu'une erreur 404. Un écouteur `error` posé par `video-cards.js` affiche un placeholder SVG dans ce cas.

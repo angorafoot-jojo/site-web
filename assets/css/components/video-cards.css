@@ -1,0 +1,100 @@
+/* ══════════════════════════════════════════════════════════════════
+   video-cards.css — cartes de vidéos YouTube, sections et bandeau rouge
+
+   HTML produit par assets/js/video-cards.js.
+   Chargé par : videos, louange.
+
+   ⚠️ ORDRE DE CHARGEMENT : après yt-cta.css, avant le CSS de la page.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Cartes ─────────────────────────────────────── */
+/* Un lien (vers YouTube) ou un bouton (lecture sur place) : les trois
+   premières lignes effacent le style natif du bouton. */
+.vc {
+  padding: 0;
+  border: 0;
+  font: inherit; text-align: left; cursor: pointer;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(0,0,0,.06);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+.vc:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.11); }
+.vc-img {
+  position: relative; aspect-ratio: 16/9; overflow: hidden; background: #111;
+}
+.vc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.vc:hover .vc-img img { transform: scale(1.06); }
+.vc-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,.2);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .25s;
+}
+.vc:hover .vc-overlay { opacity: 1; }
+.vc-play {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  display: flex; align-items: center; justify-content: center;
+}
+.vc-play svg { color: var(--brand-blue); }
+.vc-body { padding: .85rem .95rem 1rem; flex: 1; display: flex; flex-direction: column; gap: .3rem; }
+.vc-title { font-family: var(--font-serif); font-size: .95rem; font-weight: 700; color: var(--charcoal); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vc-meta { font-size: .7rem; color: var(--warm-grey); margin-top: auto; }
+
+/* ── Series sections ────────────────────────────── */
+.series-section { margin-bottom: 2.75rem; }
+.series-hd {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1rem;
+  padding-bottom: .65rem;
+  border-bottom: 2px solid var(--ivory-dark);
+}
+.series-hd-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--brand-blue);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: #fff;
+}
+.series-hd-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem; font-weight: 700; color: var(--charcoal);
+}
+.series-hd-count {
+  font-size: .7rem; font-weight: 700; color: var(--warm-grey);
+  background: var(--ivory-dark); padding: .18rem .55rem;
+  border-radius: 99px; flex-shrink: 0;
+}
+.series-hd-link {
+  margin-left: auto; font-size: .78rem; font-weight: 600;
+  color: var(--brand-blue); text-decoration: none;
+  display: flex; align-items: center; gap: .3rem; opacity: .8;
+  white-space: nowrap;
+}
+.series-hd-link:hover { opacity: 1; }
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: .85rem;
+}
+
+/* ── Bandeau d'abonnement ───────────────────────── */
+.yt-cta-icon { background: #E00000; }
+.btn-yt {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #E00000; color: #fff;
+  padding: .75rem 1.5rem; border-radius: 99px;
+  font-size: .86rem; font-weight: 700; text-decoration: none;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.btn-yt:hover { background: #cc0000; transform: scale(1.04); }
+
+@media (max-width: 640px) {
+  .series-hd { flex-wrap: wrap; }
+  .yt-cta { flex-direction: column; align-items: flex-start; }
+}

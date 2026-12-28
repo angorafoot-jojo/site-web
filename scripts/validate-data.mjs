@@ -152,10 +152,11 @@ const SCHEMAS = {
     ],
   },
   'louange.json': {
-    required: ['id', 'title', 'type', 'source'],
+    required: ['id', 'title', 'type', 'source', 'duration'],
     rules: [
-      { name: 'type doit être "yt" ou "drive"', fn: item => item.type === 'yt' || item.type === 'drive' },
-      { name: 'source doit être une chaîne non vide', fn: item => typeof item.source === 'string' && item.source.length > 0 },
+      { name: 'type doit être "yt"', fn: item => item.type === 'yt' },
+      { name: 'source doit être un identifiant YouTube (11 caractères)', fn: item => /^[\w-]{11}$/.test(item.source) },
+      REGLE_DUREE,
     ],
     mediaFields: [],
   },
