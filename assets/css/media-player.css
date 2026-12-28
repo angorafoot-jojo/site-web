@@ -98,7 +98,6 @@
     .ar-info { min-width: 0; }
     .ar-title {
       font-size: .9rem; font-weight: 600; color: var(--charcoal);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       margin-bottom: .1rem;
     }
     .audio-row.playing .ar-title { color: var(--brand-blue); }
@@ -244,9 +243,13 @@
 
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 768px) {
-      /* 4 cols: hide the num/bars wrapper (2nd child) so it doesn't occupy a grid slot */
-      .audio-row { grid-template-columns: 44px 1fr auto auto; }
+      /* Titre sur toute la largeur, puis série et durée dessous. Côte à côte,
+         40 titres sur 42 étaient coupés sur un écran de 375 px. */
+      .audio-row { grid-template-columns: 44px auto 1fr auto; row-gap: .3rem; }
       .audio-row > div:not(.ar-info) { display: none; }
+      .ar-info { display: contents; }
+      .ar-title { grid-column: 2 / -1; margin-bottom: 0; }
+      .ar-play-btn { grid-row: 1 / span 2; }
       /* always show play button at mobile (no hover state on touch) */
       .audio-row .ar-play-btn { opacity: 1; }
       .pb-track { flex: 0 0 auto; max-width: 140px; }
