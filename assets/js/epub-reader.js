@@ -521,7 +521,11 @@
     var resizeTimer;
     window.addEventListener('resize', function() {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function() { if (rendition) rendition.resize('100%', '100%'); }, 100);
+      resizeTimer = setTimeout(function() {
+        /* Pas encore dans la page : il prendra la bonne taille en y entrant. */
+        var pose = rendition && rendition.manager && rendition.manager.rendered;
+        if (pose) rendition.resize('100%', '100%');
+      }, 100);
     });
 
     bound = true;
