@@ -3,6 +3,7 @@
    Utilisé par : livres.html, articles.html
 
    Lazy-charge JSZip + epub.js au premier appel.
+   Dépend de : utils.js, epub-defilement.js.
 
    Usage :
      EduRoyaume.EpubReader.open({ id, title, epub, pdf });
@@ -51,9 +52,46 @@
     return chargementEpubJs;
   }
 
+  /* ── Téléchargement du livre ──────────────────────────────── */
+  /* Un EPUB est une archive : il faut l'avoir en entier pour lire la première
+     page. On annonce donc l'avancement, et on n'abandonne que si plus rien
+     n'arrive : un gros livre sur un réseau lent est long, pas en panne. */
+  var SILENCE_MAX    = 20000;   /* ms sans rien recevoir */
+  var telechargement = null;    /* AbortController de celui en cours */
+
+  async function telecharger(url, avancer) {
+    var controle = telechargement = new AbortController();
+    var silence;
+    function patienter() {
+      clearTimeout(silence);
+      silence = setTimeout(function() { controle.abort(); }, SILENCE_MAX);
+    }
+    try {
+      patienter();
+      var reponse = await fetch(url, { signal: controle.signal });
+      if (!reponse.ok) throw new Error('HTTP ' + reponse.status + ' ' + url);
+      var total = Number(reponse.headers.get('Content-Length'));
+      var flux = reponse.body.getReader(), morceaux = [], recu = 0, bloc;
+      while (!(bloc = await flux.read()).done) {
+        patienter();
+        morceaux.push(bloc.value);
+        recu += bloc.value.length;
+        if (total) avancer(Math.min(100, Math.floor(recu / total * 100)));
+      }
+      return await new Blob(morceaux).arrayBuffer();
+    } finally {
+      clearTimeout(silence);
+    }
+  }
+
+  function annulerTelechargement() {
+    if (telechargement) telechargement.abort();
+    telechargement = null;
+  }
+
   /* ── Refs DOM (résolues à l'init) ──────────────────────── */
   var overlay, readerTitle, pageInfo, progressFill, epubViewerEl;
-  var readerBody, pageLoading, readerError, errorLink;
+  var readerBody, pageLoading, loadingPct, readerError, errorLink;
   var arrowPrev, arrowNext, btnPageMode, btnScrollMode;
   var btnClose, btnBack, btnErrClose, btnZoomIn, btnZoomOut, zoomLevel, btnReaderDl;
 
@@ -97,18 +135,27 @@
     } catch(e) { return null; }
   }
 
-  /* ── Thème lisible ──────────────────────────────────────── */
-  function applyEpubTheme() {
-    if (!rendition) return;
-    rendition.themes.register('site', {
-      'body'      : { 'font-family': 'Georgia,"Times New Roman",serif', 'line-height': '1.75',
-                      'padding': '1.5rem 2.5rem', 'color': '#1C1C28', 'background': '#FFFDF7' },
-      'p'         : { 'margin-bottom': '.85em', 'text-align': 'justify' },
-      'h1,h2,h3'  : { 'color': '#07122a', 'margin-top': '1.4em', 'line-height': '1.3' },
-      'img'       : { 'max-width': '100%', 'height': 'auto' }
+  /* ── Mise en forme du texte ─────────────────────────────── */
+  /* Écrite dans le chapitre AVANT qu'il soit affiché, et non par les thèmes
+     d'epub.js, qui passent après : le chapitre changerait de hauteur sous les
+     yeux du lecteur, et la page reprise ne serait plus la bonne. */
+  var STYLE_LIVRE =
+    'body{font-family:Georgia,"Times New Roman",serif;line-height:1.75;' +
+         'padding:1.5rem 2.5rem;color:#1C1C28;background:#FFFDF7}' +
+    'p{margin-bottom:.85em;text-align:justify}' +
+    'h1,h2,h3{color:#07122a;margin-top:1.4em;line-height:1.3}' +
+    'img{max-width:100%;height:auto}';
+
+  function mettreEnForme(doc) {
+    /* Feuilles liées par le livre : 57 EPUB sur 73 réclament un clean.css
+       absent de leur manifeste, d'où un 404 par chapitre. Le déclarer ne
+       suffirait pas : epub.js le servirait en blob:, que la CSP refuse. */
+    doc.querySelectorAll('link[rel~="stylesheet"]').forEach(function(lien) {
+      lien.parentNode.removeChild(lien);
     });
-    rendition.themes.select('site');
-    rendition.themes.fontSize(fontSizePct + '%');
+    var style = doc.createElementNS('http://www.w3.org/1999/xhtml', 'style');
+    style.textContent = STYLE_LIVRE + 'body{font-size:' + fontSizePct + '%}';
+    doc.querySelector('head').appendChild(style);
   }
 
   /* ── Tourner la page (flèches, clavier, glissement) ─────── */
@@ -171,13 +218,16 @@
       try { livre.destroy(); } catch(e) {}
       if (ancien) ancien.remove();
     };
-    Promise.resolve(travail).then(detruire, detruire);
+    /* Puis la file du défilement : un chapitre peut encore s'y charger. */
+    var finir = function() { return rendu.manager && rendu.manager.q.enqueue(function() {}); };
+    Promise.resolve(travail).then(finir, finir).then(detruire, detruire);
     travail = null;
   }
 
   /* ── Fermer le lecteur ──────────────────────────────────── */
   function closeReader() {
     ouverture++;              /* abandonne un chargement encore en cours */
+    annulerTelechargement();
     overlay.classList.remove('open');
     document.body.style.overflow = '';
     readerError.classList.remove('visible');
@@ -210,7 +260,10 @@
     if (!rendition) return;
     var numero = ouverture;
     passageZoom = passageZoom || passageActuel();
+    /* Les chapitres à l'écran changent tout de suite ; les autres seront relus,
+       donc remis en forme (mettreEnForme), à la nouvelle taille. */
     rendition.themes.fontSize(fontSizePct + '%');
+    epubBook.spine.each(function(chapitre) { chapitre.unload(); });
     clearTimeout(delaiZoom);
     delaiZoom = setTimeout(function() {
       var cfi = passageZoom;
@@ -242,6 +295,7 @@
     var savedFont = parseInt(getPref(PREF_FONT), 10);
     fontSizePct   = (!isNaN(savedFont) && savedFont >= 70 && savedFont <= 200) ? savedFont : 100;
 
+    annulerTelechargement();
     destroyReader();
 
     overlay.classList.add('open');
@@ -252,6 +306,7 @@
     pageInfo.textContent      = '—';
     progressFill.style.width  = '0%';
     pageLoading.style.display = 'flex';
+    loadingPct.textContent    = '';
     readerError.classList.remove('visible');
     if (errorLink) {
       errorLink.href = item.pdf || '#';
@@ -272,37 +327,32 @@
     if (!dejaOuvert) setTimeout(function() { if (btnBack) btnBack.focus(); }, 80);
 
     var cfiEnregistre = null;
-    var introuvable   = false;
+    var abime         = false;
 
     try {
-      await ensureEpubJs();
+      var charges = await Promise.all([
+        telecharger(item.epub, function(pct) {
+          if (numero === ouverture) loadingPct.textContent = pct + ' %';
+        }),
+        ensureEpubJs()
+      ]);
       if (numero !== ouverture) return;
 
-      epubBook  = ePub(item.epub);  /* global ePub fourni par epub.js */
+      epubBook  = ePub(charges[0]);  /* global ePub fourni par epub.js */
 
-      /* Fichier absent ou réseau coupé : epub.js l'annonce par cet événement et
-         laisse display() en attente. Sans cette écoute, l'erreur ne s'affichait
-         qu'au bout du délai de 15 s. */
+      /* Fichier abîmé : epub.js l'annonce par cet événement et laisse display()
+         en attente. Sans cette écoute, l'erreur ne s'afficherait qu'au bout du
+         délai de 15 s, qui ne compte que l'affichage, pas le téléchargement. */
       var echecOuverture = new Promise(function(_, rej) {
-        epubBook.on('openFailed', function(err) { introuvable = true; rej(err); });
+        epubBook.on('openFailed', function(err) { abime = true; rej(err); });
       });
 
-      /* Feuilles de style liées par le livre : retirées AVANT le rendu.
-         57 EPUB sur 73 réclament un clean.css absent de leur manifeste, d'où
-         un 404 par chapitre. Le déclarer au manifeste ne suffirait pas :
-         epub.js le servirait en blob:, que la CSP refuse (style-src). Le
-         thème 'site' (applyEpubTheme) reste donc l'unique source du style. */
-      epubBook.spine.hooks.content.register(function(doc) {
-        doc.querySelectorAll('link[rel~="stylesheet"]').forEach(function(lien) {
-          lien.parentNode.removeChild(lien);
-        });
-      });
+      epubBook.spine.hooks.content.register(mettreEnForme);
 
       /* En défilement, le gestionnaire par défaut d'epub.js n'affiche qu'un
          chapitre à la fois : on restait bloqué sur la page de titre. Seul
-         « continuous » enchaîne les chapitres. `offset` est la distance (px)
-         autour de l'écran où il les garde : très grande, tout le livre reste
-         en place, sans chapitre retiré ou ajouté pendant la lecture. */
+         « continuous » enchaîne les chapitres ; epub-defilement.js décide
+         lesquels sont dans la page. */
       var enPages = currentMode === 'page';
       cadre = document.createElement('div');
       cadre.className = 'epub-cadre';
@@ -310,9 +360,13 @@
       rendition = epubBook.renderTo(cadre, {
         manager: enPages ? 'default' : 'continuous',
         flow:    enPages ? 'paginated' : 'scrolled',
-        offset:  enPages ? 0 : 1e7,
         width: '100%', height: '100%', spread: 'none'
       });
+
+      if (!enPages) {
+        var defilant = rendition;
+        defilant.on('attached', function() { window.EduRoyaume.epubDefilement(defilant); });
+      }
 
       /* Swipe dans les iframes */
       rendition.hooks.content.register(function(contents) {
@@ -336,16 +390,16 @@
 
       if (!reprise && !(options && options.sansReprise)) cfiEnregistre = getPos(item.id);
 
-      /* Avant l'affichage : appliqué après, le thème agrandit le texte une fois
-         la page reprise en place, et la lecture recule à chaque ouverture. */
-      applyEpubTheme();
 
-      /* Le second appel replace la page : au premier, la mise en forme n'est
-         pas toujours terminée et on arrive une ou deux pages trop haut. */
+      /* Tourner le téléphone vide le lecteur ; epub.js y remet ensuite le dernier
+         passage signalé. Pendant l'ouverture il n'y en a pas encore : sans ceci,
+         la page reste blanche. */
       var rendu = rendition, passage = reprise || cfiEnregistre || undefined;
-      travail = rendu.display(passage).then(function() {
-        if (passage && numero === ouverture) return rendu.display(passage);
+      rendu.on('resized', function() {
+        if (numero === ouverture && !(rendu.location && rendu.location.start)) rendu.display(passage);
       });
+
+      travail = rendu.display(passage);
       await Promise.race([
         travail,
         echecOuverture,
@@ -361,9 +415,9 @@
       console.warn('EPUB load error:', err.message || err);
       pageLoading.style.display = 'none';
       /* Position enregistrée invalide → on réessaie depuis le début. Pas si le
-         livre lui-même est introuvable : la position n'y est pour rien, et
-         l'effacer ferait perdre sa page au lecteur. */
-      if (cfiEnregistre && !introuvable) {
+         livre lui-même est introuvable ou abîmé : la position n'y est pour rien,
+         et l'effacer ferait perdre sa page au lecteur. */
+      if (cfiEnregistre && !abime) {
         try { localStorage.removeItem(posKey(item.id)); } catch(e) {}
         openItem(item, { sansReprise: true });
         return;
@@ -381,6 +435,7 @@
     epubViewerEl = document.getElementById('epub-viewer');
     readerBody   = document.querySelector('.reader-body');
     pageLoading  = document.getElementById('page-loading');
+    loadingPct   = document.getElementById('page-loading-pct');
     readerError  = document.getElementById('reader-error');
     errorLink    = document.getElementById('error-open-link');   /* optionnel */
     arrowPrev    = document.getElementById('arrow-prev');

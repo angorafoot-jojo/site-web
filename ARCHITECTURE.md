@@ -32,6 +32,7 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   │   ├── utils.js            → escapeHtml(), formatDuration(), fonctions communes
 │   │   ├── search.js           → Module de recherche/filtrage côté client
 │   │   ├── epub-reader.js      → Lecteur EPUB (epub.js + JSZip, lazy-load)
+│   │   ├── epub-defilement.js  → Chapitres chargés au fil du défilement
 │   │   ├── media-player.js     → Player audio sticky (audios + podcasts)
 │   │   ├── modal-player.js     → Modale vidéo YouTube / Drive
 │   │   ├── video-renderer.js   → Rendu des sections vidéo depuis videos.json
@@ -164,6 +165,9 @@ Ce script s'exécute automatiquement lors du déploiement CI (jamais besoin de c
 
 EPUB.js et JSZip sont **lazy-loadés** : ils ne sont téléchargés que lorsque l'utilisateur clique "Lire" pour la première fois.
 
+- **Téléchargement** : le fichier arrive en entier avant la première page (un EPUB est une archive). L'avancement s'affiche ; abandon après 20 s sans rien recevoir.
+- **Affichage** : en « Pages », un chapitre à la fois. En « Défilement », les chapitres à moins de 3 écrans sont chargés, ceux à plus de 6 écrans sont vidés en gardant leur hauteur (`epub-defilement.js`). La longueur du livre ne compte donc plus ; celle d'un chapitre, si.
+- **Contrôle** : `scripts/mesure-lecteur.js`, à coller dans la console de `livres.html`.
 - Position de lecture sauvegardée : `localStorage['epub_pos_v1_[id]']`
 - Préférences (mode, taille) : `localStorage['epub_pref_mode']`, `localStorage['epub_pref_font']`
 - Auto-récupération : si une position sauvegardée cause une erreur EPUB, le lecteur efface la clé et réouvre le livre depuis le début.
@@ -175,7 +179,8 @@ EPUB.js et JSZip sont **lazy-loadés** : ils ne sont téléchargés que lorsque 
 ### Lecteur EPUB — Compatibilité navigateurs (T66)
 
 ⚠️ Relevé fait à la main mi-2026. Le lecteur a été retravaillé en décembre 2026 et n'a été
-revérifié **que sous Chromium** (73 livres et articles). Safari et Firefox restent à retester.
+revérifié que sous Chromium et avec le moteur WebKit de macOS (73 livres et articles). Un vrai
+iPhone et Firefox restent à retester.
 
 | Navigateur | Statut | Notes |
 |------------|--------|-------|
