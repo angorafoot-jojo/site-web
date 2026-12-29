@@ -90,6 +90,7 @@ Sans ça, la CI refuse la modification, car le cache servirait l'ancien fichier 
 | `node scripts/validate-css.mjs` | Repère les variables CSS inexistantes et les classes inutilisées |
 | `node scripts/generate-pages.mjs` | Génère les pages individuelles (livres, audios, etc.) |
 | `node scripts/generate-rss.mjs` | Génère le flux RSS podcasts |
+| `python3 scripts/telechargement-audio.py` | Dit quels messages audio s'enregistrent au clic ; `--tous` corrige les autres |
 
 ---
 
