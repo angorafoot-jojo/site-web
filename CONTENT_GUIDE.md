@@ -83,6 +83,9 @@ L'audio doit être hébergé sur **Backblaze B2** (jamais Google Drive comme sou
 2. Aller dans le bucket `audio-site-web`
 3. Uploader le fichier MP3
 4. Copier l'URL publique dans le champ `src`
+5. Lancer `python3 scripts/telechargement-audio.py --tous` (il demande une clé Backblaze).
+   Sans cette étape, le message s'écoute normalement, mais son lien de téléchargement
+   l'ouvre dans un onglet au lieu de l'enregistrer
 
 ---
 
