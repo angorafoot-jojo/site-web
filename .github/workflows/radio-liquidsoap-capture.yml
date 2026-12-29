@@ -49,8 +49,7 @@ jobs:
           git config user.email "actions@github.com"
           git add Radio/logs/liquidsoap_events_*.log Radio/liquidsoap_capture_state.json
           git diff --staged --quiet || git commit -m "chore: capture liquidsoap $(date -u '+%Y-%m-%d %H:%M') [skip ci]"
-          # Un autre workflow peut avoir poussé entre le checkout et ce push
-          git push || (git pull --rebase origin main && git push)
+          bash .github/scripts/pousser.sh
 
       - name: Notifier en cas d'échec
         if: failure()

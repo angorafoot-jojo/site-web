@@ -14,3 +14,6 @@
 # local. Pour la monter : changer ce numéro, relancer la suite, et vérifier
 # que la CI reste verte.
 pytest==9.0.3
+
+# Pour lire les scripts d'alerte dans les fichiers de workflow (test_workflows.py).
+PyYAML==6.0.3

@@ -307,6 +307,14 @@ Depuis le 26/07/2026, ces deux workflows ont **en plus un cron GitHub natif de s
 > - **Reset de minuit** — *pas* idempotent (il redémarre Liquidsoap à chaque fois). Une **garde** a donc été ajoutée : si `logs/midnight_watch_<date>.log` existe déjà, le run de secours ne fait rien. Sans elle, le cron aurait coupé un titre en pleine diffusion vers 01h **chaque nuit**. La garde ne s'applique qu'aux runs `schedule` : un lancement manuel force toujours le reset.
 >
 > Quand le secours agit réellement, il ouvre une issue via l'action mutualisée `.github/actions/alerte-declencheur` — label **`declencheur`**, volontairement isolé pour ne bâillonner aucune autre alerte (voir la note ci-dessous). Un `concurrency:` par workflow empêche un run externe et un run de secours de travailler en parallèle.
+>
+> 🆕 **29/12/2026 — enregistrement plus tenace, alertes exactes.** Le 28/12 à 23h38 UTC, GitHub a refusé deux fois l'enregistrement de la rotation (« fatal error in commit_refs_rules »), alors que les nouveaux blocs étaient à l'antenne. Deux fausses alertes ont suivi : l'issue 59 (« la radio diffuse les blocs de la veille ») et l'issue 61, qui accusait cron-job.org malgré son lancement de 23:31:03.
+>
+> - **Enregistrement** : les cinq tâches qui écrivent dans le dépôt passent par `.github/scripts/pousser.sh`, qui fait **7 essais sur un peu plus de 5 min** au lieu de 2 en 9 s. Un conflit sur le même fichier l'arrête tout de suite.
+> - **Échec de la rotation ou du reset** : l'alerte nomme l'étape fautive. « Faite, mais pas enregistrée » n'est pas une panne d'antenne. À l'inverse, une rotation arrêtée en route peut laisser des blocs **vides**, puisqu'elle les vide tous avant de les remplir : écouter l'antenne.
+> - **Déclencheur** : avant d'accuser cron-job.org, l'action cherche un lancement externe entre 5 min avant et 30 min après l'heure prévue. S'il existe et a échoué, il a déjà prévenu : pas de seconde alerte.
+>
+> Testé par `Radio/test_workflows.py`, qui exécute les scripts lus dans les YAML avec un faux GitHub (il faut `node`).
 
 > 🔇 **Piège majeur — une issue d'alerte ouverte bâillonne les alertes suivantes.** Chaque workflow d'alerte fait `listForRepo({state:'open', labels:…})` et **sort sans rien créer** si une issue portant ces labels existe déjà. Une issue non fermée éteint donc toute la surveillance de son type. Constaté : `#6` (`radio,alerte`) neutralisait **3 workflows** (healthcheck, garde de frontière, capture liquidsoap) et `#8` (`radio,validation`) neutralisait la validation des chemins — **du 20 au 26/07/2026 la radio n'avait plus aucune alerte fonctionnelle**. Récidive constatée le 17/11/2026 : `#16` (`radio,alerte`, ouverte le 10/09) a bâillonné **cinq** workflows pendant **68 jours**, dont « radio hors ligne ».
 >
