@@ -38,6 +38,7 @@ jobs:
     permissions:
       contents: write       # Nécessaire pour committer l'état
       issues: write         # Nécessaire pour créer une Issue en cas d'échec
+      actions: read         # Pour vérifier que le déclencheur externe est parti
 
     steps:
       - name: Récupérer le code
@@ -52,6 +53,7 @@ jobs:
         run: pip install -r Radio/requirements.txt
 
       - name: Lancer la rotation
+        id: rotation
         env:
           AZURACAST_API_KEY: ${{ secrets.AZURACAST_API_KEY }}
           # Un cron GitHub peut arriver près d'un jour en retard (22 h 43 le
@@ -78,14 +80,13 @@ jobs:
           else
             echo "effective=true" >> "$GITHUB_OUTPUT"
             git commit -m "chore: rotation du $(date '+%Y-%m-%d') [skip ci]"
-            # Un autre workflow peut avoir poussé entre le checkout et ce push
-            git push || (git pull --rebase origin main && git push)
+            bash .github/scripts/pousser.sh
           fi
 
-      # Si le secours a dû faire le travail, c'est que le déclencheur externe
-      # (cron-job.org) n'a pas répondu à 23h30 : la rotation a eu lieu en
-      # retard. L'antenne est sauvée, mais la cause doit être corrigée, sinon
-      # la panne se prolonge (18→21/07/2026 : 3 nuits).
+      # Si le secours a dû faire le travail, le lancement de 23h30 a manqué ou
+      # n'a pas abouti : la rotation a eu lieu en retard. L'antenne est sauvée,
+      # mais la cause doit être corrigée, sinon la panne se prolonge
+      # (18→21/07/2026 : 3 nuits). L'action vérifie laquelle des deux.
       - name: Alerter si le filet de sécurité a dû agir
         if: github.event_name == 'schedule' && steps.sauvegarde.outputs.effective == 'true'
         uses: ./.github/actions/alerte-declencheur
@@ -96,15 +97,60 @@ jobs:
           consequence: >-
             le bloc A démarrera sur du contenu reconstruit en cours de diffusion.
 
+      # L'alerte dit ce qui a échoué, étape par étape. Jusqu'au 29/12/2026, elle
+      # écrivait toujours « la radio diffuse les blocs de la veille » : faux quand
+      # seul l'enregistrement échoue, faux aussi quand la rotation s'arrête en
+      # route, puisqu'elle vide les quatre blocs avant de les remplir.
+      # Script gardé ici, et pas dans une action commune : une action du dépôt
+      # est introuvable quand c'est « Récupérer le code » qui a échoué.
       - name: Notifier en cas d'échec
         if: failure()
         uses: actions/github-script@v7
+        env:
+          ROTATION: ${{ steps.rotation.outcome }}
+          SAUVEGARDE: ${{ steps.sauvegarde.outcome }}
         with:
           script: |
+            const { ROTATION, SAUVEGARDE } = process.env;
+            const secours = context.eventName === 'schedule';
+            let titre, lignes;
+
+            if (ROTATION === 'failure') {
+              titre = '🚨 Rotation radio échouée';
+              lignes = [
+                "La rotation s'est arrêtée en route. Elle vide les quatre blocs avant de les remplir : la radio peut diffuser les blocs de la veille, ou des blocs **vides ou incomplets**.",
+                "**À faire maintenant** : écouter l'antenne, lire le log, puis relancer avec `gh workflow run radio-rotation.yml`.",
+              ];
+            } else if (ROTATION !== 'success') {
+              titre = '🚨 Rotation radio pas lancée';
+              lignes = [
+                "La tâche a échoué pendant sa préparation, avant de toucher à la radio, qui rediffuse les blocs de la veille.",
+                "**À faire** : relancer avec `gh workflow run radio-rotation.yml`.",
+              ];
+            } else if (SAUVEGARDE === 'failure') {
+              titre = '⚠️ Rotation faite, mais pas enregistrée';
+              lignes = [
+                "**La radio a bien reçu ses nouveaux blocs.** Seul l'enregistrement sur GitHub a échoué, malgré plusieurs essais.",
+                secours
+                  ? "Conséquence : la prochaine rotation repartira du même message, qui passera deux jours de suite."
+                  : "Conséquence : le lancement de secours refera la rotation dans les heures qui viennent, et des titres déjà passés peuvent revenir.",
+                "**À faire** : vérifier que la rotation suivante a réussi (`gh run list --workflow radio-rotation.yml --limit 3`), puis fermer cette issue.",
+              ];
+            } else {
+              titre = '⚠️ Rotation faite, mais une alerte n\'est pas partie';
+              lignes = [
+                "La rotation est faite et enregistrée. C'est l'étape suivante, celle qui signale l'usage du secours, qui a échoué : lire le log.",
+              ];
+            }
+
+            const jour = new Date().toISOString().slice(0, 10);
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `🚨 Rotation radio échouée — ${new Date().toISOString().slice(0,10)}`,
-              body: `La rotation automatique du **${new Date().toISOString().slice(0,10)}** a échoué.\n\nLes blocs A/B/C/D n'ont pas été mis à jour. La radio diffuse les blocs de la veille.\n\n👉 [Voir le log complet](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
-              labels: ['radio', 'urgent']
-            })
+              title: `${titre} — ${jour}`,
+              body: [
+                ...lignes,
+                `👉 [Voir le log complet](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+              ].join('\n\n'),
+              labels: ['radio', 'urgent'],
+            });

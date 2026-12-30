@@ -6,7 +6,7 @@ description: >
 
 inputs:
   github-token:
-    description: Token pour créer l'issue
+    description: Token pour créer l'issue et lire les lancements (permissions `issues` en écriture, `actions` en lecture)
     required: true
   tache:
     description: Nom lisible de la tâche qui a dû être rattrapée (ex. « la rotation »)
@@ -22,24 +22,58 @@ runs:
   using: composite
   steps:
     - uses: actions/github-script@v7
+      env:
+        TACHE: ${{ inputs.tache }}
+        HEURE: ${{ inputs.heure-prevue }}
+        CONSEQUENCE: ${{ inputs.consequence }}
       with:
         github-token: ${{ inputs.github-token }}
         script: |
+          const { TACHE: tache, HEURE: heure, CONSEQUENCE: consequence } = process.env;
+          const depot = { owner: context.repo.owner, repo: context.repo.repo };
+          const jour = new Date().toISOString().slice(0, 10);
+          const lien = `👉 [Log du run](${context.serverUrl}/${depot.owner}/${depot.repo}/actions/runs/${context.runId})`;
+
+          // Le déclencheur est-il vraiment en cause ? Le 29/12/2026, cette alerte
+          // a accusé cron-job.org alors que son lancement de 23:31:03 était bien
+          // parti : c'est l'enregistrement de la rotation qui avait échoué ensuite.
+          // On regarde donc les lancements externes autour de l'heure prévue.
+          const fichier = process.env.GITHUB_WORKFLOW_REF.split('@')[0].split('/').pop();
+          const [h, m] = heure.split('h').map(Number);
+          const prevu = new Date();
+          prevu.setUTCHours(h, m, 0, 0);
+          if (prevu > new Date()) prevu.setUTCDate(prevu.getUTCDate() - 1);
+          const borne = (minutes) => new Date(prevu.getTime() + minutes * 60000).toISOString().slice(0, 19) + 'Z';
+
+          let constat;
+          try {
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...depot, workflow_id: fichier, event: 'workflow_dispatch',
+              created: `${borne(-5)}..${borne(30)}`,
+            });
+            const parti = data.workflow_runs[0];
+            // Un run en échec ouvre sa propre alerte (« Notifier en cas d'échec ») :
+            // en ajouter une ici accuserait le déclencheur à tort.
+            if (parti && parti.conclusion === 'failure') {
+              core.notice(`Déclencheur externe parti à ${parti.created_at}, mais son run a échoué et l'a déjà signalé : pas d'alerte « déclencheur ».`);
+              return;
+            }
+            constat = parti
+              ? `cron-job.org a bien lancé la tâche (${parti.created_at}, résultat : ${parti.conclusion || 'inconnu'}), mais elle n'a pas abouti : [voir ce run](${parti.html_url}).`
+              : `Vérifié : aucun lancement externe de \`${fichier}\` entre ${borne(-5)} et ${borne(30)}. cron-job.org n'a pas répondu.`;
+          } catch (erreur) {
+            // Mieux vaut une alerte à vérifier qu'une panne passée sous silence.
+            constat = `Cause non vérifiée (${erreur.message}). Avant d'accuser cron-job.org : \`gh run list --workflow ${fichier} --event workflow_dispatch --limit 5\``;
+          }
+
           // Label 'declencheur' volontairement ISOLÉ : aucun autre workflow ne
           // l'interroge, donc cette issue ne peut pas bâillonner les alertes
           // healthcheck / validation. Piège constaté du 20 au 26/07/2026 : #6
           // (radio,alerte) et #8 (radio,validation) laissées ouvertes ont rendu
           // la radio aveugle pendant 6 jours.
           const existing = await github.rest.issues.listForRepo({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            state: 'open',
-            labels: 'declencheur',
+            ...depot, state: 'open', labels: 'declencheur',
           });
-          const jour = new Date().toISOString().slice(0, 10);
-          const tache = ${{ toJSON(inputs.tache) }};
-          const heure = ${{ toJSON(inputs['heure-prevue']) }};
-          const consequence = ${{ toJSON(inputs.consequence) }};
 
           // NE PAS se taire quand l'issue existe déjà : la panne du 15/10 au
           // 17/11/2026 a duré 32 nuits derrière une SEULE issue (#18), ouverte
@@ -51,52 +85,35 @@ runs:
             const issue = existing.data[0];
             const nuit = issue.comments + 2;   // l'ouverture compte pour la nuit 1
             await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
+              ...depot,
               issue_number: issue.number,
               body: [
-                `⚠️ **${jour} — ${nuit}ᵉ occurrence** : ${tache} a encore été rattrapée`,
-                `par le cron GitHub de secours, le déclencheur externe de ${heure} UTC`,
-                "n'ayant toujours pas répondu.",
-                '',
+                `⚠️ **${jour} — ${nuit}ᵉ occurrence** : ${tache} a encore été rattrapée par le cron GitHub de secours.`,
+                constat,
                 `Chaque nuit dans cet état : ${consequence}`,
-                '',
-                `👉 [Log du run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
-              ].join('\n'),
+                lien,
+              ].join('\n\n'),
             });
             console.log(`Alerte déclencheur déjà ouverte (#${issue.number}) — occurrence ${nuit} commentée.`);
             return;
           }
           await github.rest.issues.create({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            title: `⚠️ Déclencheur externe défaillant — ${tache} rattrapée par le secours (${jour})`,
+            ...depot,
+            title: `⚠️ Le secours a dû rattraper ${tache} (${jour})`,
             body: [
-              `**${tache}** n'a pas été déclenchée à ${heure} UTC par cron-job.org.`,
-              'Le filet de sécurité (cron GitHub natif) a pris le relais — mais avec du retard,',
-              'les crons GitHub de ce dépôt arrivant de 1 à 23 h après l\'heure prévue.',
-              '',
-              'Avant d\'accuser cron-job.org, vérifier que son run manque vraiment :',
-              '`gh run list --workflow radio-rotation.yml --event workflow_dispatch --limit 5`',
-              '',
+              `Le lancement de ${heure} UTC n'a pas fait ${tache}. Le filet de sécurité (cron GitHub natif) a pris le relais, avec du retard : sur ce dépôt, il arrive de 1 à 23 h après l'heure prévue.`,
+              `**Cause.** ${constat}`,
               '### Ce que ça veut dire',
-              '',
-              "L'antenne est sauvée pour cette nuit. Mais si cron-job.org reste muet,",
-              `le secours rattrapera chaque nuit en retard : ${consequence}`,
-              '',
-              '### À vérifier',
-              '',
-              '1. Le dashboard cron-job.org : historique et statut des jobs radio.',
-              '2. La validité du token utilisé pour `POST .../dispatches`.',
-              '3. **Les deux jobs** (rotation 23h30 UTC et reset 00h00 UTC) — ils dépendent du même service, une panne les emporte ensemble.',
-              '',
-              `👉 [Log du run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
-              '',
+              `L'antenne est sauvée pour cette nuit. Mais si la cause demeure, le secours rattrapera chaque nuit en retard : ${consequence}`,
+              "### À vérifier si cron-job.org n'a pas répondu",
+              [
+                '1. Le dashboard cron-job.org : historique et statut des jobs radio.',
+                '2. La validité du token utilisé pour `POST .../dispatches`.',
+                '3. **Les deux jobs** (rotation 23h30 UTC et reset 00h00 UTC) — ils dépendent du même service, une panne les emporte ensemble.',
+              ].join('\n'),
+              lien,
               '---',
-              '',
-              '**Fermer cette issue une fois cron-job.org rétabli.** Tant qu\'elle reste ouverte,',
-              'les nuits suivantes sont ajoutées en commentaire ici au lieu de créer une issue',
-              'par nuit — le compteur d\'occurrences dans les commentaires mesure la durée de la panne.',
-            ].join('\n'),
+              "**Fermer cette issue une fois la cause réglée.** Tant qu'elle reste ouverte, les nuits suivantes sont ajoutées en commentaire ici au lieu de créer une issue par nuit — le compteur d'occurrences dans les commentaires mesure la durée de la panne.",
+            ].join('\n\n'),
             labels: ['radio', 'declencheur'],
           });

@@ -163,6 +163,9 @@ donc la radio aveugle sur son sujet : `#16` a bâillonné cinq workflows pendant
 Sujets en usage : `flux`, `garde`, `remplissage`, `fondus`, `capture`, `rapport` (avec `radio`+`alerte`),
 plus `declencheur`, `validation` et `urgent` (avec `radio`).
 
+Depuis le 29/12/2026, le titre des alertes `urgent` nomme l'étape fautive : « faite, mais pas
+enregistrée » veut dire que l'antenne va bien et que seul l'envoi sur GitHub a échoué.
+
 ### F. JINGLES — ce n'est pas un indicateur de santé
 
 ```bash
