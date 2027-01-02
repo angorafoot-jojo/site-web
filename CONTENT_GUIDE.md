@@ -87,6 +87,10 @@ L'audio doit être hébergé sur **Backblaze B2** (jamais Google Drive comme sou
    Sans cette étape, le message s'écoute normalement, mais son lien de téléchargement
    l'ouvre dans un onglet au lieu de l'enregistrer
 
+⚠️ **Envoyer un fichier sous un nom déjà pris remplace le message en ligne.** Backblaze garde
+l'ancien fichier **30 jours**, puis l'efface définitivement. Pour le récupérer avant : dans le
+bucket, cliquer sur le chiffre entre parenthèses à côté du nom, puis télécharger l'ancienne version.
+
 ---
 
 ## Ajouter un podcast
