@@ -681,3 +681,13 @@
 2027/01/01 23:36:38 [request.dynamic:3] Fetch failed: retry.
 2027/01/01 23:36:39 [request.dynamic:3] Fetch failed: retry.
 2027/01/01 23:36:39 [request.dynamic:3] Fetch failed: retry.
+2027/01/01 23:40:48 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/9-_sylvain_akouala_le_bien-etre_universel.mp3" ended: Ffmpeg_decoder.End_of_file.
+2027/01/01 23:40:49 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/54 - He Has Given Me - PHF.mp3" (RID 782).
+2027/01/01 23:45:54 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Worship/54 - He Has Given Me - PHF.mp3" ended: Ffmpeg_decoder.End_of_file.
+2027/01/01 23:45:55 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/jean-chist_-_4_minutes.mp3" (RID 1179).
+2027/01/01 23:50:05 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/jean-chist_-_4_minutes.mp3" ended: Ffmpeg_decoder.End_of_file.
+2027/01/01 23:50:05 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/cantique___prends_tout_le_contrôle.mp3" (RID 1180).
+2027/01/01 23:50:07 [clock.main:2] We must catchup 1.35 seconds!
+2027/01/01 23:50:08 [clock.main:2] We must catchup 1.20 seconds!
+2027/01/01 23:54:55 [decoder:2] Decoding "/var/azuracast/stations/evangile_du_royaume/media/Cantiques du royaume/cantique___prends_tout_le_contrôle.mp3" ended: Ffmpeg_decoder.End_of_file.
+2027/01/01 23:54:55 [next_song:3] Prepared "/var/azuracast/stations/evangile_du_royaume/media/Worship/56 - Hashem - PHF.mp3" (RID 1181).
