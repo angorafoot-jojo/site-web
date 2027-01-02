@@ -56,7 +56,8 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   │   ├── podcasts.json       → Épisodes de podcast
 │   │   ├── videos.json         → Vidéos YouTube
 │   │   ├── louange.json        → Cantiques de louange
-│   │   └── partners.json       → Partenaires / liens
+│   │   ├── partners.json       → Partenaires / liens
+│   │   └── redirections.json   → Adresses de l'ancien WordPress → pages d'ici
 │   ├── images/                 → Images, favicon, og-images
 │   └── books/                  → Fichiers EPUB (assets/books/*.epub)
 ├── scripts/
@@ -65,6 +66,8 @@ Site **statique** HTML/CSS/JS vanilla. Aucun framework, aucun serveur backend.
 │   ├── validate-pages.mjs      → Contenu obligatoire de chaque page
 │   ├── validate-css.mjs        → Variables, animations et images du CSS
 │   ├── mesure-*.js             → Mesures à lancer dans le navigateur (rendu, contraste, débordement)
+│   ├── adresses.mjs            → Pages de redirection et base de 404.html, à la mise en ligne
+│   ├── verifier-domaine.mjs    → État du domaine : e-mails, radio, site
 │   ├── generate-pages.mjs      → Génération pages individuelles
 │   └── generate-rss.mjs        → Génération flux RSS podcasts
 ├── Radio/                      → Système radio AzuraCast (voir Radio/README.md)
