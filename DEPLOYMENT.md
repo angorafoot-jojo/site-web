@@ -6,43 +6,13 @@ Ce document décrit les étapes pour mettre le site en production, configurer le
 
 ## 1. Configuration DNS (à faire)
 
-> ⚠️ **Pas encore fait.** Au 22/12/2026, `levangileduroyaume.com` affiche l'ancien site WordPress et
-> aucun domaine n'est saisi dans GitHub Pages. Le nouveau site est à l'adresse
-> `angorafoot-jojo.github.io/site-web/`. Vérifier : `gh api repos/angorafoot-jojo/site-web/pages -q .cname`
-> (vide = pas fait). Suivre la « Checklist avant bascule du domaine » de `CLAUDE.md` §18, et
-> **ne pas toucher au sous-domaine de la radio**.
-
-Le fichier `CNAME` est présent dans le repo (`levangileduroyaume.com`). Les enregistrements DNS à créer chez le registrar :
-
-### Enregistrements à ajouter
-
-| Type | Nom | Valeur | Description |
-|------|-----|--------|-------------|
-| `A` | `@` | `185.199.108.153` | GitHub Pages IP |
-| `A` | `@` | `185.199.109.153` | GitHub Pages IP |
-| `A` | `@` | `185.199.110.153` | GitHub Pages IP |
-| `A` | `@` | `185.199.111.153` | GitHub Pages IP |
-| `CNAME` | `www` | `angorafoot-jojo.github.io` | Alias www |
-
-### Vérifier que ça fonctionne
+`levangileduroyaume.com` affiche encore l'ancien site WordPress. Le nouveau est à l'adresse
+`angorafoot-jojo.github.io/site-web/`. La marche à suivre, les valeurs à saisir et le retour en arrière sont
+dans **[BASCULE_DOMAINE.md](BASCULE_DOMAINE.md)**. Pour savoir où on en est, sans rien modifier :
 
 ```bash
-# Vérifier que le DNS se propage (attendre 5-30 min après modification)
-dig levangileduroyaume.com A +short
-# Doit retourner une des 4 IPs de GitHub Pages
-
-curl -sI https://levangileduroyaume.com | grep HTTP
-# Doit retourner HTTP/2 200
+node scripts/verifier-domaine.mjs
 ```
-
-### Activer HTTPS dans GitHub Settings
-
-```
-GitHub → Settings → Pages → Custom domain → levangileduroyaume.com
-☑ Enforce HTTPS  (cocher après que le certificat SSL soit émis — ~10 min)
-```
-
-> ⚠️ Si l'ancien site est encore sur `levangileduroyaume.com`, la migration DNS va le remplacer immédiatement. S'assurer que le nouveau site est prêt avant de changer le DNS.
 
 ---
 
@@ -108,6 +78,7 @@ l'ancienne version. Sans changement d'URL, une partie des visiteurs verrait l'an
 - [ ] Liens internes : `node scripts/validate-links.mjs`
 - [ ] Contenu des pages : `node scripts/validate-pages.mjs`
 - [ ] CSS : `node scripts/validate-css.mjs`
+- [ ] Anciennes adresses WordPress : `node scripts/adresses.mjs --check`
 - [ ] Fichiers EPUB présents dans `assets/books/` et `assets/articles/`
 - [ ] Liens audio Backblaze testés en navigation privée
 
@@ -171,15 +142,14 @@ GitHub → Actions → "CI — Validation & Déploiement"
 
 ---
 
-## 8. Note sur le déploiement en sous-dossier (staging)
+## 8. Le site marche aux deux adresses
 
-Le site est conçu pour tourner à la **racine d'un domaine** (`levangileduroyaume.com/`).
+Toutes les adresses internes sont relatives : le site fonctionne sous `github.io/site-web/` comme à la racine
+d'un domaine. Les pages de `livres/`, `articles/`, `audios/`, `podcasts/` et `videos/` portent `<base href="../">`.
 
-Les pages dans `livres/`, `articles/`, `audios/`, `podcasts/`, `videos/` utilisent `<base href="/">` pour que les chemins relatifs résolvent depuis la racine.
-
-**Conséquence :** sur l'URL de staging `angorafoot-jojo.github.io/site-web/`, les sous-pages sont cassées (les assets résolvent vers `angorafoot-jojo.github.io/assets/...` au lieu de `.../site-web/assets/...`).
-
-**Ce n'est pas un bug** — c'est le comportement attendu. Pour tester les sous-pages, utiliser le serveur local (`npx serve .` → `localhost:3000`) ou la production avec le domaine custom configuré.
+Seule exception, `404.html` : elle s'affiche à n'importe quelle profondeur, donc sa base dépend de l'adresse du
+site. `scripts/adresses.mjs` la pose au moment de la mise en ligne. **Après un changement de domaine, il faut
+donc republier** : onglet *Actions → CI — Validation & Déploiement → Run workflow*.
 
 ---
 

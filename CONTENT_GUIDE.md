@@ -245,6 +245,7 @@ En cas d'erreur, le message indique le fichier et l'`id` de l'élément concern�
 - **Toujours utiliser des slugs uniques** (minuscules, tirets, pas d'accents)
 - **Le champ `id` est permanent** — ne pas le modifier après publication (utilisé par les URL des pages individuelles)
 - **Tout nouvel audio va sur Backblaze B2** (plus de Google Drive)
+- **Retirer un contenu** : la CI peut alors refuser, en citant une ancienne adresse du site WordPress. Dans `assets/data/redirections.json`, remplacer sa page par une autre, par exemple `livres.html`
 - **Texte brut dans les JSON, jamais d'entités HTML.** Écrire `Temps & Saisons`, `l'Église`, `"citation"` — et **non** `Temps &amp; Saisons` ni `&#39;`. L'échappement est fait automatiquement au rendu (`escapeHtml`) ; mettre une entité dans la donnée produit un double-échappement (le visiteur verrait littéralement `&amp;`).
 
 > 💡 Ajouter ou modifier du **contenu** (JSON) ne demande rien de plus. En revanche, si tu touches un fichier **CSS ou JS**, une commande est à lancer : voir [DEPLOYMENT.md](DEPLOYMENT.md#4--cache-busting-après-modification-css--js).

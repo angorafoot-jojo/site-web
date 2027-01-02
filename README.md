@@ -33,7 +33,7 @@ Le nouveau site est **fonctionnel, complet et déployé sur GitHub Pages**. La m
 
 | Priorité | Sujet | Action |
 |----------|-------|--------|
-| 🔴 **Bloquant prod** | **Le domaine sert encore l'ancien WordPress** (DNS apex → 216.172.184.159 ; GitHub Pages API : `cname: null`) | Saisir le domaine dans *Settings → Pages* du repo (le fichier `CNAME` ne suffit pas en build "workflow"), **puis** basculer le DNS : A → 185.199.108/109/110/111.153, `www` → CNAME `angorafoot-jojo.github.io`. ⚠️ Ne pas toucher au sous-domaine `parole-prophetique-fm.levangileduroyaume.com` (radio AzuraCast, fonctionne) |
+| 🔴 **Bloquant prod** | **Le domaine affiche encore l'ancien WordPress** | Suivre [BASCULE_DOMAINE.md](BASCULE_DOMAINE.md) : e-mails, DNS, anciens liens, retour en arrière. État à tout moment : `node scripts/verifier-domaine.mjs` |
 | 🟡 Important | **Erreurs console Sentry** à confirmer sur le site live | Vérifier dans un vrai navigateur que le monitoring d'erreurs remonte bien |
 | 🟢 Planifié | **Mesure de performance** réelle | Lancer Lighthouse sur le site live (le serveur local fausse les scores) ; envisager minification/fingerprinting des assets |
 | 🟢 Planifié | **Tests a11y automatisés** | Intégrer axe-core / pa11y au pipeline CI |
@@ -88,6 +88,8 @@ Sans ça, la CI refuse la modification, car le cache servirait l'ancien fichier 
 | `node scripts/validate-links.mjs` | Vérifie tous les liens internes HTML |
 | `node scripts/validate-pages.mjs` | Vérifie ce que chaque page doit contenir (titre, partage, menu, accessibilité) |
 | `node scripts/validate-css.mjs` | Repère les variables CSS inexistantes et les classes inutilisées |
+| `node scripts/adresses.mjs --check` | Vérifie que chaque adresse de l'ancien site mène à une page existante |
+| `node scripts/verifier-domaine.mjs` | Dit où en est le domaine : e-mails, radio, site |
 | `node scripts/generate-pages.mjs` | Génère les pages individuelles (livres, audios, etc.) |
 | `node scripts/generate-rss.mjs` | Génère le flux RSS podcasts |
 | `python3 scripts/telechargement-audio.py` | Dit quels messages audio s'enregistrent au clic ; `--tous` corrige les autres |
@@ -139,7 +141,8 @@ dev ──(push)──→ CI Validation (JSON + liens)
 ├── README.md               → Ce fichier
 ├── ARCHITECTURE.md         → Structure technique détaillée
 ├── CONTENT_GUIDE.md        → Ajouter/modifier du contenu
-├── DEPLOYMENT.md           → Déploiement et configuration DNS
+├── DEPLOYMENT.md           → Mise en ligne et vérification
+├── BASCULE_DOMAINE.md      → Changer de domaine, pas à pas
 └── CLAUDE.md               → Règles d'architecture (pour Claude AI)
 ```
 
@@ -149,7 +152,8 @@ dev ──(push)──→ CI Validation (JSON + liens)
 
 | Document | Pour qui | Contenu |
 |----------|----------|---------|
-| **[DEPLOYMENT.md](DEPLOYMENT.md)** | Dev / Mainteneur | **Lire en premier** — DNS, mise en ligne, vérification |
+| **[DEPLOYMENT.md](DEPLOYMENT.md)** | Dev / Mainteneur | **Lire en premier** — mise en ligne, vérification |
+| [BASCULE_DOMAINE.md](BASCULE_DOMAINE.md) | Mainteneur | Passer de l'ancien site au nouveau sur `levangileduroyaume.com` |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Développeurs | Structure des fichiers, conventions, modules JS |
 | [CONTENT_GUIDE.md](CONTENT_GUIDE.md) | Contributeurs | Ajouter livres, audios, vidéos, articles |
 | [Radio/README.md](Radio/README.md) | Mainteneur radio | Système radio AzuraCast : blocs, scripts, workflows, API |

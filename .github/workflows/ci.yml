@@ -83,6 +83,11 @@ jobs:
       - name: Contenu obligatoire des pages
         run: node scripts/validate-pages.mjs
 
+      # Chaque adresse de l'ancien WordPress doit mener à une page qui existe :
+      # retirer un contenu du site ne doit pas casser un lien déjà partagé.
+      - name: Anciennes adresses
+        run: node scripts/adresses.mjs --check
+
       # ── Étape 6 : Le CSS lit-il des variables qui existent ? ──
       # var(--navy) n'a jamais été définie : des titres sont restés noirs
       # au lieu de bleus, sans que rien ne le signale.
@@ -136,7 +141,9 @@ jobs:
     name: Déploiement GitHub Pages
     needs: validate                  # bloqué si validate échoue
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Aussi à la demande (onglet Actions → « Run workflow ») : changer de domaine
+    # change la base de 404.html, sans qu'aucun fichier du dépôt ne change.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
     environment:
       name: github-pages
@@ -158,6 +165,12 @@ jobs:
       # ── Génération du flux RSS podcasts ──────────────────────
       - name: Générer le flux RSS podcasts
         run: node scripts/generate-rss.mjs
+
+      # Placé avant la préparation : il dit où le site sera servi
+      # (base_path = « /site-web » sur github.io, vide sur le domaine).
+      - name: Configurer GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       # ── Préparation de ce qui est réellement publié ───────────
       #
@@ -190,6 +203,12 @@ jobs:
           done
 
           find _site -name '.DS_Store' -delete
+
+      # ── Anciennes adresses WordPress, et base de 404.html ─────
+      - name: Poser les redirections
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: node scripts/adresses.mjs _site "$BASE"
 
       # ── Garde-fou : ni fuite, ni page manquante ───────────────
       #
@@ -232,9 +251,6 @@ jobs:
           fi
 
           echo "✅ $(find _site -type f | wc -l | tr -d ' ') fichiers, $(du -sh _site | cut -f1), 0 fuite, 0 page manquante"
-
-      - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Uploader le site
         uses: actions/upload-pages-artifact@v3
