@@ -26,7 +26,11 @@ Sauf autre date indiquée, les chiffres ont été relevés le 22/12/2026. La com
 `main`. Résultat : 0 conflit, les 6 contrôles du site passent, 191 tests radio passent, et la
 publication simulée donne 387 fichiers, 0 fichier interne exposé, 0 page manquante.
 
-**Vérifié en ligne le 26/12**, dans Chrome, après chaque fusion. **Jamais vérifié** : Safari et un vrai iPhone.
+**Vérifié en ligne le 26/12**, dans Chrome, après chaque fusion. **Jamais vérifié** à cette date : Safari et un vrai iPhone.
+
+**Depuis, le 30/12/2026**, Jonathan a essayé sur un vrai iPhone : télécharger un message, en écouter un
+autre, lire un livre long, ouvrir un cantique. Les quatre marchent. Le reste de la liste du §5 n'y a pas
+été vérifié.
 
 ---
 
@@ -236,7 +240,7 @@ message en double sur 25 jours de rapports.
 
 ## 5. Après la fusion : dix minutes de vérification
 
-Sur le site en ligne, avec **un iPhone** si possible, car Safari n'a jamais été testé :
+Sur le site en ligne, avec **un iPhone** si possible, car Safari n'avait pas été testé le 26/12 :
 
 - [ ] Accueil : le menu s'ouvre et se ferme, l'image s'affiche
 - [ ] Un livre : ouvrir, tourner une page, changer de mode, fermer, rouvrir
